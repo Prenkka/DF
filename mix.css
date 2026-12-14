@@ -1,0 +1,770 @@
+/* MIX · sección de espacios y huecos de foto. Usa las variables de estilo.css
+   (marrón tostado, crema, miel) para no romper la identidad de la página. */
+.espacios { background: var(--papel); }
+.espacios h2 { color: var(--tinta); }
+.esp-intro { color: var(--suave); max-width: 38rem; margin: 1rem 0 2.4rem; font-size: 1.05rem; }
+.esp-sub { margin-top: 4rem; }
+.esp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.4rem; }
+.esp-card { margin: 0; background: var(--papel); border: 1px solid var(--linea); overflow: hidden; }
+.esp-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; cursor: zoom-in; transition: transform .5s ease; }
+.esp-card:hover img { transform: scale(1.03); }
+.esp-card figcaption { padding: 1.1rem 1.25rem 1.3rem; }
+.esp-card h3 { font-size: 1.25rem; color: var(--castana); margin-bottom: .35rem; }
+.esp-card p { margin: 0; color: var(--suave); font-size: .96rem; line-height: 1.6; }
+.esp-hueco { aspect-ratio: 4 / 3; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 30%, var(--bosque-2) 0%, var(--nuez) 55%, var(--bosque) 100%);
+  color: var(--miel); font: italic 400 1rem var(--serif); letter-spacing: .14em; text-transform: uppercase;
+  border-bottom: 1px solid var(--linea); }
+.galeria .foto img { cursor: zoom-in; transition: transform .5s ease; }
+.galeria .foto:hover img { transform: scale(1.04); }
+.mix-visor { position: fixed; inset: 0; z-index: 60; background: var(--bosque);
+  display: grid; place-items: center; padding: 1.5rem; }
+.mix-visor[hidden] { display: none; }
+.mix-visor img { max-width: min(1100px, 100%); max-height: 88vh; object-fit: contain;
+  border: 1px solid var(--miel); }
+.mix-visor button { position: absolute; top: 1rem; right: 1rem; background: none;
+  border: 1px solid var(--miel); color: var(--crema); width: 2.6rem; height: 2.6rem;
+  font-size: 1.2rem; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  .esp-card img, .galeria .foto img { transition: none; }
+  .esp-card:hover img, .galeria .foto:hover img { transform: none; }
+}
+
+/* Revisión: integración de la parte superior con la zona oscura de
+   «Navidad 2026». Solo usa colores originales de estilo.css/navidad.css:
+   la intro termina en #120c07 y el menú Navidad es negro; este fundido
+   marrón tostado (var(--bosque)/var(--nuez)) cose ambas zonas sin corte. */
+.menus.tema-navidad {
+  background: linear-gradient(180deg,
+    #120c07 0,
+    var(--bosque) 7rem,
+    var(--nuez) 14rem,
+    #000 24rem,
+    #000 84%,
+    #1a120b 100%);
+}
+.menus.tema-navidad::after {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 24rem;
+  z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 75% 60% at 50% 0%,
+    rgba(185, 120, 40, .17), transparent 100%);
+}
+
+/* Transición permanente de la zona oscura de Navidad a «Nuestra
+   esencia»: paso de capítulo corto y claramente diseñado. La noche
+   se apaga en solo 6rem hasta el papel y, ya sobre el papel, un
+   divisor ornamental fino (línea — hojita — línea, en miel/erizo)
+   marca el cambio de capítulo antes de la foto completa y bien
+   enmarcada. Sin banda larga de degradado vacío ni bordes
+   disueltos: nada que pueda leerse como un fallo. La foto y el
+   texto aparecen suavemente al entrar en pantalla (mix.js). */
+.menus + .lugar {
+  position: relative;
+  background-color: var(--papel);
+  background-image: linear-gradient(180deg,
+    #1a120b 0,
+    var(--bosque) 1.6rem,
+    var(--nuez) 3rem,
+    #513a22 4.2rem,
+    #a37f52 5.2rem,
+    var(--papel) 6rem);
+  background-size: 100% 6rem;
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+/* Divisor de capítulo sobre el papel: dos líneas finas con una
+   hojita dorada en el centro (sustituye al antiguo resplandor y a
+   la línea de navidad.css). */
+.menus.tema-navidad + .lugar::before,
+.menus + .lugar::before {
+  content: ""; position: absolute; left: 50%; top: 7.4rem;
+  width: min(17rem, 72vw); height: 1.6rem;
+  transform: translateX(-50%); pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b9822f' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M12 21c0-6 1-11 6-16-1 7-2 12-6 16z'/%3E%3Cpath d='M12 21c0-6-1-11-6-16 1 7 2 12 6 16z'/%3E%3Cpath d='M12 21V9'/%3E%3C/svg%3E")
+      center / 1.35rem 1.35rem no-repeat,
+    linear-gradient(90deg, transparent, var(--erizo)) left center / calc(50% - 1.5rem) 1px no-repeat,
+    linear-gradient(90deg, var(--erizo), transparent) right center / calc(50% - 1.5rem) 1px no-repeat;
+  opacity: .9;
+}
+/* La esencia empieza tras el divisor, sin vacío muerto. */
+.menus + .lugar .lugar-in { position: relative; padding-top: 10.5rem; }
+/* «Nuestra esencia»: dos párrafos cortos editables en datos.js. */
+.lugar .lugar-texto { white-space: pre-line; }
+/* Primera foto completa: marco fino de la casa y sombra cálida,
+   sin máscaras ni bordes desvanecidos. */
+.menus + .lugar .lugar-arte {
+  box-shadow: 0 34px 64px -32px rgba(43, 29, 18, .5),
+    0 0 0 1px rgba(122, 82, 48, .28);
+}
+.menus + .lugar .lugar-arte::after {
+  inset: 12px; border-color: rgba(227, 192, 124, .38);
+}
+/* Aparición delicada al entrar en pantalla (la clase la pone mix.js;
+   sin JS todo se ve como siempre). */
+.mix-revela { opacity: 0; transform: translateY(26px);
+  transition: opacity 1.1s cubic-bezier(.22, .8, .3, 1),
+    transform 1.1s cubic-bezier(.22, .8, .3, 1); }
+.mix-revela-tarde { transition-delay: .16s; }
+.mix-revela.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mix-revela { opacity: 1; transform: none; transition: none; }
+}
+
+/* MIX · foto provisional junto a cada paso del menú degustación de
+   Navidad 2026. Presentación elegante y discreta, sin decoración:
+   redondel limpio (como el plato), aro dorado finísimo separado por
+   un respiro, sombra suave y nada más — sin muérdago, sin brillos
+   y sin flotación (el usuario rechazó esas decoraciones el
+   2026-12-14). Solo en estas fotos; la carta permanente queda
+   limpia. Al poner la foto real con el mismo nombre de archivo se
+   sustituye sin tocar código. */
+.mg-foto { position: relative; margin: 1.5rem auto 0; max-width: 15.5rem; }
+.mg-foto img { display: block; width: 100%; aspect-ratio: 1 / 1;
+  object-fit: cover; cursor: zoom-in;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px rgba(17, 11, 6, .55),
+    0 0 0 7px rgba(227, 192, 124, .38),
+    0 14px 30px rgba(0, 0, 0, .45); }
+
+/* MIX · pestaña de reservas: formulario simple con los colores originales. */
+.reservas { background: var(--papel); }
+.res-in { max-width: 52rem; }
+.reservas h2 { color: var(--tinta); }
+.res-intro { color: var(--suave); margin: 1rem 0 2.4rem; font-size: 1.05rem; max-width: 40rem; }
+.res-intro a { color: var(--castana); font-weight: 700; }
+/* Reserva por teléfono: vía real de momento; el formulario es propuesta/demo. */
+.res-telefono { background: var(--bosque); color: var(--crema); border: 1px solid var(--erizo);
+  padding: clamp(1.4rem, 4vw, 2.2rem); margin: 1.4rem 0 3rem; }
+.res-telefono-texto { margin: 0 0 1.3rem; font-size: 1.12rem; max-width: 34rem; }
+.res-telefono-boton { font-size: .92rem; padding: 1.05rem 2rem; }
+.res-proximamente { color: var(--tinta); font-size: clamp(1.35rem, 3vw, 1.8rem); }
+.res-form { background: var(--crema); border: 1px solid var(--linea); padding: clamp(1.4rem, 4vw, 2.6rem); }
+.res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1.6rem; }
+.res-ancho { grid-column: 1 / -1; }
+.res-campo label, .res-grupo legend { display: block; font: 700 .72rem var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--castana); margin-bottom: .45rem; }
+.res-opcional { text-transform: none; letter-spacing: 0; color: var(--suave); font-weight: 400; }
+.res-campo input[type="text"], .res-campo input[type="tel"], .res-campo input[type="email"],
+.res-campo input[type="date"], .res-campo input[type="time"], .res-campo input[type="number"],
+.res-campo textarea {
+  width: 100%; padding: .8rem .9rem; background: var(--papel); color: var(--tinta);
+  border: 1px solid var(--linea); font: 400 1rem var(--sans); border-radius: 0;
+}
+.res-campo textarea { resize: vertical; }
+.res-campo input:focus, .res-campo textarea:focus { outline: 2px solid var(--erizo); outline-offset: 1px; border-color: var(--erizo); }
+.res-campo input[aria-invalid="true"] { border-color: var(--castana); outline: 1px solid var(--castana); }
+.res-grupo { border: 0; margin: 0; padding: 0; min-width: 0; }
+.res-ayuda { color: var(--suave); font-size: .95rem; margin: 0 0 .8rem; }
+.res-opciones { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; }
+.res-opciones label, .res-consentimiento label {
+  display: inline-flex; align-items: center; gap: .5rem; cursor: pointer;
+  font: 400 1rem var(--sans); letter-spacing: 0; text-transform: none; color: var(--tinta); margin: 0;
+}
+.res-opciones input, .res-consentimiento input { width: 1.15rem; height: 1.15rem; accent-color: var(--castana); flex: none; }
+/* Alérgenos: rejilla de tarjetas con icono, seleccionables y con contador
+   de comensales por alérgeno (sin indicar quién lo tiene). */
+.res-alergenos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.2rem), 1fr)); gap: .7rem; }
+.res-alergeno { display: flex; flex-direction: column; }
+.res-alergeno-tarjeta { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .45rem;
+  padding: .9rem .4rem .75rem; background: var(--papel); color: var(--suave);
+  border: 1px solid var(--linea); cursor: pointer; font: 400 .86rem var(--sans);
+  transition: border-color .2s, background .2s, color .2s; }
+.res-alergeno-tarjeta:hover { border-color: var(--erizo); color: var(--castana); }
+.res-alergeno-tarjeta:focus-visible { outline: 2px solid var(--erizo); outline-offset: 2px; }
+.res-alergeno-icono { width: 2.1rem; height: 2.1rem; }
+.res-alergeno-nombre { line-height: 1.25; text-align: center; }
+.res-alergeno.activo .res-alergeno-tarjeta { background: var(--bosque); color: var(--miel); border-color: var(--erizo); }
+.res-contador { display: flex; align-items: center; justify-content: space-between; gap: .2rem;
+  background: var(--bosque); border: 1px solid var(--erizo); border-top: 0; padding: .3rem .45rem; }
+.res-contador[hidden] { display: none; }
+.res-contador-btn { width: 1.7rem; height: 1.7rem; border: 1px solid var(--erizo); background: transparent;
+  color: var(--miel); font-size: 1rem; line-height: 1; cursor: pointer; padding: 0; }
+.res-contador-btn:hover:not(:disabled) { background: var(--bosque-2); }
+.res-contador-btn:disabled { opacity: .35; cursor: not-allowed; }
+.res-contador-btn:focus-visible { outline: 2px solid var(--miel); outline-offset: 1px; }
+.res-contador-num { color: var(--crema); font-weight: 700; min-width: 1.4rem; text-align: center; }
+.res-otros { margin-top: 1.1rem; }
+.res-error { color: var(--castana); font-size: .92rem; margin: .4rem 0 0; }
+.res-errores { border: 1px solid var(--castana); background: var(--papel); color: var(--tinta); padding: 1rem 1.3rem; margin-bottom: 1.6rem; }
+.res-errores p { margin: 0 0 .4rem; font-weight: 700; }
+.res-errores ul { margin: 0; padding-left: 1.2rem; }
+.res-enviar { margin-top: 2rem; font-size: .8rem; }
+.res-enviar:disabled { opacity: .55; cursor: wait; }
+.res-estado { margin: 1.4rem 0 0; padding: 1rem 1.3rem; border: 1px solid var(--erizo); background: var(--papel); color: var(--tinta); }
+.res-estado-error { border-color: var(--castana); }
+@media (max-width: 640px) {
+  .res-grid { grid-template-columns: 1fr; }
+  .res-enviar, .res-telefono-boton { width: 100%; text-align: center; }
+}
+
+/* MIX · apertura del menú Navidad 2026: cerrado, la estrella es
+   literalmente una ventana grande, con forma perfecta de estrella de
+   cinco puntas (escala uniforme, sin estirar en ningún eje),
+   desplazada hacia la izquierda y asomando desde ese lado: parte de
+   ella queda fuera de pantalla por la izquierda y el resto entra en
+   la composición. A través de ella se ve el mismo fondo luminoso
+   real del menú, porque mix.js recorta las capas de navidad.js
+   (lucecitas, adornos y nieve) con la forma de la estrella; fuera de
+   ella no hay luces. Papá Noel, pequeñito, cruza de vez en cuando
+   por el centro de la zona visible, recortado por la silueta, y el
+   único texto visible, «Navidad 2026 · Toca la estrella para ver
+   el menú», va en el espacio libre junto a la estrella. Al pulsarla,
+   la ventana se expande y despliega el menú completo.
+   Solo colores originales de navidad.css/estilo.css. */
+.menus .seccion-in[hidden] { display: none !important; }
+.menus.nav-cerrado { min-height: 100svh; display: grid; place-items: center;
+  overflow: hidden; }
+.nav-estrella-caja { position: relative; z-index: 2; width: 100%;
+  height: 100svh; max-width: 100%; }
+.nav-estrella {
+  /* Estrella perfecta de cinco puntas, sin retrazar ni estirar: la
+     caja es cuadrada (aspect-ratio 1) y la escala, uniforme. Grande
+     y desplazada a la izquierda: asoma desde ese lado, con parte
+     fuera de pantalla por la izquierda. */
+  --silueta: polygon(50% 0%, 61.8% 34.5%, 97.6% 35.3%, 68.9% 56.5%,
+    79.4% 90.5%, 50% 70%, 20.6% 90.5%, 31.1% 56.5%, 2.4% 35.3%,
+    38.2% 34.5%);
+  position: absolute; left: 25%; top: 50%;
+  transform: translate(-50%, -50%);
+  display: block; margin: 0;
+  width: min(145vw, 108svh); aspect-ratio: 1;
+  background: none; border: 0; padding: 0; cursor: pointer;
+  filter: drop-shadow(0 0 26px rgba(240, 207, 134, .28));
+  transition: filter .45s ease;
+  animation: navEstrellaLatido 4.2s ease-in-out infinite;
+}
+@media (orientation: portrait) {
+  /* En vertical, la estrella asoma desde la izquierda en la parte
+     alta (sin tocarla) y el texto reducido va justo a su lado,
+     arriba a la derecha, en el espacio libre sobre el brazo
+     derecho: no tapa la estrella ni el paso de Papá Noel. */
+  .nav-estrella { left: 26%; top: 41%; width: min(138vw, 72svh); }
+  .nav-estrella .nav-estrella-menu { left: 84%; right: auto; top: 3%;
+    width: min(8.8rem, 37vw); transform: translate(-50%, 0);
+    gap: .4rem; padding: .8rem .2rem; }
+  .nav-estrella .nav-estrella-mini-nombre { font-size: .8rem;
+    letter-spacing: .2em; }
+  .nav-estrella .nav-estrella-mini-toca { font-size: 1.04rem; }
+  .nav-estrella .nav-estrella-santa { top: 46%; }
+}
+@keyframes navEstrellaLatido {
+  0%, 100% { filter: drop-shadow(0 0 20px rgba(240, 207, 134, .22)); }
+  50% { filter: drop-shadow(0 0 34px rgba(240, 207, 134, .38)); }
+}
+/* Borde dorado fino: solo el contorno de la silueta (SVG sin relleno),
+   para que la ventana deje ver el fondo real del menú. */
+.nav-estrella-borde { position: absolute; inset: 0; display: block;
+  width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.nav-estrella-borde polygon { fill: none; stroke: var(--oro, #f0cf86);
+  stroke-width: .4; stroke-linejoin: round; }
+/* La ventana en sí es transparente: lo que se ve dentro es el fondo
+   real del menú (las capas de navidad.js recortadas por mix.js con esta
+   misma silueta), no una imitación. Solo un velo oscuro tras el texto
+   para que se lea sobre las lucecitas. */
+.nav-estrella-ventana { position: absolute; inset: 0; display: block;
+  clip-path: var(--silueta); overflow: hidden; background: transparent; }
+/* Papá Noel, pequeñito, cruza de vez en cuando por el centro de la
+   zona visible (su recorrido pasa por el centro de la pantalla,
+   dentro de la estrella), en unos 4 segundos; luego la estrella
+   queda tranquila un buen rato. */
+.nav-estrella-santa { position: absolute; left: 0; top: 45%; width: min(23%, 21rem); height: auto;
+  z-index: 2; pointer-events: none; opacity: 0;
+  filter: drop-shadow(0 0 7px rgba(255, 205, 110, .8));
+  animation: navSantaCruza 16s ease-in-out 1.4s infinite; }
+@keyframes navSantaCruza {
+  0% { transform: translate(-130%, 12%) rotate(-2deg); opacity: 0; }
+  3% { opacity: .95; }
+  13% { transform: translate(160%, 0) rotate(1.5deg); opacity: .95; }
+  24% { transform: translate(450%, -12%) rotate(-1deg); opacity: 0; }
+  100% { transform: translate(450%, -12%) rotate(-1deg); opacity: 0; }
+}
+/* Único texto visible en estado cerrado, reducido a lo esencial
+   («Navidad 2026» + «Toca la estrella para ver el menú»), en el
+   espacio libre junto a la estrella (fuera de la ventana recortada,
+   para que se lea bien); en vertical, arriba a su derecha. */
+.nav-estrella-menu { position: absolute; left: 101.5%; right: auto; top: 50%;
+  width: min(20rem, calc(72vw - 54svh)); transform: translateY(-50%); z-index: 1;
+  display: grid; justify-items: center; gap: .55rem; text-align: center;
+  padding: 1.2rem .5rem;
+  background: radial-gradient(ellipse closest-side, rgba(0, 0, 0, .62), rgba(0, 0, 0, .3) 62%, transparent); }
+.nav-estrella-mini-nombre { font: 400 clamp(.85rem, 2vw, 1.05rem)/1.2 var(--serif);
+  letter-spacing: .3em; text-transform: uppercase; color: rgba(240, 207, 134, .92);
+  text-shadow: 0 0 14px rgba(255, 214, 130, .35); }
+.nav-estrella-mini-orn { display: flex; align-items: center; gap: .55rem; width: 58%; }
+.nav-estrella-mini-orn::before, .nav-estrella-mini-orn::after { content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(240, 207, 134, .8)); }
+.nav-estrella-mini-orn::after { transform: scaleX(-1); }
+.nav-estrella-mini-orn i { width: 5px; height: 5px; border-radius: 50%; background: var(--oro, #f0cf86);
+  box-shadow: 0 0 9px rgba(255, 220, 140, .95);
+  animation: navEstrellaPunto 2.6s ease-in-out infinite; }
+@keyframes navEstrellaPunto {
+  0%, 100% { transform: scale(1); opacity: .75; }
+  50% { transform: scale(1.7); opacity: 1; }
+}
+/* Indicación principal, clara a la primera: hay que tocar la
+   estrella para ver el menú. */
+.nav-estrella-mini-toca { font: italic 400 clamp(1.1rem, 2.6vw, 1.55rem)/1.35 var(--serif);
+  color: rgba(251, 243, 223, .96);
+  text-shadow: 0 0 14px rgba(255, 214, 130, .35); }
+.nav-estrella:hover { filter: drop-shadow(0 0 40px rgba(240, 207, 134, .5)); }
+.nav-estrella:focus-visible { outline: none;
+  filter: drop-shadow(0 0 40px rgba(240, 207, 134, .65)); }
+/* Al pulsar, la estrella crece y se funde con la noche; después el menú
+   se despliega expandiéndose desde donde estaba la estrella. */
+.nav-estrella-caja.nav-estrella-abriendo .nav-estrella {
+  animation: navEstrellaSeAbre .62s cubic-bezier(.3, .7, .3, 1) both; }
+@keyframes navEstrellaSeAbre {
+  from { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  to { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
+}
+.nav-estrella-caja.nav-estrella-volviendo .nav-estrella {
+  animation: navEstrellaVuelve .55s cubic-bezier(.22, .8, .3, 1) both,
+    navEstrellaLatido 4.2s ease-in-out .55s infinite; }
+@keyframes navEstrellaVuelve {
+  from { transform: translate(-50%, -50%) scale(1.45); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+.menus.nav-abriendo .seccion-in { animation: navNocheSeExpande 1.15s cubic-bezier(.22, .8, .3, 1) both; }
+@keyframes navNocheSeExpande {
+  from { clip-path: circle(17rem at 50% 23rem); opacity: .25; }
+  to { clip-path: circle(165% at 50% 23rem); opacity: 1; }
+}
+.nav-cerrar { display: block; margin: 3rem auto 0; background: none; cursor: pointer;
+  border: 1px solid rgba(240, 207, 134, .45); color: var(--oro, #f0cf86);
+  font: 700 .72rem var(--sans); letter-spacing: .26em; text-transform: uppercase;
+  padding: .8rem 1.7rem; transition: background .3s, color .3s; }
+.nav-cerrar:hover { background: var(--oro, #f0cf86); color: #1a120b; }
+.nav-cerrar:focus-visible { outline: 2px solid var(--oro, #f0cf86); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-estrella { animation: none; transition: none; }
+  .nav-estrella:hover, .nav-estrella:focus-visible { transform: translate(-50%, -50%); }
+  .nav-estrella-santa { animation: none; opacity: 0; }
+  .nav-estrella-mini-orn i { animation: none; }
+  .nav-estrella-caja.nav-estrella-abriendo .nav-estrella,
+  .nav-estrella-caja.nav-estrella-volviendo .nav-estrella { animation: none; }
+  .menus.nav-abriendo .seccion-in { animation: none; }
+}
+
+
+
+/* ===== 2026-12-14 · Menú Navidad: cielo de invierno, sin marrones, y transiciones suaves =====
+   Las zonas oscuras del menú son negro puro con sus estrellas (sin azul ni marrón); se quitan los fundidos por marrones (bosque/nuez) y el resplandor
+   ámbar. Los fundidos se hacen con muchos pasos y curva suave para que no se vean bandas. */
+.menus.tema-navidad {
+  background: #000;
+}
+.menus.tema-navidad::after {
+  background: none; /* sin resplandor arriba: así no se marca una línea con la entrada */
+}
+/* Las lucecitas aparecen y se apagan más despacio en los bordes de la sección */
+.menus .luces-navidad {
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.6) 0, #000 10%, #000 84%, rgba(0,0,0,.35) 94%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.6) 0, #000 10%, #000 84%, rgba(0,0,0,.35) 94%, transparent 100%);
+}
+/* De la noche al papel de «Nuestra esencia»: fundido largo y suave */
+.menus + .lugar {
+  background-image: linear-gradient(180deg, #000000 0.00%, #000000 3.12%, #010100 6.25%, #020202 9.38%, #040404 12.50%, #070707 15.62%, #0c0c0b 18.75%, #121110 21.88%, #1a1917 25.00%, #23211f 28.12%, #2d2b28 31.25%, #383632 34.38%, #44413d 37.50%, #514e48 40.62%, #5f5b54 43.75%, #6e6961 46.88%, #7c776e 50.00%, #8a857b 53.12%, #999388 56.25%, #a7a094 59.38%, #b4ad9f 62.50%, #c0b8aa 65.62%, #cbc3b4 68.75%, #d5cdbd 71.88%, #ded5c5 75.00%, #e6ddcc 78.12%, #ece2d1 81.25%, #f1e7d5 84.38%, #f4ead8 87.50%, #f6ecda 90.62%, #f7eddc 93.75%, #f8eedc 96.88%, #f8eedc 100.00%);
+  background-size: 100% 18rem;
+}
+@media (min-width: 860px) {
+  .menus + .lugar { background-size: 100% 28rem; }
+  .menus.tema-navidad + .lugar::before, .menus + .lugar::before { top: 29rem !important; }
+  .menus + .lugar .lugar-in { padding-top: 32rem !important; }
+}
+.menus.tema-navidad + .lugar::before, .menus + .lugar::before { top: 19rem; }
+.menus + .lugar .lugar-in { padding-top: 22rem; }
+/* La entrada y el menú se funden sin línea: las estrellas de la entrada se apagan poco a poco al final */
+.intro-navidad .luces-navidad, .intro-navidad .adornos-navidad {
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 50%, rgba(0,0,0,.7) 66%, rgba(0,0,0,.38) 80%, rgba(0,0,0,.14) 92%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0, #000 50%, rgba(0,0,0,.7) 66%, rgba(0,0,0,.38) 80%, rgba(0,0,0,.14) 92%, transparent 100%);
+}
+/* 2026-12-14 · La estrella abre el menú desde la parte superior: se despliega de arriba abajo
+   como un telón, y el navegador no salta al final del menú al abrirlo. */
+.menus { overflow-anchor: none; }
+.menus.nav-abriendo .seccion-in { animation: navMenuDesdeArriba 1.2s cubic-bezier(.22, .8, .3, 1) both; }
+@keyframes navMenuDesdeArriba {
+  from { clip-path: inset(0 0 100% 0); opacity: .3; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .menus.nav-abriendo .seccion-in { animation: none; } }
+/* 2026-12-14 · La estrella entera a la vista: antes era más alta que la pantalla y la punta
+   de arriba quedaba cortada (y tapada por la cabecera). */
+@media (orientation: landscape) {
+  .nav-estrella { left: 20%; top: 55%; width: min(140vw, 82svh); }
+}
+/* 2026-12-14 · Portada de solo cielo: hasta tocar la luna no se ve el resto de la página. */
+html.solo-cielo #menus ~ section, html.solo-cielo footer.pie { display: none !important; }
+body.cielo-entrando #lugar { animation: cieloEntra 1.2s ease both; }
+@keyframes cieloEntra { from { opacity: 0; } to { opacity: 1; } }
+/* La luna: mismo trazo dorado fino y mismo latido de luz que la estrella. */
+.cielo-luna { position: absolute; z-index: 3; left: auto; right: 5vw; top: 44%; transform: translate(0, -50%);
+  width: min(12vw, 24svh); aspect-ratio: 100 / 124; padding: 0; margin: 0; background: none; border: 0;
+  cursor: pointer; color: inherit; font: inherit;
+  animation: navEstrellaLatido 4.2s ease-in-out infinite; transition: filter .45s ease, transform .45s ease; }
+.cielo-luna-borde { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cielo-luna-borde text { font: 400 58px/1 var(--serif); fill: none; stroke: var(--oro, #f0cf86); stroke-width: .9; stroke-linejoin: round; }
+.cielo-luna-borde line { stroke: var(--oro, #f0cf86); stroke-width: .9; }
+.cielo-luna:hover, .cielo-luna:focus-visible { outline: none; filter: drop-shadow(0 0 40px rgba(240, 207, 134, .55));
+  transform: translate(0, -50%) scale(1.04); }
+.cielo-luna-texto { position: absolute; left: 50%; top: 106%; transform: translateX(-50%);
+  width: max-content; max-width: 16rem; display: grid; justify-items: center; gap: .55rem; text-align: center;
+  padding: .8rem .5rem;
+  background: radial-gradient(ellipse closest-side, rgba(0, 0, 0, .62), rgba(0, 0, 0, .3) 62%, transparent); }
+.cielo-luna-nombre { font: 400 clamp(.85rem, 2vw, 1.05rem)/1.2 var(--serif); letter-spacing: .3em;
+  text-transform: uppercase; color: rgba(240, 207, 134, .92); text-shadow: 0 0 14px rgba(255, 214, 130, .35); }
+.cielo-luna .nav-estrella-mini-orn { width: 9rem; }
+.cielo-luna-toca { font: italic 400 clamp(1rem, 2.2vw, 1.35rem)/1.35 var(--serif); color: rgba(251, 243, 223, .96);
+  text-shadow: 0 0 14px rgba(255, 214, 130, .35); }
+@media (orientation: portrait) {
+  .cielo-luna { right: 10vw; top: 76%; width: min(21vw, 14svh); }
+  .cielo-luna-texto { left: auto; right: 112%; top: 50%; transform: translateY(-50%); max-width: 11rem; width: 11rem; }
+  .cielo-luna .nav-estrella-mini-orn { width: 6rem; }
+  .cielo-luna-nombre { font-size: .8rem; letter-spacing: .2em; }
+  .cielo-luna-toca { font-size: 1.02rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cielo-luna { animation: none; transition: none; } body.cielo-entrando #lugar { animation: none; } }
+/* Mientras el menú de Navidad está abierto no se ve nada más de la web (se sale con «Ir a la web»). */
+#menus:not(.nav-cerrado) ~ section, body:has(#menus:not(.nav-cerrado)) footer.pie { display: none !important; }
+/* En la portada de solo cielo no hay barra superior: aparece al entrar en la web principal. */
+.cabecera { transition: opacity .8s ease, visibility .8s; }
+html.solo-cielo .cabecera { opacity: 0; visibility: hidden; pointer-events: none; }
+/* ===== 2026-12-14 · Zona de Navidad en proporción áurea =====
+   Horizontal: estrella centrada en el 61,8 % izquierdo; columna de textos en el 38,2 % derecho.
+   Vertical: «Felices fiestas» en la línea del 38,2 %, el logo para entrar hacia el 61,8 % + … */
+.menus .nav-estrella .nav-estrella-menu { display: none !important; }
+.nav-estrella.cielo-realce { filter: drop-shadow(0 0 44px rgba(240, 207, 134, .6)); }
+@media (orientation: landscape) {
+  .nav-estrella { left: 30.9%; top: 50%; width: min(56vw, 84svh); }
+}
+.cielo-col { position: absolute; z-index: 3; left: 61.8%; width: 38.2%; top: 0; bottom: 0; }
+.cielo-col > * { position: absolute; left: 50%; transform: translate(-50%, -50%); }
+.cielo-felices { top: 34%; display: grid; justify-items: center; gap: .7rem; text-align: center; width: max-content; max-width: 100%; }
+.cf-titulo { margin: 0; font: italic 400 clamp(2rem, 3.9vw, 3.6rem)/1.05 var(--serif); color: var(--oro, #f0cf86);
+  letter-spacing: .02em; text-shadow: 0 0 22px rgba(255, 214, 130, .35); }
+.cf-sub { margin: 0; font: 400 clamp(.72rem, 1.2vw, .9rem)/1.2 var(--serif); letter-spacing: .32em; text-transform: uppercase;
+  color: rgba(251, 243, 223, .85); }
+.cielo-felices .nav-estrella-mini-orn { width: 10rem; }
+.cielo-navidad { top: 50%; display: grid; justify-items: center; gap: .45rem; text-align: center; width: max-content; max-width: 100%;
+  background: none; border: 0; padding: .6rem 1rem; cursor: pointer; color: inherit; font: inherit; }
+.cielo-navidad .nav-estrella-mini-toca { font-size: clamp(1rem, 1.6vw, 1.3rem); }
+.cielo-navidad:hover .nav-estrella-mini-toca, .cielo-navidad:focus-visible .nav-estrella-mini-toca { color: var(--oro, #f0cf86); }
+.cielo-navidad:focus-visible { outline: 1px solid rgba(240, 207, 134, .5); outline-offset: 4px; }
+.cielo-col .cielo-luna { top: 67%; right: auto; left: 50%; transform: translate(-50%, -50%); width: min(6.2vw, 11svh); }
+.cielo-col .cielo-luna:hover, .cielo-col .cielo-luna:focus-visible { transform: translate(-50%, -50%) scale(1.04); }
+.cielo-col .cielo-luna-texto { top: 104%; gap: .35rem; padding: .4rem .5rem; }
+.cielo-col .cielo-luna-nombre { font-size: .78rem; letter-spacing: .26em; }
+.cielo-col .cielo-luna .nav-estrella-mini-orn { width: 6rem; }
+.cielo-col .cielo-luna-toca { font-size: clamp(.9rem, 1.3vw, 1.08rem); }
+/* Bolas de Navidad de trazo dorado, colgando del borde superior */
+.cielo-bolas { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.cielo-bola { position: absolute; top: 0; display: flex; flex-direction: column; align-items: center;
+  transform-origin: 50% 0; animation: cieloVaiven 7s ease-in-out infinite; }
+.cielo-bola::before { content: ""; width: 1px; height: var(--hilo); background: linear-gradient(180deg, rgba(240, 207, 134, 0), rgba(240, 207, 134, .7)); }
+.cielo-bola svg { width: var(--d); height: auto; overflow: visible; margin-top: -1px;
+  filter: drop-shadow(0 0 16px rgba(240, 207, 134, .28)); }
+.cielo-bola .b-aro, .cielo-bola .b-tapa, .cielo-bola .b-linea { fill: none; stroke: var(--oro, #f0cf86); stroke-width: .9; }
+.cielo-bola .b-bola { fill: rgba(240, 207, 134, .05); stroke: var(--oro, #f0cf86); stroke-width: 1.1; }
+.cielo-bola .b-linea { stroke-width: .7; opacity: .8; }
+.cielo-bola .b-estrella { fill: var(--oro, #f0cf86); opacity: .9; }
+.cb-1 { left: 72.8%; --hilo: 12svh; --d: clamp(2.6rem, 3.6vw, 3.6rem); }
+.cb-2 { left: 90.6%; --hilo: 21svh; --d: clamp(2rem, 2.7vw, 2.8rem); animation-duration: 8.5s; animation-delay: -3s; }
+@keyframes cieloVaiven { 0%, 100% { transform: translateX(-50%) rotate(-2.2deg); } 50% { transform: translateX(-50%) rotate(2.2deg); } }
+@media (orientation: portrait) {
+  .nav-estrella { left: 50%; top: 29%; width: min(94vw, 48svh); }
+  .cielo-col { left: 0; width: 100%; top: 56%; bottom: 0; display: grid; grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto; align-content: start; align-items: start; justify-items: center; row-gap: 2.2rem; padding: 0 1rem 1.6rem; }
+  .cielo-col > * { position: static; transform: none; }
+  .cielo-felices { grid-column: 1 / -1; gap: .45rem; }
+  .cf-titulo { font-size: clamp(1.9rem, 8.6vw, 2.6rem); }
+  .cf-sub { font-size: .7rem; letter-spacing: .26em; }
+  .cielo-felices .nav-estrella-mini-orn { width: 7rem; }
+  .cielo-navidad { padding: .4rem .3rem; max-width: 11rem; }
+  .cielo-navidad .nav-estrella-mini-nombre { font-size: .74rem; letter-spacing: .2em; }
+  .cielo-navidad .nav-estrella-mini-toca { font-size: .98rem; }
+  .cielo-col .cielo-luna { position: relative; left: auto; top: auto; transform: none; width: min(15vw, 9svh); margin-bottom: 3.6rem; }
+  .cielo-col .cielo-luna:hover, .cielo-col .cielo-luna:focus-visible { transform: scale(1.04); }
+  .cielo-col .cielo-luna-texto { top: 102%; left: 50%; right: auto; transform: translateX(-50%); width: 9rem; max-width: 9rem; text-align: center; }
+  .cielo-col .cielo-luna-texto, .cielo-col .cielo-luna-texto * { white-space: normal; }
+  .cielo-col .cielo-luna-nombre { font-size: .68rem; letter-spacing: .2em; }
+  .cielo-col .cielo-luna-toca { font-size: .9rem; }
+  .cb-1 { left: 9%; --hilo: 6svh; --d: 2.4rem; }
+  .cb-2 { left: 91%; --hilo: 10svh; --d: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .cielo-bola { animation: none; transform: translateX(-50%); } }
+/* 14-dic: estrella grande saliendo por la izquierda, como la foto del usuario; «Navidad 2026» sobre la estrella */
+@media (orientation: landscape) {
+  .nav-estrella { left: 20%; top: calc(40.7% + 10.7vw); width: 73vw; }
+  .cielo-col .cielo-navidad { left: -109.4%; top: calc(40.7% + 3.4vw); z-index: 4; gap: .3rem; padding: .3rem 1rem; }
+  .cielo-felices { top: 36%; }
+  .cielo-col .cielo-luna { top: 66%; }
+}
+/* 14-dic (2): estrella aún más grande con la punta entera; texto interior más grande;
+   sin bolas; a la derecha «Felices fiestas» y «De Floriana · Entrar en la web» (sin logo). */
+.cielo-bolas { display: none !important; }
+.cielo-col .cielo-luna { width: auto; display: block; }
+.cielo-col .cielo-luna-texto { position: static; transform: none; width: auto; max-width: none; display: grid; justify-items: center; gap: .5rem; }
+.cielo-col .cielo-luna .cielo-luna-nombre { font-size: clamp(.85rem, 1.1vw, 1.05rem); letter-spacing: .32em; }
+.cielo-col .cielo-luna .cielo-luna-toca { font-size: clamp(1.05rem, 1.6vw, 1.4rem); }
+.cielo-col .cielo-luna:hover .cielo-luna-toca, .cielo-col .cielo-luna:focus-visible .cielo-luna-toca { color: var(--oro, #f0cf86); }
+.cielo-santa-vuelo { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 40; pointer-events: none; }
+@media (orientation: landscape) {
+  .nav-estrella { left: 19%; top: calc(3svh + 40vw); width: 80vw; }
+  .nav-estrella .nav-estrella-santa { top: 50%; }
+  .cielo-col .cielo-navidad { left: -112%; top: calc(3svh + 33vw); gap: .45rem; max-width: none; white-space: nowrap; }
+  .cielo-navidad .nav-estrella-mini-nombre { font-size: clamp(1rem, 1.45vw, 1.5rem); }
+  .cielo-navidad .nav-estrella-mini-toca { font-size: clamp(1.1rem, 1.9vw, 2.3rem); }
+  .cielo-felices { top: 38.2%; }
+  .cielo-col .cielo-luna { top: 61.8%; }
+}
+@media (orientation: portrait) {
+  .nav-estrella { width: min(100vw, 54svh); top: 30%; }
+  .cielo-col .cielo-luna { margin-bottom: 0; align-self: center; }
+  .cielo-navidad .nav-estrella-mini-toca { font-size: 1.1rem; }
+}
+/* 14-dic (3): Nochevieja en la portada. Dos copas de trazo dorado (como la estrella) que
+   brindan; al tocarlas baja desde arriba su panel, negro con estrellas: «Próximamente…». */
+.cielo-nochevieja { display: grid; justify-items: center; gap: .4rem; text-align: center; width: max-content; max-width: 100%;
+  background: none; border: 0; padding: .4rem 1rem; cursor: pointer; color: inherit; font: inherit; }
+.cielo-copas { width: min(7vw, 13svh); height: auto; overflow: visible; margin-bottom: .2rem;
+  filter: drop-shadow(0 0 6px rgba(255, 205, 110, .55)); }
+.cielo-copas g, .cielo-copas path, .cielo-copas line { fill: none; stroke: #f0cf86; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cielo-copas .cp-vino { stroke-width: 1; opacity: .8; }
+.cielo-copas .cp-burbuja { fill: #ffe2a0; stroke: none; animation: cpSube 2.8s ease-in infinite; }
+.cielo-copas .cp-burbuja.b2 { animation-delay: -.9s; } .cielo-copas .cp-burbuja.b3 { animation-delay: -1.8s; }
+@keyframes cpSube { 0% { transform: translateY(6px); opacity: 0; } 25% { opacity: .9; } 100% { transform: translateY(-10px); opacity: 0; } }
+.cielo-copas .cp-chispa { fill: #ffe2a0; stroke: none; transform-box: fill-box; transform-origin: 50% 50%;
+  animation: cpChispa 3.2s ease-in-out infinite; }
+@keyframes cpChispa { 0%, 100% { opacity: .25; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.1); } }
+.cielo-copas .cp-gira { transform-box: fill-box; transform-origin: 50% 100%; animation: cpBrindis 6s ease-in-out infinite; }
+.cielo-copas .cp-der .cp-gira { animation-name: cpBrindisD; }
+@keyframes cpBrindis { 0%, 80%, 100% { transform: rotate(0); } 86% { transform: rotate(-5deg); } 91% { transform: rotate(1.5deg); } }
+@keyframes cpBrindisD { 0%, 80%, 100% { transform: rotate(0); } 86% { transform: rotate(5deg); } 91% { transform: rotate(-1.5deg); } }
+.cielo-nochevieja:hover .nav-estrella-mini-toca, .cielo-nochevieja:focus-visible .nav-estrella-mini-toca { color: var(--oro, #f0cf86); }
+.cielo-nochevieja:focus-visible { outline: 1px solid rgba(240, 207, 134, .5); outline-offset: 4px; }
+.cielo-nochevieja .nav-estrella-mini-toca { font-size: clamp(.95rem, 1.3vw, 1.15rem); }
+@media (orientation: landscape) {
+  .cielo-felices { top: 23.6%; }
+  .cielo-col .cielo-nochevieja { top: 50%; }
+  .cielo-col .cielo-luna { top: 76.4%; }
+}
+@media (orientation: portrait) {
+  .cielo-col { grid-template-rows: auto auto auto; row-gap: 1.5rem; }
+  .cielo-col .cielo-luna { grid-column: 1 / -1; }
+  .cielo-copas { width: 2.6rem; }
+  .cielo-nochevieja { padding: .2rem .3rem; }
+  .cielo-nochevieja .nav-estrella-mini-nombre { font-size: .74rem; letter-spacing: .2em; }
+  .cielo-nochevieja .nav-estrella-mini-toca { font-size: .98rem; }
+}
+.cielo-nv-panel { position: fixed; inset: 0; z-index: 80; background: #000; overflow: hidden;
+  display: grid; place-items: center; transform: translateY(-100%);
+  transition: transform 1.15s cubic-bezier(.65, 0, .35, 1); }
+.cielo-nv-panel.abierto { transform: none; }
+.cielo-nv-panel .nv-estrellas { position: absolute; left: 0; top: 0; width: 1px; height: 1px; border-radius: 50%; }
+.nv-caja { position: relative; display: grid; justify-items: center; gap: .9rem; text-align: center; padding: 2rem 1.5rem;
+  opacity: 0; transition: opacity .9s ease .55s; }
+.cielo-nv-panel.abierto .nv-caja { opacity: 1; }
+.nv-copas { width: min(26vw, 22svh); margin-bottom: .6rem; }
+.nv-sobre { margin: 0; font: 400 clamp(.8rem, 1.2vw, 1rem)/1.2 var(--serif); letter-spacing: .32em; text-transform: uppercase; color: rgba(251, 243, 223, .85); }
+.nv-titulo { margin: 0; font: italic 400 clamp(2.2rem, 5.2vw, 4.2rem)/1.05 var(--serif); color: var(--oro, #f0cf86);
+  text-shadow: 0 0 22px rgba(255, 214, 130, .35); }
+.nv-caja .nav-estrella-mini-orn { width: 10rem; }
+.nv-pronto { margin: .4rem 0 1rem; font: italic 400 clamp(1.3rem, 2.4vw, 1.9rem)/1.3 var(--serif); color: #fbf3df; }
+.nv-volver { font: 400 .85rem/1 var(--serif); letter-spacing: .3em; text-transform: uppercase; color: var(--oro, #f0cf86);
+  background: none; border: 1px solid rgba(240, 207, 134, .55); padding: .9rem 1.8rem; cursor: pointer; transition: background .3s, color .3s; }
+.nv-volver:hover, .nv-volver:focus-visible { background: var(--oro, #f0cf86); color: #000; }
+html.nv-abierto { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .cielo-nv-panel { transition: none; } .cielo-copas * { animation: none !important; } }
+/* 14-dic (4): composición de la portada. «Felices fiestas» grande y centrado arriba;
+   debajo, de izquierda a derecha, la estrella (Navidad), las copas (Nochevieja, 2/3 de
+   la estrella) y un globo (la web, 1/3), todo en trazo dorado y con los pies alineados. */
+#menus .nav-estrella-caja { --S: min(54vw, 88svh); --B: 78%; }
+#menus .nav-estrella { left: 19%; top: calc(3svh + var(--S) / 2); width: var(--S); }
+#menus .cielo-col { left: 0; width: 100%; top: 0; bottom: 0; display: block; padding: 0; pointer-events: none; }
+#menus .cielo-col > * { pointer-events: auto; position: absolute; }
+#menus .cielo-felices { left: 50%; top: 12%; transform: translate(-50%, -50%); width: max-content; gap: .8rem; }
+#menus .cf-titulo { font-size: clamp(3rem, 7vw, 7.5rem); }
+#menus .cf-sub { font-size: clamp(.85rem, 1.35vw, 1.25rem); letter-spacing: .4em; }
+#menus .cielo-felices .nav-estrella-mini-orn { width: clamp(10rem, 22vw, 20rem); }
+#menus .cielo-col .cielo-navidad { left: 19%; top: calc(3svh + var(--S) * .4025); transform: translate(-50%, -50%); }
+#menus .cielo-col .cielo-nochevieja, #menus .cielo-col .cielo-luna {
+  top: calc(var(--B) - var(--S) * .68); transform: translateX(-50%); gap: .45rem; padding: 0 .5rem; }
+#menus .cielo-col .cielo-nochevieja { left: 63%; }
+#menus .cielo-col .cielo-luna { left: 87%; top: calc(var(--B) - var(--S) * .34); }
+#menus .cielo-col .cielo-luna:hover, #menus .cielo-col .cielo-luna:focus-visible { transform: translateX(-50%) scale(1.03); }
+#menus .cielo-copas { width: calc(var(--S) * .68); margin: 0; }
+.cielo-globo { display: block; width: calc(var(--S) * .34); height: auto; overflow: visible; margin: 0 auto .45rem;
+  filter: drop-shadow(0 0 6px rgba(255, 205, 110, .55)); }
+.cielo-globo circle, .cielo-globo ellipse, .cielo-globo line, .cielo-globo path {
+  fill: none; stroke: #f0cf86; stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.cielo-globo .cg-meridiano { animation: cgGira 9s linear infinite; }
+.cielo-globo .m2 { animation-delay: -4.5s; }
+@keyframes cgGira { 0% { rx: 44px; opacity: .2; } 50% { rx: 22px; opacity: 1; } 100% { rx: 0px; opacity: .2; } }
+.cielo-copas g, .cielo-copas path, .cielo-copas line { vector-effect: non-scaling-stroke; }
+#menus .cielo-col .cielo-luna-texto { position: static; transform: none; }
+@media (orientation: portrait) {
+  #menus .nav-estrella-caja { --S: min(80vw, 36svh); --B: calc(26svh + var(--S) * 1.68); }
+  #menus .nav-estrella { left: 50%; top: calc(22svh + var(--S) / 2); }
+  #menus .cielo-felices { top: 13%; gap: .5rem; }
+  #menus .cf-titulo { font-size: clamp(2.4rem, 11vw, 3.6rem); }
+  #menus .cf-sub { font-size: .72rem; }
+  #menus .cielo-col .cielo-navidad { left: 50%; top: calc(22svh + var(--S) * .43); max-width: 70vw; white-space: normal; }
+  #menus .cielo-col .cielo-nochevieja { left: 34%; }
+  #menus .cielo-col .cielo-luna { left: 78%; }
+  #menus .cielo-col .cielo-nochevieja .nav-estrella-mini-nombre, #menus .cielo-col .cielo-luna-nombre { font-size: .66rem; letter-spacing: .18em; }
+  #menus .cielo-col .cielo-nochevieja .nav-estrella-mini-toca, #menus .cielo-col .cielo-luna-toca { font-size: .9rem; }
+}
+/* ajustes finos de la composición */
+#menus .nav-estrella-caja { --B: 81%; }
+.cielo-copas g, .cielo-copas path, .cielo-copas line, .cielo-globo circle, .cielo-globo ellipse, .cielo-globo line, .cielo-globo path { stroke-width: 2.2; }
+#menus .cielo-col .cielo-nochevieja .nav-estrella-mini-nombre, #menus .cielo-col .cielo-luna-nombre { font-size: clamp(.8rem, 1.1vw, 1.05rem); letter-spacing: .32em; }
+#menus .cielo-col .cielo-nochevieja .nav-estrella-mini-toca, #menus .cielo-col .cielo-luna-toca { font-size: clamp(1.05rem, 1.6vw, 1.4rem); }
+#menus .cielo-col .cielo-luna, #menus .cielo-col .cielo-nochevieja { width: max-content; white-space: nowrap; }
+@media (orientation: portrait) {
+  #menus .nav-estrella-caja { --S: min(76vw, 33svh); --B: calc(29svh + var(--S) * 1.66); }
+  #menus .nav-estrella { top: calc(25svh + var(--S) / 2); }
+  #menus .cielo-felices { top: 16.5%; }
+  #menus .cielo-col .cielo-navidad { top: calc(25svh + var(--S) * .47); white-space: nowrap; max-width: none; gap: .25rem; }
+  #menus .cielo-col .cielo-navidad .nav-estrella-mini-nombre { font-size: .62rem; letter-spacing: .2em; }
+  #menus .cielo-col .cielo-navidad .nav-estrella-mini-toca { font-size: .8rem; }
+  #menus .cielo-col .cielo-nochevieja .nav-estrella-mini-nombre, #menus .cielo-col .cielo-luna-nombre { font-size: .62rem; letter-spacing: .18em; }
+  #menus .cielo-col .cielo-nochevieja .nav-estrella-mini-toca, #menus .cielo-col .cielo-luna-toca { font-size: .88rem; }
+  #menus .cielo-col .cielo-luna { left: 76%; }
+}
+/* 14-dic (5): la estrella vuelve a ser la grande de antes (80vw, punta entera, sale por la
+   izquierda); las copas y el globo, ambos a 1/3 de la estrella, a su derecha con los pies alineados. */
+#menus .nav-estrella-caja { --X: min(24vw, 37svh); --B: 82%; }
+#menus .nav-estrella { left: 19%; top: calc(3svh + 40vw); width: 80vw; }
+#menus .cielo-col .cielo-navidad { left: 19%; top: calc(3svh + 33vw); }
+#menus .cielo-col .cielo-nochevieja, #menus .cielo-col .cielo-luna { top: calc(var(--B) - var(--X)); }
+#menus .cielo-col .cielo-nochevieja { left: 66%; }
+#menus .cielo-col .cielo-luna { left: 87%; }
+#menus .cielo-copas { width: var(--X); }
+#menus .cielo-globo { width: var(--X); }
+@media (orientation: portrait) {
+  #menus .nav-estrella-caja { --S: min(100vw, 46svh); --X: calc(var(--S) * .34); --B: calc(25svh + var(--S) * .905 + var(--X)); }
+  #menus .nav-estrella { left: 50%; top: calc(22svh + var(--S) / 2); width: var(--S); }
+  #menus .cielo-col .cielo-navidad { left: 50%; top: calc(22svh + var(--S) * .47); }
+  #menus .cielo-col .cielo-nochevieja { left: 30%; }
+  #menus .cielo-col .cielo-luna { left: 72%; }
+}
+/* 14-dic (6): bienvenida sin la niebla del centro; nebulosa de purpurina de lado a lado
+   (lienzo .intro-nebulosa, detrás de las estrellas) y «Desliza» sobre el ratoncito. */
+.navidad .intro.intro-navidad.con-nebulosa { background: #000; isolation: isolate; }
+.intro-nebulosa { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
+.intro .bajar[data-desliza]::after { content: attr(data-desliza); position: absolute; left: 50%; bottom: calc(100% + .8rem);
+  transform: translateX(-50%); font: 400 .72rem/1 var(--serif); letter-spacing: .38em; padding-left: .38em; text-transform: uppercase;
+  color: rgba(240, 207, 134, .85); white-space: nowrap; }
+/* 14-dic (7): copas y globo rehechos con el mismo trazo y brillo que la estrella
+   (mismo grosor, mismo latido de luz), y la misma raya con punto bajo cada título. */
+#menus .nav-estrella-caja { --trazo: max(2px, .32vw); }
+.cielo-copas, .cielo-globo { overflow: visible; animation: navEstrellaLatido 4.5s ease-in-out infinite; }
+.cielo-copas *, .cielo-globo * { vector-effect: non-scaling-stroke; }
+.cielo-copas .cp-trazo, .cielo-globo .cp-trazo { fill: none; stroke: var(--oro, #f0cf86); stroke-width: var(--trazo, 2.4px); stroke-linejoin: round; stroke-linecap: round; }
+.cielo-copas .cp-fino, .cielo-globo .cp-fino { fill: none; stroke: var(--oro, #f0cf86); stroke-width: calc(var(--trazo, 2.4px) * .55); stroke-linecap: round; }
+.cielo-globo .cp-atras { opacity: .35; }
+.cielo-copas .cp-liquido { fill: rgba(240, 207, 134, .13); stroke: none; }
+.cielo-copas .cp-superficie { fill: none; stroke: rgba(255, 226, 160, .75); stroke-width: calc(var(--trazo, 2.4px) * .45); }
+.cielo-copas .cp-burbuja.b4 { animation-delay: -2.4s; }
+#menus .cielo-col .cielo-nochevieja, #menus .cielo-col .cielo-luna { top: calc(var(--B) - var(--X) * 1.1667); }
+#menus .cielo-globo { margin-bottom: .45rem; }
+#menus .cielo-copas { margin-bottom: .45rem; }
+.cielo-nochevieja .nav-estrella-mini-orn, .cielo-navidad .nav-estrella-mini-orn { width: 6rem; }
+.nv-copas { width: min(22vw, 24svh); }
+.cielo-globo .cp-tenue { opacity: .6; }
+/* 14-dic (8): copas y globo con el mismo efecto al pasar el ratón (crecen un poco y brillan
+   más), y colocados en diagonal junto a la estrella: las copas a media altura y el globo más
+   abajo, siguiendo la caída de su brazo derecho. */
+#menus .cielo-col .cielo-nochevieja, #menus .cielo-col .cielo-luna {
+  animation: navEstrellaLatido 4.2s ease-in-out infinite; transition: filter .45s ease, transform .45s ease; outline: none; }
+#menus .cielo-col .cielo-nochevieja:hover, #menus .cielo-col .cielo-nochevieja:focus-visible,
+#menus .cielo-col .cielo-luna:hover, #menus .cielo-col .cielo-luna:focus-visible {
+  animation: none; filter: drop-shadow(0 0 40px rgba(240, 207, 134, .55)); }
+#menus .cielo-col .cielo-nochevieja:hover .nav-estrella-mini-toca, #menus .cielo-col .cielo-nochevieja:focus-visible .nav-estrella-mini-toca,
+#menus .cielo-col .cielo-luna:hover .cielo-luna-toca, #menus .cielo-col .cielo-luna:focus-visible .cielo-luna-toca { color: var(--oro, #f0cf86); }
+@media (orientation: landscape) {
+  #menus .cielo-col .cielo-nochevieja { left: 65%; top: 48%; transform: translate(-50%, -50%); }
+  #menus .cielo-col .cielo-luna { left: 85%; top: 70%; transform: translate(-50%, -50%); }
+  #menus .cielo-col .cielo-nochevieja:hover, #menus .cielo-col .cielo-nochevieja:focus-visible,
+  #menus .cielo-col .cielo-luna:hover, #menus .cielo-col .cielo-luna:focus-visible { transform: translate(-50%, -50%) scale(1.03); }
+}
+@media (orientation: portrait) {
+  #menus .cielo-col .cielo-nochevieja { top: calc(var(--B) - var(--X) * 1.1667 - 2.5svh); }
+  #menus .cielo-col .cielo-luna { top: calc(var(--B) - var(--X) * 1.1667 + 2.5svh); }
+  #menus .cielo-col .cielo-nochevieja:hover, #menus .cielo-col .cielo-nochevieja:focus-visible,
+  #menus .cielo-col .cielo-luna:hover, #menus .cielo-col .cielo-luna:focus-visible { transform: translateX(-50%) scale(1.03); }
+}
+/* 14-dic (9): para entrar en la web, una estrella fugaz que hace de flecha (sustituye al globo). */
+#menus .cielo-fugaz { display: block; width: calc(var(--X) * 1.25); height: auto; overflow: visible; margin: 0 auto .3rem;
+  animation: navEstrellaLatido 4.5s ease-in-out infinite; }
+.cielo-fugaz * { vector-effect: non-scaling-stroke; }
+.cielo-fugaz .cp-trazo { fill: none; stroke: var(--oro, #f0cf86); stroke-width: var(--trazo, 2.4px); stroke-linejoin: round; }
+.cielo-fugaz .fg-cuña { fill: url(#fgEstela); opacity: .35; }
+.cielo-fugaz .fg-linea { fill: none; stroke: url(#fgEstela); stroke-width: calc(var(--trazo, 2.4px) * .5); stroke-linecap: round; }
+.cielo-fugaz .fg-gruesa { stroke-width: var(--trazo, 2.4px); }
+.cielo-fugaz .fg-chispa { fill: #ffe2a0; animation: cpChispa 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.cielo-fugaz .fg-chispa.c2 { animation-delay: -.9s; } .cielo-fugaz .fg-chispa.c3 { animation-delay: -1.7s; }
+.cielo-fugaz .fg-www { font: italic 400 19px/1 var(--serif); letter-spacing: .3em; fill: var(--oro, #f0cf86); }
+.cielo-fugaz .fg-todo { transform: rotate(12deg); transform-origin: 120px 60px; transition: transform .6s cubic-bezier(.3, 0, .2, 1); }
+#menus .cielo-col .cielo-luna:hover .fg-todo, #menus .cielo-col .cielo-luna:focus-visible .fg-todo { transform: translateX(10px) rotate(12deg); }
+@media (orientation: landscape) { #menus .cielo-col .cielo-luna { left: 86%; top: 76%; } }
+@media (orientation: portrait) { #menus .cielo-fugaz { width: calc(var(--X) * 1.45); } #menus .cielo-col .cielo-luna { left: 70%; } }
+/* 14-dic (10): copas grandes, cortadas por la derecha (crecen hacia dentro al pasar el ratón),
+   con su texto a la izquierda; y la web, una estrella fugaz de luz como la estela del trineo. */
+#menus .nav-estrella-caja { --C: min(44vw, 70svh); }
+#menus .cielo-col .cielo-nochevieja { left: auto; right: calc(var(--C) * -.38); top: 23svh; transform: none; transform-origin: 100% 50%;
+  display: block; width: var(--C); padding: 0; }
+#menus .cielo-col .cielo-nochevieja:hover, #menus .cielo-col .cielo-nochevieja:focus-visible { transform: scale(1.03); }
+#menus .cielo-copas { width: var(--C); margin: 0; display: block; }
+.cielo-nochevieja .cn-texto { position: absolute; right: 100%; top: 36%; display: grid; justify-items: center; gap: .45rem;
+  text-align: center; white-space: nowrap; padding-right: .5rem; }
+#menus .cielo-fugaz { animation: none; filter: none; width: calc(var(--X) * 1.35); height: calc(var(--X) * .675); margin: 0 auto .2rem; }
+@media (orientation: landscape) {
+  #menus .cielo-col .cielo-luna { left: 60%; top: 80%; transform: translate(-50%, -50%); }
+}
+@media (orientation: portrait) {
+  #menus .nav-estrella-caja { --C: min(60vw, 34svh); }
+  #menus .cielo-col .cielo-nochevieja { top: calc(22svh + var(--S) * .95); }
+  .cielo-nochevieja .cn-texto { top: 40%; }
+  #menus .cielo-col .cielo-luna { left: 30%; top: calc(22svh + var(--S) * .95 + var(--C) * .62); transform: translateX(-50%); }
+  #menus .cielo-col .cielo-luna:hover, #menus .cielo-col .cielo-luna:focus-visible { transform: translateX(-50%) scale(1.03); }
+}
+@media (orientation: landscape) {
+  #menus .nav-estrella-caja { --C: min(40vw, 63svh); }
+  #menus .cielo-col .cielo-nochevieja { right: calc(var(--C) * -.32); top: 25svh; }
+}
+@media (orientation: portrait) {
+  #menus .nav-estrella-caja { --S: min(90vw, 40svh); --C: 56vw; }
+  #menus .cielo-col .cielo-nochevieja { right: calc(var(--C) * -.32); top: calc(23svh + var(--S) * .905); }
+  .cielo-nochevieja .cn-texto { top: 14%; }
+  #menus .cielo-fugaz { width: calc(var(--X) * 1.75); height: calc(var(--X) * .875); }
+  #menus .cielo-col .cielo-luna { left: 31%; top: calc(23svh + var(--S) * .905 + var(--C) * .42); }
+}
+/* 14-dic (11): copas rectas, de la misma altura que la estrella (empiezan a su altura y se
+   cortan por la derecha y por abajo como ella); en vez de texto, burbujas con 2·0·2·7.
+   La estrella fugaz de la web queda quitada de momento. */
+#menus .cielo-col .cielo-luna { display: none !important; }
+.cielo-nochevieja .cn-texto { display: none; }
+#menus .cielo-copas { width: auto; height: calc(80vw * .905 * 136 / 134); animation: navEstrellaLatido 4.5s ease-in-out infinite; }
+#menus .cielo-col .cielo-nochevieja { left: 71.8%; right: auto; top: 3svh; width: auto; transform-origin: 30% 30%; }
+#menus .cielo-col .cielo-nochevieja:hover, #menus .cielo-col .cielo-nochevieja:focus-visible { transform: scale(1.03); }
+.cielo-copas .cp-numero circle { fill: rgba(255, 226, 160, .08); stroke: #ffe2a0; stroke-width: calc(var(--trazo, 2.4px) * .4); }
+.cielo-copas .cp-numero text { font: italic 400 5.6px/1 var(--serif); fill: #fff4d8; stroke: none; }
+.nv-copas { width: auto; height: min(30svh, 40vw); }
+@media (orientation: portrait) {
+  #menus .cielo-copas { height: calc(var(--S) * .905); }
+  #menus .cielo-col .cielo-nochevieja { left: calc(100% - var(--S) * .905 * 80 / 136 * .62); top: calc(23svh + var(--S) * .905); }
+}
+.cielo-copas .cp-tallo { fill: none; stroke: var(--oro, #f0cf86); stroke-width: calc(var(--trazo, 2.4px) * .8); stroke-linecap: round; }
+.cielo-copas .cp-liquido { fill: rgba(255, 236, 190, .075); }
+
+/* 12 · Copas enteras (se ve el pie) y solo 1/3 de la copa derecha fuera de pantalla.
+   Alto de las copas = --CH; ancho del dibujo = --CH·80/136; la 2.ª copa acaba en x 73 de 80,
+   y se deja ver hasta x 63 (2/3 de su ancho). */
+#menus .nav-estrella-caja { --CH: min(calc(80vw * .905 * 136 / 134), 94svh); }
+#menus .cielo-copas { height: var(--CH); }
+#menus .cielo-col .cielo-nochevieja { left: calc(100% - var(--CH) * 63 / 136); }
+@media (orientation: portrait) {
+  #menus .nav-estrella-caja { --CH: calc(var(--S) * .905); }
+  #menus .cielo-copas { height: var(--CH); }
+  #menus .cielo-col .cielo-nochevieja { left: calc(100% - var(--CH) * 63 / 136); }
+}

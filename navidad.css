@@ -1,0 +1,94 @@
+/* FLORIANA · temática de Navidad (se activa con tema: 'navidad' en datos.js) */
+:root { --oro: #f0cf86; --oro-claro: #fff1cc; --oro-linea: rgba(240, 207, 134, .38); }
+
+/* ---------- fondo de luces, fundido con los apartados vecinos ---------- */
+.menus.tema-navidad { background: linear-gradient(180deg, #000 0%, #000 84%, #1a120b 100%); }
+.menus.tema-navidad::before { z-index: 1; background: radial-gradient(ellipse 42% 48% at 50% 50%, rgba(0, 0, 0, .5), transparent 80%); }
+.menus.tema-navidad .eclipse { display: none; }
+.luces-navidad { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
+.tema-luces { position: relative; isolation: isolate; }
+.tema-luces > .luces-navidad { z-index: -1; }
+/* paso suave del negro al crema de "Nuestra esencia" */
+.menus.tema-navidad + .lugar { position: relative; box-shadow: inset 0 26px 40px -30px rgba(26, 18, 11, .55); }
+.menus.tema-navidad + .lugar::before { content: ""; position: absolute; left: 50%; top: 0; width: min(22rem, 60vw); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #c99a45, transparent); }
+
+/* ---------- el menú: sin marco, los pasos repartidos por el cielo ---------- */
+.tema-navidad .menu-gran { width: min(100%, 74rem); padding: 3.4rem 1.5rem 3rem; text-align: center; border: 0; box-shadow: none; background: none; }
+.tema-navidad .menu-gran::before, .tema-navidad .menu-gran::after { content: none; }
+
+/* cabecera */
+.tema-navidad .mg-etiqueta { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin: 0 0 1rem; font-size: .7rem; letter-spacing: .42em; color: var(--oro); }
+.tema-navidad .mg-etiqueta::before, .tema-navidad .mg-etiqueta::after { content: ""; width: 3.2rem; height: 1px; background: linear-gradient(90deg, transparent, var(--oro)); }
+.tema-navidad .mg-etiqueta::after { transform: scaleX(-1); }
+.tema-navidad .mg-nombre { font-size: clamp(2.2rem, 6.4vw, 3.9rem); letter-spacing: .14em; background: linear-gradient(180deg, var(--oro-claro) 0%, var(--oro) 48%, #b98a3c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 0 18px rgba(255, 214, 130, .28)); }
+.tema-navidad .mg-orn { margin: 2rem auto 2.6rem; max-width: 18rem; }
+.tema-navidad .mg-orn::before, .tema-navidad .mg-orn::after { background: linear-gradient(90deg, transparent, var(--oro)); }
+.tema-navidad .mg-orn i { width: 6px; height: 6px; background: var(--oro); box-shadow: 0 0 10px rgba(255, 220, 140, .9), -14px 0 0 -1px rgba(240, 207, 134, .55), 14px 0 0 -1px rgba(240, 207, 134, .55); }
+
+/* pasos numerados en romano, repartidos en zigzag: izquierda, derecha, centro... */
+.tema-navidad .mg-pasos { display: grid; gap: 2.2rem; counter-reset: paso; }
+.tema-navidad .mg-paso { counter-increment: paso; position: relative; padding: 1.4rem 1.8rem;
+  background: radial-gradient(ellipse closest-side, rgba(0, 0, 0, .78), rgba(0, 0, 0, .45) 60%, transparent); }
+.tema-navidad .mg-paso::before { content: counter(paso, upper-roman); display: block; margin: 0 0 .45rem; font: italic 400 2.1rem/1 var(--serif); color: var(--oro); letter-spacing: .04em; text-shadow: 0 0 18px rgba(255, 214, 130, .45); }
+.tema-navidad .mg-paso-t { margin: 0 0 .8rem; font-size: .64rem; letter-spacing: .4em; color: rgba(240, 207, 134, .78); }
+.tema-navidad .mg-platos { gap: .45rem; }
+.tema-navidad .mg-platos li { font: italic 400 1.08rem/1.5 var(--serif); color: #fbf3df; text-shadow: 0 1px 12px rgba(0, 0, 0, .9); }
+
+@media (min-width: 900px) {
+  .tema-navidad .mg-pasos { grid-template-columns: 1.15fr 1fr 1.15fr; column-gap: 2rem; row-gap: 0; margin: 0 auto; }
+  .tema-navidad .mg-paso { max-width: 25rem; }
+  .tema-navidad .mg-paso:nth-child(3n+1) { grid-column: 1; justify-self: start; text-align: left; }
+  .tema-navidad .mg-paso:nth-child(3n+2) { grid-column: 3; justify-self: end; text-align: right; margin-top: 3.5rem; }
+  .tema-navidad .mg-paso:nth-child(3n) { grid-column: 2; justify-self: center; text-align: center; margin: -1.5rem 0 1rem; }
+  .tema-navidad .mg-paso:nth-child(1) { grid-row: 1; } .tema-navidad .mg-paso:nth-child(2) { grid-row: 1; }
+  .tema-navidad .mg-paso:nth-child(3) { grid-row: 2; }
+  .tema-navidad .mg-paso:nth-child(4) { grid-row: 3; } .tema-navidad .mg-paso:nth-child(5) { grid-row: 3; }
+  .tema-navidad .mg-paso:nth-child(6) { grid-row: 4; }
+}
+
+/* precio, notas y reservas */
+.tema-navidad .mg-precio { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1.4rem; }
+.tema-navidad .mg-precio strong { order: 2; font-size: clamp(2.6rem, 6vw, 3.4rem); color: var(--oro); text-shadow: 0 0 22px rgba(255, 214, 130, .35); }
+.tema-navidad .mg-pvp { order: 1; } .tema-navidad .mg-iva { order: 3; }
+.tema-navidad .mg-pvp, .tema-navidad .mg-iva { color: rgba(251, 243, 223, .72); }
+.tema-navidad .mg-notas { display: grid; gap: .25rem; max-width: 36rem; margin-top: 2rem; }
+.tema-navidad .mg-notas p { font: italic 400 .86rem/1.6 var(--serif); color: rgba(251, 243, 223, .68); }
+.tema-navidad .mg-reserva { margin-top: 2.6rem; padding-top: 0; border-top: 0; display: grid; justify-items: center; gap: .7rem; }
+.tema-navidad .mg-reserva-t { margin: 0; color: rgba(240, 207, 134, .8); }
+.tema-navidad .mg-tel { display: inline-block; padding: .75rem 2rem; border: 1px solid rgba(240, 207, 134, .55); color: var(--oro); font-size: 1.35rem; letter-spacing: .18em; transition: background .3s, box-shadow .3s, color .3s; }
+.tema-navidad .mg-tel:hover { color: #1a120b; background: var(--oro); box-shadow: 0 0 28px rgba(255, 214, 130, .45); }
+
+@media (max-width: 899px) {
+  .tema-navidad .mg-paso { max-width: 21rem; }
+  .tema-navidad .mg-paso:nth-child(3n+1) { justify-self: start; text-align: left; }
+  .tema-navidad .mg-paso:nth-child(3n+2) { justify-self: end; text-align: right; }
+  .tema-navidad .mg-paso:nth-child(3n) { justify-self: center; text-align: center; }
+}
+@media (max-width: 640px) {
+  .tema-navidad .menu-gran { padding: 2.6rem .4rem 2.4rem; }
+  .tema-navidad .mg-paso { padding: 1rem 1.1rem; max-width: 88%; }
+  .tema-navidad .mg-etiqueta { letter-spacing: .3em; gap: .7rem; }
+  .tema-navidad .mg-etiqueta::before, .tema-navidad .mg-etiqueta::after { width: 1.6rem; }
+}
+
+/* Papá Noel que cruza el cielo (por encima del menú) */
+.cielo-viajeros { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+
+/* adornos del menú: guirnaldas, bolas, destellos y nieve (por detrás del texto) */
+.adornos-navidad { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+/* el logo, integrado en el menú: ocupa el adorno que hay bajo el título, en dorado */
+.tema-navidad .mg-cab + .mg-orn { max-width: none; width: clamp(5rem, 11vw, 7.5rem); height: clamp(5.5rem, 12vw, 8rem); margin: 1.6rem auto 2.4rem;
+  background: linear-gradient(180deg, #fff1cc 0%, #f0cf86 45%, #b98a3c 100%);
+  -webkit-mask: url(images/logo-blanco.png) center / contain no-repeat; mask: url(images/logo-blanco.png) center / contain no-repeat;
+  filter: drop-shadow(0 0 14px rgba(255, 210, 120, .45)); }
+.tema-navidad .mg-cab + .mg-orn::before, .tema-navidad .mg-cab + .mg-orn::after, .tema-navidad .mg-cab + .mg-orn i { display: none; }
+
+/* entrada con el logo, unida al menú: mismo cielo negro con luces, sin corte entre las dos */
+.navidad .intro.intro-navidad { background: radial-gradient(ellipse 50% 40% at 50% 46%, rgba(255, 200, 110, .10), transparent 70%), #000; }
+.intro-navidad .luces-navidad { -webkit-mask-image: none; mask-image: none; }
+.intro-navidad .bajar { z-index: 2; }
+.menus.tema-navidad > .luces-navidad { -webkit-mask-image: linear-gradient(180deg, #000 0, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 88%, transparent 100%); }
+/* el logo de la entrada (y el de la cabecera, en el que se convierte al bajar) en dorado */
+.navidad .intro-marca img, .navidad .cabecera .marca-logo img { filter: brightness(.9) sepia(.9) saturate(1.5) hue-rotate(-12deg) drop-shadow(0 0 14px rgba(255, 210, 120, .35)); }

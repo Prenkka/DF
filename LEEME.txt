@@ -1,0 +1,62 @@
+FLORIANA · restaurante de autor entre castaños
+==============================================
+
+VERLA:  abre index.html con doble clic.
+
+EDITAR: todo el contenido está en datos.js (nombre, lema, textos ES/EN,
+        contacto, horario, menú degustación y carta). Lo marcado con
+        (EJEMPLO) es relleno que hay que sustituir por los datos reales.
+        Colores y tipografía: principio de estilo.css.
+        La tipografía es la del logo (DejaVu Serif, licencia libre que permite
+        usarla en webs); está en la carpeta fonts/ y no hace falta instalar nada.
+        Logo en images/logo-blanco.png y images/logo-negro.png (fondo transparente).
+        Paleta: negro pizarra, miel, castaña y piedra, con apenas un toque de verde.
+
+PORTADA: ahora es un dibujo de un bosque de castaños con hojas que caen.
+        Cuando tengas una foto real, guárdala como images/portada.jpg y
+        quita el "//" de la línea  portada: 'images/portada.jpg'  en datos.js:
+        la foto sustituye al dibujo.
+        images/lugar.jpg -> foto opcional del apartado "Un lugar entre castaños".
+
+FOTOS Y VÍDEOS (crea las carpetas junto a index.html):
+        Para un plato:  foto: 'images/x.jpg'   y/o   video: 'videos/x.mp4'
+        (vídeo corto, sin sonido: se reproduce solo al verlo en la carta)
+        Galería: galeria: ['images/g1.jpg', ...] en datos.js y aparece sola.
+
+CARTA: es una página anidada independiente (carpeta carta/). Los platos se editan
+        en datos.js como siempre; en la portada solo salen los destacados con un
+        botón que lleva a la carta completa.
+
+EVENTOS: la pestaña "Eventos" abre la web anidada de la carpeta eventos/ (misma
+        identidad, contacto y logo). Sus textos, tipos de evento y próximos
+        eventos están en datos.js, dentro de  eventos: {...}.
+        Para quitar la pestaña, borra el enlace class="nav-eventos" de index.html.
+
+APARTADOS: en datos.js, "secciones" activa o quita "Un lugar entre castaños"
+        y "Platos destacados". El menú degustación se oculta con  degustacion: [].
+
+CRECER MÁS ADELANTE: reservas y otros apartados se pueden añadir copiando
+        bloques de la plantilla Michelin (carpeta ResLab\Plantillas).
+
+PUBLICAR: sube TODA la carpeta (index.html, datos.js, core.js, extra.js,
+        estilo.css, carta, eventos, fonts, images, videos) a cualquier hosting estático.
+        El QR y el NFC apuntan a la dirección final de la web.
+
+NO TOCAR: core.js y extra.js.
+
+FOTO DE PORTADA
+  La foto del restaurante está en images/portada.jpg y activada en datos.js (portada).
+  Lleva un velo pizarra, viñeta, marco fino dorado y un zoom lento. Para una foto mejor,
+  sustituye images/portada.jpg por una horizontal de al menos 2000 px de ancho.
+
+CARTA (página carta/)
+  Los platos están en datos.js > platos. Para cambiar un precio o un nombre, edita su línea.
+  Un precio que no es número (S/M, 60 €/kg) se escribe con precioTexto. destacado: true lo marca como recomendado.
+  Las lunas del lateral son una por categoría; si añades o quitas categorías se reparten solas.
+  Los platos están solo en español; para inglés añade  en: '...'  junto a es en cada nombre y descripción.
+
+FOTOS Y VÍDEOS DE LOS PLATOS
+  Foto: images/platos/<id>.jpg   Vídeo: videos/platos/<id>.mp4  (ver la lista de nombres en images/platos/LEEME.txt).
+  Se muestran solos; si no existe el archivo, el plato sale sin foto.
+ALÉRGENOS
+  Los de cada plato en datos.js (alergenos: [...]) son una propuesta: revísalos con cocina.

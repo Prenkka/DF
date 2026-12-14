@@ -1,0 +1,48 @@
+VÍDEO 360° DE CADA PLATO
+
+Guarda aquí el vídeo corto del plato girando 360° con el nombre del plato
+(id) y extensión .mp4. Sale solo en la carta, sin tocar código.
+La foto va en la carpeta images/platos con el mismo nombre y extensión .jpg;
+si hay vídeo y foto, la foto hace de portada (póster) del vídeo.
+
+El vídeo se reproduce en bucle, silenciado y solo mientras se ve; se carga
+cuando el plato entra en pantalla. Con movimiento reducido o ahorro de
+datos no se autorreproduce: se ve la foto con controles.
+
+FORMATO RECOMENDADO (360° ligero):
+  MP4 (H.264), sin audio, vertical 800 x 1000 px (4:5) o 720 x 900 px.
+  Una vuelta completa en 4-8 segundos, con el primer y el último fotograma
+  coincidiendo para que el bucle no salte.
+  Peso: menos de 1 MB por plato (ideal 300-700 KB).
+
+NOMBRES (id) DE CADA PLATO:
+  cremita-del-dia.mp4   ->  Cremita del día
+  duo-croquetas.mp4   ->  Dúo de croquetas
+  zamburinas.mp4   ->  Zamburiñas a la beurre blanc de alga codium
+  rusa-gambon.mp4   ->  Nuestra rusa de gambón con bonito de temporada a la brasa
+  tiradito.mp4   ->  Tiradito de pez limón
+  alcachofa-brasa.mp4   ->  Alcachofa a la brasa
+  cecina-premium.mp4   ->  Cecina premium con lascas de foie o parmesano
+  patata-panadera.mp4   ->  Patata panadera
+  berenjena-tempura.mp4   ->  Berenjena china tempurizada
+  ensalada-caprese.mp4   ->  Ensalada caprese
+  ensalada-cesar.mp4   ->  Ensalada César
+  sandwich-pollo.mp4   ->  Sándwich de pollo panko marinado
+  burguer.mp4   ->  Burguer completa de vaca madurada y queso ahumado
+  brioche-carrillera.mp4   ->  Brioche de carrillera
+  tacos.mp4   ->  Degustación de tacos
+  risotto-pesto.mp4   ->  Risotto de pesto genovese
+  fideua.mp4   ->  Fideuá a la llauna con pulpo
+  arroz-solomillo.mp4   ->  Arroz de solomillo ibérico y alcachofa a la brasa
+  meloso-ternera.mp4   ->  Meloso de ternera alabardada con bacon
+  lasana-mariscos.mp4   ->  Lasaña de mariscos y moluscos
+  salteado-chipirones.mp4   ->  Salteado de chipirones, gambones y pulpo
+  pescado-del-dia.mp4   ->  Pescado del día a la brasa con guarnición
+  solomillo-anojo.mp4   ->  Solomillo de añojo
+  cortes-ibericos.mp4   ->  Degustación de cortes ibéricos a la brasa
+  costilla-angus.mp4   ->  Costilla de Black Angus a baja temperatura
+  chuleta-simmental.mp4   ->  Chuleta de vaca Simmental madurada
+  brownie.mp4   ->  Brownie de nueces
+  torrija-coco.mp4   ->  Torrija de leche de coco
+  coulant.mp4   ->  Coulant de chocolate
+  tartaleta-lotus.mp4   ->  Tartaleta de Lotus
