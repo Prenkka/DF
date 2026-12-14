@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14171a">
+  <title>Eventos · De Floriana</title>
+  <meta name="description" content="Bodas, celebraciones y comidas de empresa en De Floriana: jardín amplio, chiringuito para barras libres y cocina de eventos.">
+  <link rel="icon" type="image/png" href="../images/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png?v=2">
+  <!-- Vista previa al compartir (WhatsApp, redes). Si la web cambia de dirección, actualiza og:url y og:image. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="De Floriana">
+  <meta property="og:title" content="Eventos · De Floriana">
+  <meta property="og:description" content="Bodas, celebraciones y comidas de empresa en De Floriana: jardín amplio, chiringuito para barras libres y cocina de eventos.">
+  <meta property="og:url" content="https://prenkka.github.io/floriana/Floriana/eventos/">
+  <meta property="og:image" content="https://prenkka.github.io/floriana/Floriana/images/portada.jpg">
+  <link rel="stylesheet" href="../estilo.css?v=20261214i2">
+  <link rel="stylesheet" href="../mix.css?v=20261214zi">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="hoja" viewBox="-4 -34 128 68"><path d="M0 0 L0.0 -0.0 L6.0 -0.0 L10.9 -6.2 L16.9 -11.9 L21.8 -10.4 L27.8 -19.9 L32.7 -13.6 L38.7 -25.9 L43.6 -15.6 L49.6 -29.8 L54.5 -16.5 L60.5 -31.4 L65.5 -16.2 L71.5 -30.8 L76.4 -14.7 L82.4 -28.0 L87.3 -12.1 L93.3 -23.0 L98.2 -8.4 L104.2 -16.0 L109.1 -3.5 L115.1 -6.6 L120.0 -0.0 L120.0 0.0 L115.1 6.6 L109.1 3.5 L104.2 16.0 L98.2 8.4 L93.3 23.0 L87.3 12.1 L82.4 28.0 L76.4 14.7 L71.5 30.8 L65.5 16.2 L60.5 31.4 L54.5 16.5 L49.6 29.8 L43.6 15.6 L38.7 25.9 L32.7 13.6 L27.8 19.9 L21.8 10.4 L16.9 11.9 L10.9 6.2 L6.0 0.0 L0.0 0.0 Z" fill="currentColor"/><path d="M0 0 L118 0" stroke="#000" stroke-opacity=".28" stroke-width="1.4" fill="none"/></symbol>
+<symbol id="erizo" viewBox="-44 -44 88 88"><circle r="27" fill="currentColor"/><path d="M26.0 0.0L39.0 0.0M25.2 6.2L37.9 9.3M23.0 12.1L34.5 18.1M19.5 17.2L29.2 25.9M14.8 21.4L22.2 32.1M9.2 24.3L13.8 36.5M3.1 25.8L4.7 38.7M-3.1 25.8L-4.7 38.7M-9.2 24.3L-13.8 36.5M-14.8 21.4L-22.2 32.1M-19.5 17.2L-29.2 25.9M-23.0 12.1L-34.5 18.1M-25.2 6.2L-37.9 9.3M-26.0 -0.0L-39.0 -0.0M-25.2 -6.2L-37.9 -9.3M-23.0 -12.1L-34.5 -18.1M-19.5 -17.2L-29.2 -25.9M-14.8 -21.4L-22.2 -32.1M-9.2 -24.3L-13.8 -36.5M-3.1 -25.8L-4.7 -38.7M3.1 -25.8L4.7 -38.7M9.2 -24.3L13.8 -36.5M14.8 -21.4L22.2 -32.1M19.5 -17.2L29.2 -25.9M23.0 -12.1L34.5 -18.1M25.2 -6.2L37.9 -9.3" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="castana" viewBox="0 0 60 56"><path d="M30 2C45 2 58 20 56 36 54 48 44 54 30 54 16 54 6 48 4 36 2 20 15 2 30 2Z" fill="currentColor"/><path d="M22 52C26 40 34 40 38 52Z" fill="#000" fill-opacity=".28"/></symbol>
+</defs></svg>
+  <header class="cabecera">
+    <div class="cab-in">
+      <a href="../" class="marca-logo con-evento" aria-label="De Floriana"><img src="../images/logo-blanco.png" alt="De Floriana"><span class="marca-evento" data-bind="eventos.nombre"></span></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="../" data-ui="inicio"></a>
+        <a href="../#lugar" data-ui="historia" data-show-if="secciones.historia"></a>
+        <a href="../carta/" data-ui="carta"></a>
+        <a href="#consulta" data-ui="contacto"></a>
+        <div class="nav-grupo nav-grupo-activo">
+          <a href="./" class="nav-eventos nav-activa" data-bind="eventos.nombre" aria-current="page"></a>
+          <button type="button" class="nav-sub-btn" aria-expanded="false" data-ui-label="abrirSubmenu" aria-label="Ver opciones de Eventos"><span aria-hidden="true"></span></button>
+          <div class="nav-sub">
+            <a href="../espacios/" data-ui="espacios"></a>
+            <a href="#menus-eventos" data-ui="menusEventos"></a>
+            <a href="../grandes-eventos/" data-ui="grandesEventos"></a>
+            <a href="#colaboradores" data-ui="colaboradores"></a>
+          </div>
+        </div>
+        <a href="../reservas/" data-ui="reservasNav"></a>
+      </nav>
+      <div class="cab-der">
+        <div class="idiomas" data-idiomas></div>
+        <button class="hamb" data-menu-btn aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Cabecera de Eventos: 4 fotos separadas por diagonales, cada una lleva a su apartado.
+         Fotos en images/eventos-cabecera/ (sustituir por otra con el mismo nombre para cambiarla). -->
+    <section id="apartados" class="diag-cab" aria-label="Apartados de eventos">
+      <h1 class="solo-lector" data-bind="eventos.nombre">Eventos</h1>
+      <nav class="diag-fila">
+        <a class="diag-panel" href="#celebraciones"><span class="diag-foto"><img src="../images/eventos-cabecera/eventos.jpg" alt="" loading="eager" decoding="async"></span><span class="diag-texto"><span class="diag-sobre">Celebraciones</span><span class="diag-titulo">Eventos</span><span class="diag-sub">Comidas, cumpleaños y reuniones</span></span></a>
+        <a class="diag-panel" href="#menus-eventos"><span class="diag-foto"><img src="../images/eventos-cabecera/menus.jpg" alt="" loading="eager" decoding="async"></span><span class="diag-texto"><span class="diag-sobre">Para compartir</span><span class="diag-titulo">Menús</span><span class="diag-sub">Cinco menús para elegir</span></span></a>
+        <a class="diag-panel" href="../grandes-eventos/"><span class="diag-foto"><img src="../images/eventos-cabecera/grandes-eventos.jpg" alt="" loading="eager" decoding="async"></span><span class="diag-texto"><span class="diag-sobre">Bodas a medida</span><span class="diag-titulo">Grandes eventos</span><span class="diag-sub">Cocktail, banquete y fiesta</span></span></a>
+        <a class="diag-panel" href="#colaboradores"><span class="diag-foto"><img src="../images/eventos-cabecera/colaboradores.jpg" alt="" loading="eager" decoding="async"></span><span class="diag-texto"><span class="diag-sobre">Con quién trabajamos</span><span class="diag-titulo">Colaboradores</span><span class="diag-sub">Alojamiento y profesionales</span></span></a>
+      </nav>
+    </section>
+
+    <section id="celebraciones" class="ev-intro">
+      <div class="seccion-in ev-intro-in">
+        <p class="sobretitulo oscuro" data-bind="eventos.nombre"></p>
+        <h2 data-bind="eventos.titulo"></h2>
+        <p class="lugar-texto" data-bind="eventos.texto"></p>
+      </div>
+    </section>
+
+    <section class="ev-tipos">
+      <div class="seccion-in"><div class="tipos" id="tipos"></div></div>
+    </section>
+
+
+    <!-- MIX: espacios de eventos con huecos automáticos para las fotos pendientes. -->
+    <section class="espacios">
+      <div class="seccion-in">
+        <p class="sobretitulo oscuro">Los espacios</p>
+        <h2>Jardín, chiringuito y comedor amplio</h2>
+        <p class="esp-intro">Detrás del restaurante se abre un jardín muy amplio, con el chiringuito contenedor para las barras libres y un comedor grande con su propia cocina.</p>
+        <div class="esp-grid">
+          <figure class="esp-card"><img src="../images/espacios/lounge-sobremesa.jpg" alt="El porche" loading="lazy"><figcaption><h3>El porche</h3><p>Sobremesa y aperitivo junto a la pared de piedra.</p></figcaption></figure>
+          <figure class="esp-card esp-pendiente" data-foto="../images/pendientes/zona-trasera-1.jpg" data-alt="El jardín trasero"><div class="esp-hueco" aria-hidden="true"><span>Foto próximamente</span></div><figcaption><h3>El jardín trasero</h3><p>Un jardín muy amplio para celebrar al aire libre.</p></figcaption></figure>
+          <figure class="esp-card esp-pendiente" data-foto="../images/pendientes/chiringuito-1.jpg" data-alt="El chiringuito"><div class="esp-hueco" aria-hidden="true"><span>Foto próximamente</span></div><figcaption><h3>El chiringuito</h3><p>Nuestro contenedor para las barras libres.</p></figcaption></figure>
+          <figure class="esp-card esp-pendiente" data-foto="../images/pendientes/eventos-1.jpg" data-alt="Zona de eventos"><div class="esp-hueco" aria-hidden="true"><span>Foto próximamente</span></div><figcaption><h3>Zona de eventos</h3><p>Celebraciones a medida entre naturaleza.</p></figcaption></figure>
+          <figure class="esp-card esp-pendiente" data-foto="../images/pendientes/comedor-eventos-1.jpg" data-alt="Comedor de eventos"><div class="esp-hueco" aria-hidden="true"><span>Foto próximamente</span></div><figcaption><h3>Comedor de eventos</h3><p>Un comedor muy amplio para grandes mesas.</p></figcaption></figure>
+          <figure class="esp-card esp-pendiente" data-foto="../images/pendientes/cocina-eventos-1.jpg" data-alt="Cocina de eventos"><div class="esp-hueco" aria-hidden="true"><span>Foto próximamente</span></div><figcaption><h3>Cocina de eventos</h3><p>La cocina grande que da servicio a los eventos.</p></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2026-12-14: secciones enlazadas desde el desplegable «Eventos» del menú. -->
+    <!-- Menús para eventos: el contenido (platos, precios, notas) se edita en datos.js › eventos.menus -->
+    <section id="menus-eventos" class="ev-menus">
+      <div class="seccion-in">
+        <div class="seccion-cab">
+          <p class="sobretitulo oscuro" data-ui="evMenusSobre">Celebraciones</p>
+          <h2 data-ui="menusEventos">Menús</h2>
+          <p class="evm-intro" id="evm-intro"></p>
+        </div>
+        <div class="evm-pestanas" role="tablist" aria-label="Menús" id="evm-pestanas"></div>
+        <article class="evm-menu" id="evm-menu" role="tabpanel" aria-live="polite"></article>
+        <p class="evm-incluye" id="evm-incluye"></p>
+        <!-- 2026-12-14: vinos de la casa (Encima Wines) -->
+        <p class="vino-casa"><span>Vinos de la casa de la bodega</span><a href="https://www.encimawines.com/" target="_blank" rel="noopener" aria-label="Encima Wines (abre su web)"><img src="../images/colaboradores/encima-wines.png" alt="Encima Wines" width="605" height="164" loading="lazy"></a></p>
+        <div class="evm-extras">
+          <div class="evm-caja" id="evm-segundos"></div>
+          <div class="evm-caja evm-infantil" id="evm-infantil"></div>
+        </div>
+        <div class="evm-pie" id="evm-pie"></div>
+      </div>
+    </section>
+
+    <section id="colaboradores" class="ev-intro ev-apartado">
+      <div class="seccion-in ev-intro-in">
+        <p class="sobretitulo oscuro">Eventos</p>
+        <h2>Colaboradores</h2>
+        <p class="lugar-texto">Para que todo salga redondo trabajamos con profesionales de confianza. Muy pronto los presentaremos aquí.</p>
+        <!-- Colaborador: hotel con el que compartimos instalaciones. Logo en images/colaboradores/. -->
+        <div class="colab-hotel">
+          <a class="colab-hotel-logo" href="https://no-mad-hotel.es/" target="_blank" rel="noopener" aria-label="NO-MAD Green Hotel (abre su web)">
+            <img src="../images/colaboradores/no-mad-green-hotel.png" alt="NO-MAD Green Hotel" width="660" height="365">
+          </a>
+          <div class="colab-hotel-texto">
+            <p class="colab-hotel-etq">Alojamiento</p>
+            <h3>NO-MAD Green Hotel</h3>
+            <p>Compartimos instalaciones con NO-MAD Green Hotel. Si celebráis vuestra boda o evento con nosotros, vuestros invitados pueden alojarse a un paso de la celebración.</p>
+            <a class="colab-hotel-web" href="https://no-mad-hotel.es/" target="_blank" rel="noopener">Visitar su web</a>
+          </div>
+        </div>
+        <!-- Colaborador: bodega de nuestros vinos de la casa. Logo en images/colaboradores/. -->
+        <div class="colab-hotel colab-bodega">
+          <a class="colab-hotel-logo" href="https://www.encimawines.com/" target="_blank" rel="noopener" aria-label="Encima Wines (abre su web)">
+            <img src="../images/colaboradores/encima-wines.png" alt="Encima Wines" width="605" height="164">
+          </a>
+          <div class="colab-hotel-texto">
+            <p class="colab-hotel-etq">Bodega · Vinos de la casa</p>
+            <h3>Encima Wines</h3>
+            <p>Nuestros vinos de la casa son de Encima Wines, bodega de la D.O. Bierzo: el tinto mencía «Para muestra un botón» y el blanco godello «Cigüeña».</p>
+            <a class="colab-hotel-web" href="https://www.encimawines.com/" target="_blank" rel="noopener">Visitar su web</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="consulta" class="ev-cta">
+      <div class="seccion-in cta-in">
+        <h2 data-bind="eventos.contacto"></h2>
+        <ul class="cta-contacto">
+          <li><a data-link="tel"><i class="ico ico-movil"></i><span class="cta-et">Móvil</span><span class="cta-dato" data-bind="telefono"></span></a></li>
+          <li><a data-link="tel2"><i class="ico ico-fijo"></i><span class="cta-et">Fijo</span><span class="cta-dato" data-bind="telefono2"></span></a></li>
+          <li><a data-link="mail"><i class="ico ico-email"></i><span class="cta-et">Email</span><span class="cta-dato" data-bind="email"></span></a></li>
+          <li class="cta-wa"><a data-link="whatsapp"><i class="ico ico-whatsapp"></i><span class="cta-et">WhatsApp</span><span class="cta-dato">Escríbenos</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img class="pie-logo" src="../images/logo-blanco.png" alt="">
+    <p class="pie-marca" data-bind="nombre"></p>
+    <address class="pie-direccion"><a data-link="mapa" aria-label="Abrir la dirección en el mapa"><span data-bind="direccion"></span><span class="pie-ciudad" data-bind="ciudad"></span></a></address>
+    <div class="pie-contacto">
+      <ul class="pie-iconos">
+        <li><a data-link="tel" aria-label="Llamar al móvil"><i class="ico ico-movil"></i><span data-bind="telefono"></span></a></li>
+        <li><a data-link="tel2" aria-label="Llamar al fijo"><i class="ico ico-fijo"></i><span data-bind="telefono2"></span></a></li>
+        <li><a data-link="mail"><i class="ico ico-email"></i><span data-bind="email"></span></a></li>
+        <li><a data-link="mail2"><i class="ico ico-email"></i><span data-bind="email2"></span></a></li>
+      </ul>
+      <ul class="pie-redes">
+        <li><a data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="ico ico-instagram"></i></a></li>
+        <li><a data-link="facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="ico ico-facebook"></i></a></li>
+      </ul>
+    </div>
+    <p><a href="../" class="pie-volver" data-ui="volver"></a></p>
+    <p>© <span data-year></span> · <span data-ui="derechos"></span></p>
+    <p class="pie-res"><a class="pie-restoratec" href="https://restoratec.com" target="_blank" rel="noopener" aria-label="Restoratec (abre su web)"><img src="../images/restoratec-logo.svg" alt="" width="40" height="40"><span>RESTORATEC</span></a></p>
+  </footer>
+
+  <script>window.BASE = '../';</script>
+  <script src="../datos.js?v=20261214rs"></script>
+  <script src="../core.js?v=20261214ct"></script>
+  <script src="../extra.js?v=20261214x"></script>
+  <script src="eventos.js?v=20261214ct"></script>
+  <script src="../mix.js?v=20261214zi"></script>
+</body>
+</html>

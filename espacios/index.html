@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14171a">
+  <title>Espacios · De Floriana</title>
+  <meta name="description" content="Los espacios de De Floriana: restaurante con salas, cafetería y salón con chimenea; hotel; jardín, terraza y chiringuito; y un gran salón para eventos.">
+  <link rel="icon" type="image/png" href="../images/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png?v=2">
+  <!-- Vista previa al compartir (WhatsApp, redes). Si la web cambia de dirección, actualiza og:url y og:image. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="De Floriana">
+  <meta property="og:title" content="Espacios · De Floriana">
+  <meta property="og:description" content="Los espacios de De Floriana: restaurante con salas, cafetería y salón con chimenea; hotel; jardín, terraza y chiringuito; y un gran salón para eventos.">
+  <meta property="og:url" content="https://prenkka.github.io/floriana/Floriana/espacios/">
+  <meta property="og:image" content="https://prenkka.github.io/floriana/Floriana/images/portada.jpg">
+  <link rel="stylesheet" href="../estilo.css?v=20261214i2">
+  <link rel="stylesheet" href="../mix.css?v=20261214zi">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="hoja" viewBox="-4 -34 128 68"><path d="M0 0 L0.0 -0.0 L6.0 -0.0 L10.9 -6.2 L16.9 -11.9 L21.8 -10.4 L27.8 -19.9 L32.7 -13.6 L38.7 -25.9 L43.6 -15.6 L49.6 -29.8 L54.5 -16.5 L60.5 -31.4 L65.5 -16.2 L71.5 -30.8 L76.4 -14.7 L82.4 -28.0 L87.3 -12.1 L93.3 -23.0 L98.2 -8.4 L104.2 -16.0 L109.1 -3.5 L115.1 -6.6 L120.0 -0.0 L120.0 0.0 L115.1 6.6 L109.1 3.5 L104.2 16.0 L98.2 8.4 L93.3 23.0 L87.3 12.1 L82.4 28.0 L76.4 14.7 L71.5 30.8 L65.5 16.2 L60.5 31.4 L54.5 16.5 L49.6 29.8 L43.6 15.6 L38.7 25.9 L32.7 13.6 L27.8 19.9 L21.8 10.4 L16.9 11.9 L10.9 6.2 L6.0 0.0 L0.0 0.0 Z" fill="currentColor"/><path d="M0 0 L118 0" stroke="#000" stroke-opacity=".28" stroke-width="1.4" fill="none"/></symbol>
+<symbol id="erizo" viewBox="-44 -44 88 88"><circle r="27" fill="currentColor"/><path d="M26.0 0.0L39.0 0.0M25.2 6.2L37.9 9.3M23.0 12.1L34.5 18.1M19.5 17.2L29.2 25.9M14.8 21.4L22.2 32.1M9.2 24.3L13.8 36.5M3.1 25.8L4.7 38.7M-3.1 25.8L-4.7 38.7M-9.2 24.3L-13.8 36.5M-14.8 21.4L-22.2 32.1M-19.5 17.2L-29.2 25.9M-23.0 12.1L-34.5 18.1M-25.2 6.2L-37.9 9.3M-26.0 -0.0L-39.0 -0.0M-25.2 -6.2L-37.9 -9.3M-23.0 -12.1L-34.5 -18.1M-19.5 -17.2L-29.2 -25.9M-14.8 -21.4L-22.2 -32.1M-9.2 -24.3L-13.8 -36.5M-3.1 -25.8L-4.7 -38.7M3.1 -25.8L4.7 -38.7M9.2 -24.3L13.8 -36.5M14.8 -21.4L22.2 -32.1M19.5 -17.2L29.2 -25.9M23.0 -12.1L34.5 -18.1M25.2 -6.2L37.9 -9.3" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="castana" viewBox="0 0 60 56"><path d="M30 2C45 2 58 20 56 36 54 48 44 54 30 54 16 54 6 48 4 36 2 20 15 2 30 2Z" fill="currentColor"/><path d="M22 52C26 40 34 40 38 52Z" fill="#000" fill-opacity=".28"/></symbol>
+</defs></svg>
+  <header class="cabecera">
+    <div class="cab-in">
+      <a href="../" class="marca-logo con-evento" aria-label="De Floriana"><img src="../images/logo-blanco.png" alt="De Floriana"><span class="marca-evento" data-bind="eventos.nombre"></span></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="../" data-ui="inicio"></a>
+        <a href="../#lugar" data-ui="historia" data-show-if="secciones.historia"></a>
+        <a href="../carta/" data-ui="carta"></a>
+        <a href="../#contacto" data-ui="contacto"></a>
+        <div class="nav-grupo nav-grupo-activo">
+          <a href="../eventos/" class="nav-eventos" data-bind="eventos.nombre" target="_blank" rel="noopener"></a>
+          <button type="button" class="nav-sub-btn" aria-expanded="false" data-ui-label="abrirSubmenu" aria-label="Ver opciones de Eventos"><span aria-hidden="true"></span></button>
+          <div class="nav-sub">
+            <a href="./" data-ui="espacios" class="nav-activa" aria-current="page"></a>
+            <a href="../eventos/#menus-eventos" data-ui="menusEventos" target="_blank" rel="noopener"></a>
+            <a href="../grandes-eventos/" data-ui="grandesEventos"></a>
+            <a href="../eventos/#colaboradores" data-ui="colaboradores" target="_blank" rel="noopener"></a>
+          </div>
+        </div>
+        <a href="../reservas/" data-ui="reservasNav"></a>
+      </nav>
+      <div class="cab-der">
+        <div class="idiomas" data-idiomas></div>
+        <button class="hamb" data-menu-btn aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero hero-peq hero-espacios">
+      <img class="hero-espacios-foto" src="../images/espacios/cabecera-espacios.jpg?v=2" alt="" fetchpriority="high">
+      <div class="hero-in">
+        <p class="hero-lema" data-bind="nombre"></p>
+        <h1>Espacios</h1>
+        <p class="hero-intro">Restaurante, hotel, exteriores y eventos</p>
+      </div>
+    </section>
+
+    <!-- 2026-12-14 · Espacios ordenado en 4 zonas: restaurante, hotel, exteriores y eventos. -->
+    <nav class="zonas-nav" aria-label="Zonas de De Floriana"><div class="seccion-in">
+      <a href="#restaurante"><span>1</span>Restaurante</a>
+      <a href="#hotel"><span>2</span>Hotel</a>
+      <a href="#exteriores"><span>3</span>Exteriores</a>
+      <a href="#salon-eventos"><span>4</span>Eventos</a>
+    </div></nav>
+    <section id="restaurante" class="espacios zona ">
+      <div class="seccion-in">
+        <p class="sobretitulo oscuro">Zona 1 · Restaurante</p>
+        <h2>Salas, cafetería y chimenea</h2>
+        <p class="esp-intro">Dentro, todo el restaurante: sus salas de madera, piedra y ventanales al jardín; la cafetería, para el desayuno o algo de beber con buena luz y buena música; y el salón con chimenea, para las tardes tranquilas.</p>
+        <ul class="zona-partes" aria-label="Qué incluye"><li>Salas</li><li>Cafetería</li><li>Salón con chimenea</li></ul>
+        <div class="esp-grid">
+          <figure class="esp-card"><img src="../images/espacios/hero-comedor.jpg" alt="El comedor acristalado" loading="lazy"><figcaption><h3>El comedor acristalado</h3><p>Techo de madera, mesas vestidas y ventanales al verde.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/espacios/espacios-pared-piedra.jpg" alt="La sala de piedra" loading="lazy"><figcaption><h3>La sala de piedra</h3><p>Piedra, madera y luz cálida junto al jardín.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/espacios/lounge-sobremesa.jpg" alt="Sala con mesas redondas" loading="lazy"><figcaption><h3>La sala de mesas redondas</h3><p>Para comidas en grupo y largas sobremesas.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/espacios/espacios-luz-natural.jpg" alt="Mesas junto a los ventanales" loading="lazy"><figcaption><h3>Mesas al jardín</h3><p>Luz natural entre palmeras y verde.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/espacios/bar-ventanales.jpg" alt="La cafetería, con mesas junto a los ventanales" loading="lazy"><figcaption><h3>La cafetería</h3><p>Mesas con luz natural para tomar algo sin prisa.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/espacios/bar-desayunos.jpg" alt="Mesa de desayuno con tostadas, fruta y zumo" loading="lazy"><figcaption><h3>Desayunos</h3><p>Para empezar el día con calma y buen producto.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/espacios/bar-salon.jpg" alt="El salón con sofás y vistas a la terraza" loading="lazy"><figcaption><h3>El salón</h3><p>Sofás, luz cálida y un gran ventanal abierto a la terraza.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/espacios/bar-chimenea.jpg" alt="La chimenea con su pared de piedra" loading="lazy"><figcaption><h3>La chimenea</h3><p>Piedra, madera y fuego junto al salón.</p></figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section id="hotel" class="espacios zona zona-alt">
+      <div class="seccion-in">
+        <p class="sobretitulo oscuro">Zona 2 · Hotel</p>
+        <h2>Para quedarse a dormir</h2>
+        <p class="esp-intro">En el mismo edificio está el hotel con el que compartimos instalaciones: habitaciones y suites abuhardilladas para quien quiera alargar la visita o alojar a los invitados de una boda o un evento.</p>
+        <ul class="zona-partes" aria-label="Qué incluye"><li>Habitaciones</li><li>Suites</li><li>Alojamiento para invitados</li></ul>
+        <div class="esp-grid">
+          <figure class="esp-card"><img src="../images/grandes-eventos/suite-07.jpg" alt="La fachada de madera y piedra" loading="lazy"><figcaption><h3>El edificio</h3><p>Madera y piedra, a un paso del jardín.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/grandes-eventos/suite-08.jpg" alt="Una habitación con techo de madera" loading="lazy"><figcaption><h3>Habitaciones</h3><p>Techos de madera y luz cálida para descansar.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/grandes-eventos/suite-05.jpg" alt="Salón de una suite abuhardillada" loading="lazy"><figcaption><h3>Suites</h3><p>Abuhardilladas, con su propio salón.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/grandes-eventos/suite-13.jpg" alt="Baño con bañera y ventana" loading="lazy"><figcaption><h3>Baños</h3><p>Amplios y luminosos, con bañera.</p></figcaption></figure>
+        </div>
+        <p class="zona-enlace"><a class="zona-hotel" href="https://no-mad-hotel.es/" target="_blank" rel="noopener" aria-label="NO-MAD Green Hotel (abre su web)"><img src="../images/colaboradores/no-mad-green-hotel.png" alt="NO-MAD Green Hotel" loading="lazy"><span>Ver habitaciones y reservar en su web</span></a></p>
+      </div>
+    </section>
+    <section id="exteriores" class="espacios zona ">
+      <div class="seccion-in">
+        <p class="sobretitulo oscuro">Zona 3 · Exteriores</p>
+        <h2>Jardín, terraza y chiringuito</h2>
+        <p class="esp-intro">Y si el tiempo acompaña, ¿qué mejor que salir fuera? Un jardín muy amplio, la terraza de madera bajo las pérgolas y el chiringuito para las barras libres. «Love is in the air».</p>
+        <ul class="zona-partes" aria-label="Qué incluye"><li>Jardín</li><li>Terraza</li><li>Chiringuito</li></ul>
+        <div class="esp-grid">
+          <figure class="esp-card"><img src="../images/grandes-eventos/lugar-12.jpg" alt="Invitados en el jardín" loading="lazy"><figcaption><h3>El jardín</h3><p>Muy amplio, entre árboles y césped.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/espacios/terraza-velada.jpg" alt="Velada en el jardín bajo guirnaldas de luces" loading="lazy"><figcaption><h3>Al atardecer</h3><p>Guirnaldas de luces y el jardín lleno de vida.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/espacios/terraza-dia.jpg" alt="La terraza de madera con pérgolas junto al césped" loading="lazy"><figcaption><h3>La terraza</h3><p>Pérgolas, tarima de madera y el césped a un paso.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/espacios/terraza-noche.jpg" alt="La terraza de noche, con el chiringuito al fondo" loading="lazy"><figcaption><h3>El chiringuito</h3><p>Nuestro contenedor de cócteles y barras libres, junto a la terraza.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/espacios/terraza-coctel.jpg" alt="Un cóctel en la mesa con el jardín al fondo" loading="lazy"><figcaption><h3>Algo de beber</h3><p>Un cóctel con vistas al verde.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/grandes-eventos/lugar-03.jpg" alt="Rincón decorado del jardín" loading="lazy"><figcaption><h3>Rincones</h3><p>Rincones entre plantas para el aperitivo.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/grandes-eventos/lugar-16.jpg" alt="Zona de ceremonia en el jardín" loading="lazy"><figcaption><h3>Ceremonias al aire libre</h3><p>El jardín se viste para decir «sí, quiero».</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/grandes-eventos/lugar-07.jpg" alt="Celebración en el jardín" loading="lazy"><figcaption><h3>Cócteles en el jardín</h3><p>Espacio de sobra para recibir a los invitados.</p></figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section id="salon-eventos" class="espacios zona zona-alt">
+      <div class="seccion-in">
+        <p class="sobretitulo oscuro">Zona 4 · Eventos</p>
+        <h2>El gran salón</h2>
+        <p class="esp-intro">Un gran salón con vistas al jardín, preparado para eventos de grandes dimensiones. Lo montamos a medida de cada celebración, con la cocina y el equipo de la casa.</p>
+        <ul class="zona-partes" aria-label="Qué incluye"><li>Bodas</li><li>Cenas de empresa</li><li>Bautizos</li><li>Comuniones</li><li>Cumpleaños</li><li>Y mucho más</li></ul>
+        <div class="esp-grid">
+          <figure class="esp-card"><img src="../images/grandes-eventos/lugar-13.jpg" alt="El gran salón con ventanales al jardín" loading="lazy"><figcaption><h3>Vistas al jardín</h3><p>Ventanales de lado a lado y luz natural.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/grandes-eventos/lugar-14.jpg" alt="El salón montado con mesas redondas y plantas" loading="lazy"><figcaption><h3>Grandes mesas</h3><p>Mesas redondas para muchos invitados.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/grandes-eventos/lugar-11.jpg" alt="El salón preparado para un banquete" loading="lazy"><figcaption><h3>Banquetes</h3><p>Montajes a medida de cada celebración.</p></figcaption></figure>
+          <figure class="esp-card"><img src="../images/grandes-eventos/lugar-09.jpg" alt="Mesas con centros de flores" loading="lazy"><figcaption><h3>Cada detalle</h3><p>Flores, mantelería y vajilla cuidadas.</p></figcaption></figure>
+        </div>
+        <p class="zona-acciones"><a class="boton boton-lleno" href="../grandes-eventos/">Bodas y grandes eventos</a><a class="boton zona-boton-claro" href="../eventos/#menus-eventos">Menús</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img class="pie-logo" src="../images/logo-blanco.png" alt="">
+    <p class="pie-marca" data-bind="nombre"></p>
+    <address class="pie-direccion"><a data-link="mapa" aria-label="Abrir la dirección en el mapa"><span data-bind="direccion"></span><span class="pie-ciudad" data-bind="ciudad"></span></a></address>
+    <div class="pie-contacto">
+      <ul class="pie-iconos">
+        <li><a data-link="tel" aria-label="Llamar al móvil"><i class="ico ico-movil"></i><span data-bind="telefono"></span></a></li>
+        <li><a data-link="tel2" aria-label="Llamar al fijo"><i class="ico ico-fijo"></i><span data-bind="telefono2"></span></a></li>
+        <li><a data-link="mail"><i class="ico ico-email"></i><span data-bind="email"></span></a></li>
+        <li><a data-link="mail2"><i class="ico ico-email"></i><span data-bind="email2"></span></a></li>
+      </ul>
+      <ul class="pie-redes">
+        <li><a data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="ico ico-instagram"></i></a></li>
+        <li><a data-link="facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="ico ico-facebook"></i></a></li>
+      </ul>
+    </div>
+    <p><a href="../" class="pie-volver" data-ui="volver"></a></p>
+    <p>© <span data-year></span> · <span data-ui="derechos"></span></p>
+    <p class="pie-res"><a class="pie-restoratec" href="https://restoratec.com" target="_blank" rel="noopener" aria-label="Restoratec (abre su web)"><img src="../images/restoratec-logo.svg" alt="" width="40" height="40"><span>RESTORATEC</span></a></p>
+  </footer>
+
+  <script>window.BASE = '../';</script>
+  <script src="../datos.js?v=20261214rs"></script>
+  <script src="../core.js?v=20261214ct"></script>
+  <script src="../extra.js?v=20261214x"></script>
+  <script src="../mix.js?v=20261214zi"></script>
+  <script src="carrusel.js?v=2"></script>
+  <script src="marcas.js?v=2"></script>
+</body>
+</html>

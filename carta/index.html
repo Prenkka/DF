@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20170f">
+  <title>Carta · De Floriana</title>
+  <meta name="description" content="Carta de De Floriana: platos para compartir, ensaladas, arroces, brasas y postres, con sus alérgenos.">
+  <link rel="icon" type="image/png" href="../images/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png?v=2">
+  <!-- Vista previa al compartir (WhatsApp, redes). Si la web cambia de dirección, actualiza og:url y og:image. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="De Floriana">
+  <meta property="og:title" content="Carta · De Floriana">
+  <meta property="og:description" content="Carta de De Floriana: platos para compartir, ensaladas, arroces, brasas y postres, con sus alérgenos.">
+  <meta property="og:url" content="https://prenkka.github.io/floriana/Floriana/carta/">
+  <meta property="og:image" content="https://prenkka.github.io/floriana/Floriana/images/portada.jpg">
+  <link rel="stylesheet" href="../estilo.css?v=20261214i2">
+</head>
+<body class="pagina-carta">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="hoja" viewBox="-4 -34 128 68"><path d="M0 0 L0.0 -0.0 L6.0 -0.0 L10.9 -6.2 L16.9 -11.9 L21.8 -10.4 L27.8 -19.9 L32.7 -13.6 L38.7 -25.9 L43.6 -15.6 L49.6 -29.8 L54.5 -16.5 L60.5 -31.4 L65.5 -16.2 L71.5 -30.8 L76.4 -14.7 L82.4 -28.0 L87.3 -12.1 L93.3 -23.0 L98.2 -8.4 L104.2 -16.0 L109.1 -3.5 L115.1 -6.6 L120.0 -0.0 L120.0 0.0 L115.1 6.6 L109.1 3.5 L104.2 16.0 L98.2 8.4 L93.3 23.0 L87.3 12.1 L82.4 28.0 L76.4 14.7 L71.5 30.8 L65.5 16.2 L60.5 31.4 L54.5 16.5 L49.6 29.8 L43.6 15.6 L38.7 25.9 L32.7 13.6 L27.8 19.9 L21.8 10.4 L16.9 11.9 L10.9 6.2 L6.0 0.0 L0.0 0.0 Z" fill="currentColor"/><path d="M0 0 L118 0" stroke="#000" stroke-opacity=".28" stroke-width="1.4" fill="none"/></symbol>
+<symbol id="erizo" viewBox="-44 -44 88 88"><circle r="27" fill="currentColor"/><path d="M26.0 0.0L39.0 0.0M25.2 6.2L37.9 9.3M23.0 12.1L34.5 18.1M19.5 17.2L29.2 25.9M14.8 21.4L22.2 32.1M9.2 24.3L13.8 36.5M3.1 25.8L4.7 38.7M-3.1 25.8L-4.7 38.7M-9.2 24.3L-13.8 36.5M-14.8 21.4L-22.2 32.1M-19.5 17.2L-29.2 25.9M-23.0 12.1L-34.5 18.1M-25.2 6.2L-37.9 9.3M-26.0 -0.0L-39.0 -0.0M-25.2 -6.2L-37.9 -9.3M-23.0 -12.1L-34.5 -18.1M-19.5 -17.2L-29.2 -25.9M-14.8 -21.4L-22.2 -32.1M-9.2 -24.3L-13.8 -36.5M-3.1 -25.8L-4.7 -38.7M3.1 -25.8L4.7 -38.7M9.2 -24.3L13.8 -36.5M14.8 -21.4L22.2 -32.1M19.5 -17.2L29.2 -25.9M23.0 -12.1L34.5 -18.1M25.2 -6.2L37.9 -9.3" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="castana" viewBox="0 0 60 56"><path d="M30 2C45 2 58 20 56 36 54 48 44 54 30 54 16 54 6 48 4 36 2 20 15 2 30 2Z" fill="currentColor"/><path d="M22 52C26 40 34 40 38 52Z" fill="#000" fill-opacity=".28"/></symbol>
+</defs></svg>
+  <header class="cabecera">
+    <div class="cab-in">
+      <a href="../" class="marca-logo con-evento" aria-label="De Floriana"><img src="../images/logo-blanco.png" alt="De Floriana"><span class="marca-evento" data-bind="eventos.nombre"></span></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="../" data-ui="inicio"></a>
+        <a href="../#lugar" data-ui="historia" data-show-if="secciones.historia"></a>
+        <a href="./" data-ui="carta" class="nav-activa" aria-current="page"></a>
+        <a href="../#contacto" data-ui="contacto"></a>
+        <div class="nav-grupo">
+          <a href="../eventos/" class="nav-eventos" data-bind="eventos.nombre" target="_blank" rel="noopener"></a>
+          <button type="button" class="nav-sub-btn" aria-expanded="false" data-ui-label="abrirSubmenu" aria-label="Ver opciones de Eventos"><span aria-hidden="true"></span></button>
+          <div class="nav-sub">
+            <a href="../espacios/" data-ui="espacios"></a>
+            <a href="../eventos/#menus-eventos" data-ui="menusEventos" target="_blank" rel="noopener"></a>
+            <a href="../grandes-eventos/" data-ui="grandesEventos"></a>
+            <a href="../eventos/#colaboradores" data-ui="colaboradores" target="_blank" rel="noopener"></a>
+          </div>
+        </div>
+        <a href="../reservas/" data-ui="reservasNav"></a>
+      </nav>
+      <div class="cab-der">
+        <div class="idiomas" data-idiomas></div>
+        <button class="hamb" data-menu-btn aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero hero-peq">
+      <svg class="hero-arte" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#30353a"/><stop offset=".55" stop-color="#1f2327"/><stop offset="1" stop-color="#0f1214"/></linearGradient><radialGradient id="sol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3d58f" stop-opacity=".85"/><stop offset=".35" stop-color="#e0b25f" stop-opacity=".35"/><stop offset="1" stop-color="#e0b25f" stop-opacity="0"/></radialGradient><linearGradient id="niebla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e2c8" stop-opacity="0"/><stop offset="1" stop-color="#e9e2c8" stop-opacity=".22"/></linearGradient><filter id="desen"><feGaussianBlur stdDeviation="14"/></filter><filter id="desen2"><feGaussianBlur stdDeviation="3"/></filter></defs><rect width="1600" height="900" fill="url(#cielo)"/><ellipse cx="800" cy="300" rx="620" ry="420" fill="url(#sol)"/><polygon points="560,0 650,0 350,900 62,900" fill="#f3d58f" opacity="0.07" filter="url(#desen)"/><polygon points="700,0 760,0 496,900 304,900" fill="#f3d58f" opacity="0.08" filter="url(#desen)"/><polygon points="800,0 910,0 786,900 434,900" fill="#f3d58f" opacity="0.06" filter="url(#desen)"/><polygon points="930,0 1000,0 890,900 666,900" fill="#f3d58f" opacity="0.08" filter="url(#desen)"/><polygon points="1060,0 1160,0 1176,900 856,900" fill="#f3d58f" opacity="0.06" filter="url(#desen)"/><path d="M146 900 L166 180 L200 180 L194 900Z" fill="#262b2f"/><path d="M404 900 L425 180 L461 180 L456 900Z" fill="#262b2f"/><path d="M616 900 L623 180 L657 180 L664 900Z" fill="#262b2f"/><path d="M985 900 L1006 180 L1040 180 L1035 900Z" fill="#262b2f"/><path d="M1194 900 L1194 180 L1230 180 L1246 900Z" fill="#262b2f"/><path d="M1430 900 L1447 180 L1475 180 L1470 900Z" fill="#262b2f"/><g filter="url(#desen2)"><circle cx="819" cy="116" r="116" fill="#2c3237" opacity="0.95"/><circle cx="151" cy="77" r="66" fill="#2c3237" opacity="0.95"/><circle cx="1295" cy="123" r="63" fill="#2c3237" opacity="0.95"/><circle cx="1572" cy="155" r="106" fill="#2c3237" opacity="0.95"/><circle cx="985" cy="60" r="61" fill="#2c3237" opacity="0.95"/><circle cx="845" cy="49" r="73" fill="#2c3237" opacity="0.95"/><circle cx="387" cy="46" r="92" fill="#2c3237" opacity="0.95"/><circle cx="705" cy="141" r="96" fill="#2c3237" opacity="0.95"/><circle cx="1024" cy="100" r="106" fill="#2c3237" opacity="0.95"/><circle cx="732" cy="75" r="130" fill="#2c3237" opacity="0.95"/><circle cx="1593" cy="140" r="110" fill="#2c3237" opacity="0.95"/><circle cx="504" cy="69" r="80" fill="#2c3237" opacity="0.95"/><circle cx="112" cy="132" r="88" fill="#2c3237" opacity="0.95"/><circle cx="1355" cy="87" r="127" fill="#2c3237" opacity="0.95"/><circle cx="1356" cy="42" r="75" fill="#2c3237" opacity="0.95"/><circle cx="1456" cy="97" r="129" fill="#2c3237" opacity="0.95"/><circle cx="636" cy="51" r="104" fill="#2c3237" opacity="0.95"/><circle cx="1246" cy="74" r="66" fill="#2c3237" opacity="0.95"/><circle cx="532" cy="155" r="113" fill="#2c3237" opacity="0.95"/><circle cx="189" cy="71" r="67" fill="#2c3237" opacity="0.95"/><circle cx="96" cy="135" r="72" fill="#2c3237" opacity="0.95"/><circle cx="895" cy="94" r="73" fill="#2c3237" opacity="0.95"/><circle cx="1171" cy="57" r="105" fill="#2c3237" opacity="0.95"/><circle cx="186" cy="91" r="75" fill="#2c3237" opacity="0.95"/><circle cx="432" cy="156" r="116" fill="#2c3237" opacity="0.95"/><circle cx="487" cy="146" r="75" fill="#2c3237" opacity="0.95"/><circle cx="631" cy="142" r="105" fill="#2c3237" opacity="0.95"/><circle cx="161" cy="158" r="75" fill="#2c3237" opacity="0.95"/><circle cx="413" cy="132" r="83" fill="#2c3237" opacity="0.95"/><circle cx="474" cy="51" r="66" fill="#2c3237" opacity="0.95"/><circle cx="932" cy="70" r="102" fill="#2c3237" opacity="0.95"/><circle cx="595" cy="95" r="127" fill="#2c3237" opacity="0.95"/><circle cx="774" cy="109" r="121" fill="#2c3237" opacity="0.95"/><circle cx="293" cy="60" r="124" fill="#2c3237" opacity="0.95"/><circle cx="1308" cy="71" r="73" fill="#2c3237" opacity="0.95"/><circle cx="1183" cy="152" r="74" fill="#2c3237" opacity="0.95"/><circle cx="1520" cy="145" r="102" fill="#2c3237" opacity="0.95"/><circle cx="674" cy="54" r="63" fill="#2c3237" opacity="0.95"/><circle cx="1540" cy="70" r="109" fill="#2c3237" opacity="0.95"/><circle cx="411" cy="138" r="102" fill="#2c3237" opacity="0.95"/><circle cx="469" cy="63" r="110" fill="#2c3237" opacity="0.95"/><circle cx="110" cy="69" r="99" fill="#2c3237" opacity="0.95"/><circle cx="1364" cy="114" r="80" fill="#2c3237" opacity="0.95"/><circle cx="1468" cy="66" r="61" fill="#2c3237" opacity="0.95"/><circle cx="431" cy="94" r="64" fill="#2c3237" opacity="0.95"/><circle cx="282" cy="85" r="100" fill="#2c3237" opacity="0.95"/></g><g><circle cx="211" cy="54" r="90" fill="#3a4146" opacity="0.55"/><circle cx="1569" cy="79" r="80" fill="#3a4146" opacity="0.55"/><circle cx="935" cy="35" r="47" fill="#3a4146" opacity="0.55"/><circle cx="29" cy="101" r="80" fill="#3a4146" opacity="0.55"/><circle cx="1540" cy="25" r="77" fill="#3a4146" opacity="0.55"/><circle cx="772" cy="85" r="61" fill="#3a4146" opacity="0.55"/><circle cx="1599" cy="29" r="72" fill="#3a4146" opacity="0.55"/><circle cx="1179" cy="100" r="82" fill="#3a4146" opacity="0.55"/><circle cx="1126" cy="91" r="91" fill="#3a4146" opacity="0.55"/><circle cx="563" cy="82" r="90" fill="#3a4146" opacity="0.55"/><circle cx="1394" cy="59" r="85" fill="#3a4146" opacity="0.55"/><circle cx="1382" cy="72" r="76" fill="#3a4146" opacity="0.55"/><circle cx="612" cy="73" r="75" fill="#3a4146" opacity="0.55"/><circle cx="128" cy="78" r="95" fill="#3a4146" opacity="0.55"/><circle cx="1408" cy="85" r="64" fill="#3a4146" opacity="0.55"/><circle cx="1176" cy="73" r="67" fill="#3a4146" opacity="0.55"/><circle cx="1341" cy="30" r="83" fill="#3a4146" opacity="0.55"/><circle cx="48" cy="74" r="69" fill="#3a4146" opacity="0.55"/><circle cx="368" cy="83" r="70" fill="#3a4146" opacity="0.55"/><circle cx="983" cy="102" r="58" fill="#3a4146" opacity="0.55"/><circle cx="18" cy="49" r="79" fill="#3a4146" opacity="0.55"/><circle cx="324" cy="38" r="90" fill="#3a4146" opacity="0.55"/><circle cx="1056" cy="61" r="90" fill="#3a4146" opacity="0.55"/><circle cx="523" cy="80" r="55" fill="#3a4146" opacity="0.55"/><circle cx="689" cy="92" r="91" fill="#3a4146" opacity="0.55"/><circle cx="1408" cy="56" r="74" fill="#3a4146" opacity="0.55"/><circle cx="506" cy="35" r="70" fill="#3a4146" opacity="0.55"/><circle cx="1339" cy="96" r="81" fill="#3a4146" opacity="0.55"/><circle cx="1520" cy="47" r="53" fill="#3a4146" opacity="0.55"/><circle cx="721" cy="47" r="56" fill="#3a4146" opacity="0.55"/><circle cx="662" cy="77" r="70" fill="#3a4146" opacity="0.55"/><circle cx="505" cy="95" r="94" fill="#3a4146" opacity="0.55"/><circle cx="724" cy="29" r="47" fill="#3a4146" opacity="0.55"/><circle cx="1397" cy="27" r="80" fill="#3a4146" opacity="0.55"/></g><path d="M21 900 L35 100 L89 100 L99 900Z" fill="#1c2024"/><path d="M296 900 L322 100 L370 100 L364 900Z" fill="#1c2024"/><path d="M1100 900 L1097 100 L1139 100 L1160 900Z" fill="#1c2024"/><path d="M1304 900 L1324 100 L1374 100 L1376 900Z" fill="#1c2024"/><path d="M1507 900 L1498 100 L1544 100 L1573 900Z" fill="#1c2024"/><circle cx="1258" cy="6" r="132" fill="#1d2226" opacity="1"/><circle cx="1305" cy="103" r="79" fill="#1d2226" opacity="1"/><circle cx="135" cy="42" r="121" fill="#1d2226" opacity="1"/><circle cx="577" cy="-19" r="86" fill="#1d2226" opacity="1"/><circle cx="1351" cy="5" r="127" fill="#1d2226" opacity="1"/><circle cx="1234" cy="42" r="73" fill="#1d2226" opacity="1"/><circle cx="335" cy="75" r="113" fill="#1d2226" opacity="1"/><circle cx="1560" cy="38" r="150" fill="#1d2226" opacity="1"/><circle cx="221" cy="85" r="126" fill="#1d2226" opacity="1"/><circle cx="331" cy="25" r="141" fill="#1d2226" opacity="1"/><circle cx="610" cy="31" r="86" fill="#1d2226" opacity="1"/><circle cx="1458" cy="-29" r="114" fill="#1d2226" opacity="1"/><circle cx="1060" cy="38" r="136" fill="#1d2226" opacity="1"/><circle cx="533" cy="14" r="149" fill="#1d2226" opacity="1"/><circle cx="118" cy="87" r="134" fill="#1d2226" opacity="1"/><circle cx="1521" cy="-13" r="89" fill="#1d2226" opacity="1"/><circle cx="613" cy="-18" r="95" fill="#1d2226" opacity="1"/><circle cx="1610" cy="96" r="91" fill="#1d2226" opacity="1"/><circle cx="1171" cy="-28" r="110" fill="#1d2226" opacity="1"/><circle cx="13" cy="16" r="104" fill="#1d2226" opacity="1"/><circle cx="418" cy="94" r="87" fill="#1d2226" opacity="1"/><circle cx="1425" cy="28" r="73" fill="#1d2226" opacity="1"/><circle cx="856" cy="63" r="143" fill="#1d2226" opacity="1"/><circle cx="750" cy="105" r="142" fill="#1d2226" opacity="1"/><circle cx="831" cy="62" r="105" fill="#1d2226" opacity="1"/><circle cx="1446" cy="48" r="125" fill="#1d2226" opacity="1"/><circle cx="1238" cy="29" r="115" fill="#1d2226" opacity="1"/><circle cx="1363" cy="46" r="83" fill="#1d2226" opacity="1"/><path d="M-125 900 L-70 -20 L90 -20 L105 900Z" fill="#0a0c0e"/><path d="M1490 900 L1509 -20 L1691 -20 L1750 900Z" fill="#0a0c0e"/><circle cx="158" cy="113" r="133" fill="#0c0f11" opacity="1"/><circle cx="243" cy="122" r="188" fill="#0c0f11" opacity="1"/><circle cx="209" cy="5" r="123" fill="#0c0f11" opacity="1"/><circle cx="174" cy="-1" r="155" fill="#0c0f11" opacity="1"/><circle cx="102" cy="-29" r="110" fill="#0c0f11" opacity="1"/><circle cx="84" cy="47" r="114" fill="#0c0f11" opacity="1"/><circle cx="375" cy="48" r="199" fill="#0c0f11" opacity="1"/><circle cx="-54" cy="-33" r="125" fill="#0c0f11" opacity="1"/><circle cx="383" cy="33" r="193" fill="#0c0f11" opacity="1"/><circle cx="312" cy="23" r="132" fill="#0c0f11" opacity="1"/><circle cx="1446" cy="11" r="191" fill="#0c0f11" opacity="1"/><circle cx="1685" cy="116" r="157" fill="#0c0f11" opacity="1"/><circle cx="1239" cy="26" r="113" fill="#0c0f11" opacity="1"/><circle cx="1321" cy="76" r="198" fill="#0c0f11" opacity="1"/><circle cx="1199" cy="-22" r="111" fill="#0c0f11" opacity="1"/><circle cx="1333" cy="80" r="132" fill="#0c0f11" opacity="1"/><circle cx="1449" cy="40" r="162" fill="#0c0f11" opacity="1"/><circle cx="1640" cy="62" r="175" fill="#0c0f11" opacity="1"/><circle cx="1559" cy="108" r="112" fill="#0c0f11" opacity="1"/><circle cx="1522" cy="99" r="165" fill="#0c0f11" opacity="1"/><rect y="560" width="1600" height="340" fill="url(#niebla)"/><ellipse cx="800" cy="900" rx="1000" ry="140" fill="#e9e2c8" opacity=".07" filter="url(#desen)"/></svg>
+      <div class="hojas" aria-hidden="true"></div>
+      <div class="hero-in">
+        <p class="hero-lema" data-bind="nombre"></p>
+        <h1 data-ui="carta"></h1>
+        <p class="hero-intro" data-bind="lema"></p>
+      </div>
+    </section>
+
+    <section class="carta carta-pagina">
+      <div class="carta-grid">
+        <aside class="lunas" data-lunas-col></aside>
+        <div class="carta-lista" data-carta="lista" data-lunas data-leyenda data-huecos></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <img class="pie-logo" src="../images/logo-blanco.png" alt="">
+    <p class="pie-marca" data-bind="nombre"></p>
+    <address class="pie-direccion"><a data-link="mapa" aria-label="Abrir la dirección en el mapa"><span data-bind="direccion"></span><span class="pie-ciudad" data-bind="ciudad"></span></a></address>
+    <div class="pie-contacto">
+      <ul class="pie-iconos">
+        <li><a data-link="tel" aria-label="Llamar al móvil"><i class="ico ico-movil"></i><span data-bind="telefono"></span></a></li>
+        <li><a data-link="tel2" aria-label="Llamar al fijo"><i class="ico ico-fijo"></i><span data-bind="telefono2"></span></a></li>
+        <li><a data-link="mail"><i class="ico ico-email"></i><span data-bind="email"></span></a></li>
+        <li><a data-link="mail2"><i class="ico ico-email"></i><span data-bind="email2"></span></a></li>
+      </ul>
+      <ul class="pie-redes">
+        <li><a data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="ico ico-instagram"></i></a></li>
+        <li><a data-link="facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="ico ico-facebook"></i></a></li>
+      </ul>
+    </div>
+    <p><a href="../" class="pie-volver" data-ui="volverInicio"></a></p>
+    <p>© <span data-year></span> · <span data-ui="derechos"></span></p>
+    <p class="pie-res"><a class="pie-restoratec" href="https://restoratec.com" target="_blank" rel="noopener" aria-label="Restoratec (abre su web)"><img src="../images/restoratec-logo.svg" alt="" width="40" height="40"><span>RESTORATEC</span></a></p>
+  </footer>
+
+  <script>window.BASE = '../';</script>
+  <script src="../datos.js?v=20261214rs"></script>
+  <script src="../core.js?v=20261214ct"></script>
+  <script src="../extra.js?v=20261214x"></script>
+  <script src="carta.js?v=20261214u"></script>
+</body>
+</html>
