@@ -1,0 +1,37 @@
+FOTO O VÍDEO DE CADA PLATO
+
+Guarda aquí la foto con el nombre del plato (id) y extensión .jpg. Sale sola en la carta.
+El vídeo va en la carpeta videos/platos con el mismo nombre y extensión .mp4 (sin sonido, en bucle).
+Si hay vídeo y foto, la foto hace de portada del vídeo. Medida recomendada: 800 x 1000 px (vertical).
+
+NOMBRES (id) DE CADA PLATO:
+  cremita-del-dia.jpg   ->  Cremita del día
+  duo-croquetas.jpg   ->  Dúo de croquetas
+  zamburinas.jpg   ->  Zamburiñas a la beurre blanc de alga codium
+  rusa-gambon.jpg   ->  Nuestra rusa de gambón con bonito de temporada a la brasa
+  tiradito.jpg   ->  Tiradito de pez limón
+  alcachofa-brasa.jpg   ->  Alcachofa a la brasa
+  cecina-premium.jpg   ->  Cecina premium con lascas de foie o parmesano
+  patata-panadera.jpg   ->  Patata panadera
+  berenjena-tempura.jpg   ->  Berenjena china tempurizada
+  ensalada-caprese.jpg   ->  Ensalada caprese
+  ensalada-cesar.jpg   ->  Ensalada César
+  sandwich-pollo.jpg   ->  Sándwich de pollo panko marinado
+  burguer.jpg   ->  Burguer completa de vaca madurada y queso ahumado
+  brioche-carrillera.jpg   ->  Brioche de carrillera
+  tacos.jpg   ->  Degustación de tacos
+  risotto-pesto.jpg   ->  Risotto de pesto genovese
+  fideua.jpg   ->  Fideuá a la llauna con pulpo
+  arroz-solomillo.jpg   ->  Arroz de solomillo ibérico y alcachofa a la brasa
+  meloso-ternera.jpg   ->  Meloso de ternera alabardada con bacon
+  lasana-mariscos.jpg   ->  Lasaña de mariscos y moluscos
+  salteado-chipirones.jpg   ->  Salteado de chipirones, gambones y pulpo
+  pescado-del-dia.jpg   ->  Pescado del día a la brasa con guarnición
+  solomillo-anojo.jpg   ->  Solomillo de añojo
+  cortes-ibericos.jpg   ->  Degustación de cortes ibéricos a la brasa
+  costilla-angus.jpg   ->  Costilla de Black Angus a baja temperatura
+  chuleta-simmental.jpg   ->  Chuleta de vaca Simmental madurada
+  brownie.jpg   ->  Brownie de nueces
+  torrija-coco.jpg   ->  Torrija de leche de coco
+  coulant.jpg   ->  Coulant de chocolate
+  tartaleta-lotus.jpg   ->  Tartaleta de Lotus

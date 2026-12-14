@@ -1,0 +1,11 @@
+FOTOS PENDIENTES · súbelas aquí con estos nombres exactos y aparecerán solas en la web (sin tocar código):
+
+  zona-trasera-1.jpg    Jardín y zona trasera (horizontal)
+  eventos-1.jpg         Zona de eventos (horizontal)
+  chiringuito-1.jpg     Chiringuito contenedor de las barras libres (horizontal)
+  cocina-eventos-1.jpg  Cocina grande de eventos (horizontal)
+  comedor-eventos-1.jpg Comedor amplio de eventos (horizontal)
+  fachada.jpg           Fachada (horizontal)
+
+Los platos de la carta ya tienen su sistema propio: images/platos/<id>.jpg
+(ver images/platos/LEEME.txt). Al subir la foto de un plato aparece sola en la carta.
