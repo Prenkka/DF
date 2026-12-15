@@ -260,7 +260,7 @@
     function pintar(ms) {
       const t = ms / 1000, dt = Math.min(0.25, t - antes); antes = t;
       ctx.clearRect(0, 0, W, H);
-      if (!actual && t >= siguiente && primerPasoALaVista()) {
+      if (!actual && t >= siguiente && !window.santaIntroVolando && primerPasoALaVista()) {
         const r = ruta();
         if (r) actual = { r, d: 0, vel: W < 700 ? 85 : 150, base: W < 700 ? 0.42 : 0.8, estela: [] };
       }

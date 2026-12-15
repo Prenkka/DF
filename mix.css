@@ -424,7 +424,7 @@ body.cielo-entrando #lugar { animation: cieloEntra 1.2s ease both; }
 }
 @media (prefers-reduced-motion: reduce) { .cielo-luna { animation: none; transition: none; } body.cielo-entrando #lugar { animation: none; } }
 /* Mientras el menú de Navidad está abierto no se ve nada más de la web (se sale con «Ir a la web»). */
-#menus:not(.nav-cerrado) ~ section, body:has(#menus:not(.nav-cerrado)) footer.pie { display: none !important; }
+#menus:not(.nav-cerrado):not(.menu-directo) ~ section, body:has(#menus:not(.nav-cerrado):not(.menu-directo)) footer.pie { display: none !important; }
 /* En la portada de solo cielo no hay barra superior: aparece al entrar en la web principal. */
 .cabecera { transition: opacity .8s ease, visibility .8s; }
 html.solo-cielo .cabecera { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -768,3 +768,248 @@ html.nv-abierto { overflow: hidden; }
   #menus .cielo-copas { height: var(--CH); }
   #menus .cielo-col .cielo-nochevieja { left: calc(100% - var(--CH) * 63 / 136); }
 }
+
+/* 13 · Nochevieja = estrella como la del menú de Navidad, a 0,75 de su tamaño y algo más
+   alta (su centro queda por encima del de la grande; las dos puntas de arriba, a la misma
+   altura). Bajo «Felices fiestas», la felicitación del equipo. */
+#menus .cielo-col .cielo-nochevieja { --N: calc(80vw * .75); left: 80%; top: calc(3svh + var(--N) / 2); width: var(--N); height: var(--N);
+  transform: translate(-50%, -50%); transform-origin: 50% 50%; animation: navEstrellaLatido 4.2s ease-in-out infinite; }
+#menus .cielo-col .cielo-nochevieja:hover, #menus .cielo-col .cielo-nochevieja:focus-visible {
+  transform: translate(-50%, -50%) scale(1.03); filter: drop-shadow(0 0 40px rgba(240, 207, 134, .5)); }
+.cielo-nv-estrella { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block; }
+.cielo-nv-estrella .nv-borde { fill: none; stroke: var(--oro, #f0cf86); stroke-width: .533; stroke-linejoin: round; }
+.cielo-nv-estrella .nv-cielo circle { fill: #ffe9b8; }
+#menus .cielo-col .cielo-nochevieja .cn-texto { display: grid; position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+  justify-items: center; gap: .45rem; white-space: nowrap; text-align: center; right: auto; width: max-content; max-width: none; }
+#menus .cielo-nochevieja .nav-estrella-mini-nombre { font-size: clamp(.8rem, 1.1vw, 1.15rem); }
+#menus .cielo-nochevieja .nav-estrella-mini-toca { font-size: clamp(.9rem, 1.4vw, 1.7rem); }
+.nv-copas.cielo-nv-estrella { position: relative; inset: auto; width: min(30svh, 40vw); height: min(30svh, 40vw); margin: 0 auto; }
+#menus .cielo-felices { top: 3svh; transform: translate(-50%, 0); }
+#menus .cf-deseo { margin: .4rem 0 0; max-width: min(34rem, 44vw); white-space: normal; text-align: center;
+  font: italic 400 clamp(.9rem, 1.15vw, 1.2rem)/1.618 var(--serif); color: rgba(251, 243, 223, .9);
+  text-shadow: 0 0 14px rgba(255, 214, 130, .3); }
+@media (orientation: portrait) {
+  #menus .nav-estrella-caja { --S: min(78vw, 33svh); }
+  #menus .nav-estrella { left: 50%; top: calc(31svh + var(--S) / 2); width: var(--S); }
+  #menus .cielo-col .cielo-navidad { left: 50%; top: calc(31svh + var(--S) * .47); }
+  #menus .cielo-col .cielo-nochevieja { --N: calc(var(--S) * .75); left: 50%; top: calc(33svh + var(--S) + var(--N) / 2); }
+  #menus .cielo-felices { top: 9svh; }
+  #menus .cielo-nochevieja .nav-estrella-mini-nombre { font-size: .58rem; letter-spacing: .18em; }
+  #menus .cielo-nochevieja .nav-estrella-mini-toca { font-size: .76rem; }
+  #menus .cf-deseo { max-width: 86vw; font-size: .78rem; line-height: 1.45; }
+}
+
+/* 14 · «Felices fiestas» volando entre la bienvenida y las estrellas (mix.js, final). Letras doradas
+   con un brillo que las recorre; al llegar a las estrellas se deshacen en confeti (.ff-confeti). */
+.ff-vuelo { position: fixed; z-index: 30; left: 50%; top: 0; display: grid; justify-items: center; gap: .55rem;
+  pointer-events: none; white-space: nowrap; transform-origin: 50% 50%; transition: opacity .25s ease; will-change: transform; }
+.ff-vuelo.ff-roto { opacity: 0; }
+.ff-titulo { font: italic 400 clamp(3.4rem, 8.5vw, 8.5rem)/1.1 var(--serif); padding: 0 .12em;
+  background: linear-gradient(100deg, #b8862f 0%, #f0cf86 18%, #fff6dc 30%, #f0cf86 42%, #c9973f 60%, #ffe2a0 78%, #b8862f 100%);
+  background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255, 214, 130, .45)) drop-shadow(0 0 2px rgba(255, 236, 190, .6));
+  animation: ffBrillo 5s linear infinite; }
+@keyframes ffBrillo { from { background-position: 100% 0; } to { background-position: -160% 0; } }
+.ff-vuelo .nav-estrella-mini-orn { width: clamp(9rem, 22vw, 20rem); }
+.ff-sub { font: 400 clamp(.8rem, 1.35vw, 1.25rem)/1 var(--serif); letter-spacing: .4em; text-transform: uppercase;
+  color: rgba(251, 243, 223, .92); text-shadow: 0 0 14px rgba(255, 214, 130, .35); }
+.ff-confeti { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 31; pointer-events: none; display: none; }
+.ff-confeti.activo { display: block; }
+@media (prefers-reduced-motion: reduce) { .ff-titulo { animation: none; } }
+/* En la zona de las estrellas ya solo queda la felicitación del equipo. */
+#menus .cielo-felices .cf-titulo, #menus .cielo-felices .cf-sub, #menus .cielo-felices > .nav-estrella-mini-orn { display: none; }
+#menus .cielo-felices { top: 4svh; }
+#menus .cf-deseo { margin: 0; font-size: clamp(1rem, 1.35vw, 1.4rem); max-width: min(38rem, 46vw); }
+#menus .cielo-col .cielo-nochevieja { left: 85%; }
+@media (orientation: portrait) {
+  #menus .cielo-felices { top: 9svh; }
+  #menus .cf-deseo { font-size: .9rem; max-width: 86vw; }
+  #menus .nav-estrella { top: calc(22svh + var(--S) / 2); }
+  #menus .cielo-col .cielo-navidad { top: calc(22svh + var(--S) * .47); }
+  #menus .cielo-col .cielo-nochevieja { left: 62%; top: calc(26svh + var(--S) + var(--N) / 2); }
+}
+/* La felicitación del equipo aparece cuando el título se ha deshecho en confeti. */
+#menus .cf-deseo { opacity: 0; transform: translateY(.6rem); transition: opacity 1.4s ease .5s, transform 1.4s ease .5s; }
+html.ff-hecho #menus .cf-deseo { opacity: 1; transform: none; }
+@media (orientation: portrait) { .ff-titulo { font-size: min(9.5vw, 3.4rem); } }
+
+/* 15 · (el pueblo va delante de las estrellas, que quedan detrás de los tejados) Fondo de la estrella de Nochevieja = el de la grande (recorte doble en mix.js), y el pueblo navideño abajo. */
+#menus .cielo-nochevieja .nv-cielo { display: none; }
+.cielo-pueblo { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: clamp(110px, 24svh, 260px); pointer-events: none; }
+.cielo-pueblo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cielo-pueblo path { fill: #000; stroke: var(--oro, #f0cf86); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round;
+  vector-effect: non-scaling-stroke; }
+.cielo-pueblo .m { stroke-opacity: .5; }
+.cielo-pueblo .n, .cielo-pueblo .h, .cielo-pueblo .g, .cielo-pueblo .v, .cielo-pueblo .s, .cielo-pueblo .e { fill: none; }
+.cielo-pueblo .h { stroke-opacity: .45; }
+.cielo-pueblo .g { stroke-opacity: .7; }
+.cielo-pueblo .b { fill: #ffe2a0; filter: drop-shadow(0 0 4px rgba(255, 214, 130, .8)); }
+.cielo-pueblo svg { filter: drop-shadow(0 0 6px rgba(240, 207, 134, .25)); }
+@media (orientation: portrait) { .cielo-pueblo { height: clamp(90px, 15svh, 160px); } }
+
+/* 16 · «FELICES FIESTAS» retro: mayúsculas en negrita del logo con dos líneas concéntricas doradas. */
+.ff-titulo { font: 700 100px/1 var(--serif); background: none; color: inherit; padding: 0; animation: none;
+  -webkit-background-clip: border-box; background-clip: border-box;
+  filter: drop-shadow(0 0 14px rgba(255, 214, 130, .45)); }
+.ff-retro { display: block; width: min(64vw, 54rem); height: auto; overflow: visible; }
+.ff-retro text { font: 700 100px/1 var(--serif); stroke-linejoin: round; paint-order: stroke; }
+.ff-retro .ff-oro { fill: none; stroke: #f0cf86; }
+.ff-retro .ff-negro { fill: none; stroke: #000; }
+.ff-retro .ff-letra { fill: url(#ffOro); stroke: #000; }
+@media (orientation: portrait) { .ff-retro { width: 76vw; } .ff-titulo { font-size: 100px; } }
+@media (orientation: portrait) { #menus .cielo-felices { top: 10.5svh; } }
+
+/* 17 · Cielo continuo: la zona de las estrellas es más alta (el cielo baja hasta el pueblo) y lleva
+   la misma purpurina que la bienvenida (.menus-cielo), que se apaga cerca del horizonte con nubes sutiles. */
+#menus.nav-cerrado { min-height: 135svh; align-items: start; }
+#menus.nav-cerrado .nav-estrella-caja { align-self: start; }
+.menus-cielo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: none; }
+#menus.nav-cerrado > .menus-cielo { display: block; }
+.cielo-pueblo { height: clamp(110px, 20svh, 240px); }
+.cielo-pueblo .k { stroke-opacity: .55; }
+.cielo-pueblo .m { stroke-opacity: .35; }
+@media (orientation: portrait) { #menus.nav-cerrado { min-height: 120svh; } .cielo-pueblo { height: clamp(90px, 14svh, 150px); } }
+/* La purpurina entra poco a poco desde arriba para coser con la bienvenida sin línea. */
+.menus-cielo { -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.35) 0, #000 30svh); mask-image: linear-gradient(180deg, rgba(0,0,0,.35) 0, #000 30svh); }
+
+/* 18 · «FELICES FIESTAS» art déco: Monoton (OFL, fonts/Monoton.woff2), letras de varias líneas paralelas. */
+@font-face { font-family: 'Monoton'; src: url(fonts/Monoton.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: block; }
+.ff-titulo { font: 400 clamp(2.6rem, 6.4vw, 6.6rem)/1.15 'Monoton', var(--serif); word-spacing: .28em; letter-spacing: .02em; padding: 0 .1em;
+  background: linear-gradient(100deg, #b8862f 0%, #f0cf86 18%, #fff6dc 30%, #f0cf86 42%, #c9973f 60%, #ffe2a0 78%, #b8862f 100%);
+  background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 12px rgba(255, 214, 130, .5)); animation: ffBrillo 5s linear infinite; }
+@media (orientation: portrait) { .ff-titulo { font-size: min(8.4vw, 3rem); } }
+
+/* 19 · Más cielo entre las estrellas y el pueblo, y estrellas más pequeñas (enteras en pantalla). */
+#menus.nav-cerrado { min-height: 175svh; }
+#menus .nav-estrella-caja { --M: min(46vw, 74svh); }
+#menus .nav-estrella { left: 30%; top: calc(19svh + var(--M) / 2); width: var(--M); }
+#menus .cielo-col .cielo-navidad { left: 30%; top: calc(19svh + var(--M) * .4025); }
+#menus .cielo-col .cielo-nochevieja { --N: calc(var(--M) * .75); left: 73%; top: calc(19svh + var(--N) / 2); }
+#menus .cielo-navidad .nav-estrella-mini-nombre { font-size: clamp(.8rem, 1.1vw, 1.2rem); }
+#menus .cielo-navidad .nav-estrella-mini-toca { font-size: clamp(.95rem, 1.45vw, 1.7rem); }
+#menus .cielo-nochevieja .nav-estrella-mini-nombre { font-size: clamp(.7rem, .9vw, 1rem); }
+#menus .cielo-nochevieja .nav-estrella-mini-toca { font-size: clamp(.8rem, 1.1vw, 1.35rem); }
+@media (orientation: portrait) {
+  #menus.nav-cerrado { min-height: 160svh; }
+  #menus .nav-estrella-caja { --S: min(66vw, 28svh); }
+  #menus .cielo-col .cielo-nochevieja { --N: calc(var(--S) * .75); left: 58%; top: calc(26svh + var(--S) + var(--N) / 2); }
+}
+@media (orientation: portrait) {
+  #menus .nav-estrella { left: 50%; top: calc(22svh + var(--S) / 2); width: var(--S); }
+  #menus .cielo-col .cielo-navidad { left: 50%; top: calc(22svh + var(--S) * .47); }
+  #menus .cielo-navidad .nav-estrella-mini-nombre { font-size: .62rem; }
+  #menus .cielo-navidad .nav-estrella-mini-toca { font-size: .8rem; }
+  #menus .cielo-nochevieja .nav-estrella-mini-nombre { font-size: .55rem; }
+  #menus .cielo-nochevieja .nav-estrella-mini-toca { font-size: .72rem; }
+}
+
+/* 20 · Felicitación algo más abajo; texto de la estrella de Navidad centrado en ella y Papá Noel
+   cruzando por debajo del texto; también cruza la estrella de Nochevieja (3,4 s después). */
+#menus .cielo-felices { top: 9svh; }
+#menus .nav-estrella { top: calc(25svh + var(--M) / 2); }
+#menus .cielo-col .cielo-navidad { top: calc(25svh + var(--M) * .53); }
+#menus .cielo-col .cielo-nochevieja { top: calc(25svh + var(--N) / 2); }
+#menus .nav-estrella .nav-estrella-santa { top: 66%; }
+.nv-ventana { position: absolute; inset: 0; display: block; overflow: hidden; pointer-events: none;
+  clip-path: polygon(50% 0, 61.8% 34.5%, 97.6% 35.3%, 68.9% 56.5%, 79.4% 90.5%, 50% 70%, 20.6% 90.5%, 31.1% 56.5%, 2.4% 35.3%, 38.2% 34.5%); }
+.nv-ventana .nav-estrella-santa { top: 64%; animation-delay: 4.8s; }
+@media (orientation: portrait) {
+  #menus .cielo-felices { top: 12.5svh; }
+  #menus .nav-estrella { top: calc(26svh + var(--S) / 2); }
+  #menus .cielo-col .cielo-navidad { top: calc(26svh + var(--S) * .53); }
+  #menus .cielo-col .cielo-nochevieja { top: calc(30svh + var(--S) + var(--N) / 2); }
+}
+@media (prefers-reduced-motion: reduce) { .nv-ventana .nav-estrella-santa { animation: none; opacity: 0; } }
+#menus .cielo-col .cielo-navidad { top: calc(25svh + var(--M) * .47); white-space: normal; max-width: calc(var(--M) * .4); }
+#menus .nav-estrella .nav-estrella-santa { top: 59%; }
+.nv-ventana .nav-estrella-santa { top: 59%; }
+@media (orientation: portrait) {
+  #menus .cielo-col .cielo-navidad { top: calc(26svh + var(--S) * .49); max-width: calc(var(--S) * .46); }
+}
+@media (orientation: portrait) {
+  #menus .cielo-col .cielo-navidad { max-width: none; white-space: nowrap; }
+  #menus .cielo-navidad .nav-estrella-mini-toca { font-size: .72rem; }
+  #menus .cielo-navidad .nav-estrella-mini-nombre { font-size: .58rem; }
+}
+
+/* 21 · Felicitación justo encima del pueblo, entre nubes (lienzo .menus-cielo). Estrellas otra vez más arriba. */
+#menus > .cielo-felices { position: absolute; z-index: 3; left: 50%; top: auto; bottom: calc(clamp(110px, 20svh, 240px) + 9svh);
+  transform: translateX(-50%); width: max-content; display: grid; justify-items: center; pointer-events: none; }
+#menus:not(.nav-cerrado) > .cielo-felices { display: none; }
+#menus > .cielo-felices .cf-deseo { font-size: clamp(1.05rem, 1.5vw, 1.55rem); max-width: min(40rem, 52vw);
+  text-shadow: 0 0 18px rgba(0, 0, 0, .9), 0 0 14px rgba(255, 214, 130, .35); }
+#menus .nav-estrella { top: calc(15svh + var(--M) / 2); }
+#menus .cielo-col .cielo-navidad { top: calc(15svh + var(--M) * .47); }
+#menus .cielo-col .cielo-nochevieja { top: calc(15svh + var(--N) / 2); }
+@media (orientation: portrait) {
+  #menus > .cielo-felices { bottom: calc(clamp(90px, 14svh, 150px) + 7svh); }
+  #menus > .cielo-felices .cf-deseo { font-size: .95rem; max-width: 86vw; }
+  #menus .nav-estrella { top: calc(14svh + var(--S) / 2); }
+  #menus .cielo-col .cielo-navidad { top: calc(14svh + var(--S) * .49); }
+  #menus .cielo-col .cielo-nochevieja { top: calc(18svh + var(--S) + var(--N) / 2); }
+}
+
+/* 22 · Pueblo = dibujo del cliente vectorizado (images/pueblo-navidad.svg, dorado sobre negro). */
+#menus { --pueblo-h: calc(100vw * 729 / 4035); }
+.cielo-pueblo { height: var(--pueblo-h); }
+.cielo-pueblo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%;
+  filter: drop-shadow(0 0 5px rgba(240, 207, 134, .35)); }
+#menus > .cielo-felices { bottom: calc(var(--pueblo-h) + 7svh); }
+@media (orientation: portrait) {
+  #menus { --pueblo-h: 22svh; }
+  #menus > .cielo-felices { bottom: calc(var(--pueblo-h) + 5svh); }
+}
+
+/* 23 · Estrellas de 4 puntas con lados curvos (como las del dibujo del pueblo), y algo más abajo. */
+.nav-estrella { --silueta: polygon(50% 0%, 50.96% 6.92%, 52.17% 13.33%, 53.62% 19.25%, 55.33% 24.67%, 57.29% 29.58%, 59.5% 34%, 61.96% 37.92%, 64.67% 41.33%, 67.62% 44.25%, 70.83% 46.67%, 74.29% 48.58%, 78% 50%, 74.29% 51.42%, 70.83% 53.33%, 67.62% 55.75%, 64.67% 58.67%, 61.96% 62.08%, 59.5% 66%, 57.29% 70.42%, 55.33% 75.33%, 53.62% 80.75%, 52.17% 86.67%, 50.96% 93.08%, 50% 100%, 49.04% 93.08%, 47.83% 86.67%, 46.38% 80.75%, 44.67% 75.33%, 42.71% 70.42%, 40.5% 66%, 38.04% 62.08%, 35.33% 58.67%, 32.38% 55.75%, 29.17% 53.33%, 25.71% 51.42%, 22% 50%, 25.71% 48.58%, 29.17% 46.67%, 32.38% 44.25%, 35.33% 41.33%, 38.04% 37.92%, 40.5% 34%, 42.71% 29.58%, 44.67% 24.67%, 46.38% 19.25%, 47.83% 13.33%, 49.04% 6.92%); }
+.nv-ventana { clip-path: polygon(50% 0%, 50.96% 6.92%, 52.17% 13.33%, 53.62% 19.25%, 55.33% 24.67%, 57.29% 29.58%, 59.5% 34%, 61.96% 37.92%, 64.67% 41.33%, 67.62% 44.25%, 70.83% 46.67%, 74.29% 48.58%, 78% 50%, 74.29% 51.42%, 70.83% 53.33%, 67.62% 55.75%, 64.67% 58.67%, 61.96% 62.08%, 59.5% 66%, 57.29% 70.42%, 55.33% 75.33%, 53.62% 80.75%, 52.17% 86.67%, 50.96% 93.08%, 50% 100%, 49.04% 93.08%, 47.83% 86.67%, 46.38% 80.75%, 44.67% 75.33%, 42.71% 70.42%, 40.5% 66%, 38.04% 62.08%, 35.33% 58.67%, 32.38% 55.75%, 29.17% 53.33%, 25.71% 51.42%, 22% 50%, 25.71% 48.58%, 29.17% 46.67%, 32.38% 44.25%, 35.33% 41.33%, 38.04% 37.92%, 40.5% 34%, 42.71% 29.58%, 44.67% 24.67%, 46.38% 19.25%, 47.83% 13.33%, 49.04% 6.92%); }
+#menus .nav-estrella { top: calc(24svh + var(--M) / 2); }
+#menus .cielo-col .cielo-navidad { top: calc(24svh + var(--M) * .5); }
+#menus .cielo-col .cielo-nochevieja { top: calc(24svh + var(--N) / 2); }
+#menus .cielo-col .cielo-nochevieja .cn-texto { top: 50%; }
+#menus .nav-estrella .nav-estrella-santa, .nv-ventana .nav-estrella-santa { top: 56%; }
+@media (orientation: portrait) {
+  #menus .nav-estrella { top: calc(20svh + var(--S) / 2); }
+  #menus .cielo-col .cielo-navidad { top: calc(20svh + var(--S) * .5); }
+  #menus .cielo-col .cielo-nochevieja { top: calc(24svh + var(--S) + var(--N) / 2); }
+}
+@media (orientation: portrait) {
+  #menus .cielo-col .cielo-navidad { white-space: normal; max-width: calc(var(--S) * .56); }
+}
+
+/* 24 · Estrellas más alargadas arriba y abajo, con un relleno propio: un resplandor dorado muy
+   suave desde el centro, para que se distingan del cielo de fondo. */
+.nav-estrella-ventana, .nv-ventana {
+  background: radial-gradient(ellipse 34% 50% at 50% 50%, rgba(255, 222, 150, .16), rgba(255, 222, 150, .07) 55%, rgba(255, 222, 150, .035) 100%); }
+#menus .cielo-col .cielo-navidad { max-width: calc(var(--M) * .34); }
+#menus .cielo-navidad .nav-estrella-mini-toca { font-size: clamp(.9rem, 1.3vw, 1.5rem); }
+#menus .cielo-nochevieja .cn-texto { gap: .3rem; }
+#menus .cielo-nochevieja .nav-estrella-mini-nombre { letter-spacing: .18em; }
+@media (orientation: portrait) {
+  #menus .cielo-col .cielo-navidad { max-width: calc(var(--S) * .44); }
+}
+/* Textos dentro de las estrellas alargadas: en varias líneas para no salirse de la silueta. */
+#menus .cielo-col .cielo-nochevieja .cn-texto { white-space: normal; width: calc(var(--N) * .36); max-width: none; }
+#menus .cielo-nochevieja .nav-estrella-mini-nombre, #menus .cielo-navidad .nav-estrella-mini-nombre { letter-spacing: .16em; line-height: 1.35; }
+#menus .cielo-nochevieja .nav-estrella-mini-orn, #menus .cielo-navidad .nav-estrella-mini-orn { width: 70%; }
+@media (orientation: portrait) {
+  #menus .nav-estrella-caja { --S: min(80vw, 34svh); }
+  #menus .cielo-col .cielo-navidad { max-width: calc(var(--S) * .38); }
+  #menus .cielo-navidad .nav-estrella-mini-nombre, #menus .cielo-nochevieja .nav-estrella-mini-nombre { font-size: .52rem; }
+  #menus .cielo-navidad .nav-estrella-mini-toca, #menus .cielo-nochevieja .nav-estrella-mini-toca { font-size: .7rem; }
+}
+#menus .cielo-nochevieja .nav-estrella-mini-nombre { font-size: clamp(.6rem, .72vw, .85rem); letter-spacing: .14em; }
+@media (orientation: portrait) { #menus .cielo-nochevieja .nav-estrella-mini-nombre { font-size: .5rem; } }
+#menus .cielo-col .cielo-nochevieja .cn-texto .nav-estrella-mini-nombre { font-size: clamp(.6rem, .72vw, .85rem); letter-spacing: .14em; }
+@media (orientation: portrait) { #menus .cielo-col .cielo-nochevieja .cn-texto .nav-estrella-mini-nombre { font-size: .5rem; } }
+
+/* 25 · De prueba: sin estrellas. El menú de Navidad está abierto nada más bajar (.menu-directo) y,
+   debajo, el cielo con purpurina y nubes, la felicitación y el pueblo, como antes. */
+#menus.menu-directo { padding-bottom: calc(var(--pueblo-h) + 46svh); }
+#menus.menu-directo > .menus-cielo { display: block; top: auto; bottom: 0; height: calc(var(--pueblo-h) + 110svh); }
+#menus.menu-directo > .cielo-felices { display: grid; }
+#menus.menu-directo .nav-cerrar { position: relative; z-index: 3; }
+/* «Ir a la web» más cerca de la felicitación que hay sobre el pueblo. */
+#menus.menu-directo { padding-bottom: calc(var(--pueblo-h) + 19svh); }
+@media (orientation: portrait) { #menus.menu-directo { padding-bottom: calc(var(--pueblo-h) + 21svh); } }

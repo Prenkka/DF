@@ -95,8 +95,8 @@
       'aria-controls="' + contenido.id + '">' +
       '<svg class="nav-estrella-borde" viewBox="0 0 100 100" ' +
       'preserveAspectRatio="none" aria-hidden="true"><polygon points="' +
-      '50,0 61.8,34.5 97.6,35.3 68.9,56.5 79.4,90.5 50,70 20.6,90.5 31.1,56.5 ' +
-      '2.4,35.3 38.2,34.5"/></svg>' +
+      '50,0 50.96,6.92 52.17,13.33 53.62,19.25 55.33,24.67 57.29,29.58 59.5,34 61.96,37.92 64.67,41.33 67.62,44.25 70.83,46.67 74.29,48.58 78,50 74.29,51.42 70.83,53.33 67.62,55.75 64.67,58.67 61.96,62.08 59.5,66 57.29,70.42 55.33,75.33 53.62,80.75 52.17,86.67 50.96,93.08 50,100 49.04,93.08 47.83,86.67 46.38,80.75 44.67,75.33 42.71,70.42 40.5,66 38.04,62.08 35.33,58.67 32.38,55.75 29.17,53.33 25.71,51.42 22,50 25.71,48.58 29.17,46.67 32.38,44.25 35.33,41.33 38.04,37.92 40.5,34 42.71,29.58 44.67,24.67 46.38,19.25 47.83,13.33 49.04,6.92' +
+      '"/></svg>' +
       '<span class="nav-estrella-ventana">' +
       // Papá Noel en su trineo, en la misma silueta dorada luminosa del
       // menú (navidad.js): cruza de vez en cuando por dentro de la
@@ -169,8 +169,8 @@
     // (luces, adornos/nieve y viajeros de navidad.js) con la silueta de
     // la estrella, en coordenadas de la sección. Con escala > 1 la
     // ventana crece desde su centro, para la animación de apertura.
-    var SILUETA = [[50, 0], [61.8, 34.5], [97.6, 35.3], [68.9, 56.5], [79.4, 90.5],
-      [50, 70], [20.6, 90.5], [31.1, 56.5], [2.4, 35.3], [38.2, 34.5]];
+    // Estrella de cuatro puntas con lados curvos hacia dentro (como las del dibujo del pueblo).
+    var SILUETA = [[50, 0], [50.96, 6.92], [52.17, 13.33], [53.62, 19.25], [55.33, 24.67], [57.29, 29.58], [59.5, 34], [61.96, 37.92], [64.67, 41.33], [67.62, 44.25], [70.83, 46.67], [74.29, 48.58], [78, 50], [74.29, 51.42], [70.83, 53.33], [67.62, 55.75], [64.67, 58.67], [61.96, 62.08], [59.5, 66], [57.29, 70.42], [55.33, 75.33], [53.62, 80.75], [52.17, 86.67], [50.96, 93.08], [50, 100], [49.04, 93.08], [47.83, 86.67], [46.38, 80.75], [44.67, 75.33], [42.71, 70.42], [40.5, 66], [38.04, 62.08], [35.33, 58.67], [32.38, 55.75], [29.17, 53.33], [25.71, 51.42], [22, 50], [25.71, 48.58], [29.17, 46.67], [32.38, 44.25], [35.33, 41.33], [38.04, 37.92], [40.5, 34], [42.71, 29.58], [44.67, 24.67], [46.38, 19.25], [47.83, 13.33], [49.04, 6.92]];
     function capasFondo() {
       return seccion.querySelectorAll(
         ':scope > .luces-navidad, :scope > .adornos-navidad, ' +
@@ -184,14 +184,20 @@
       var cx = rb.left - rs.left + rb.width / 2;
       var cy = rb.top - rs.top + rb.height / 2;
       var k = escala || 1;
-      var puntos = SILUETA.map(function (p) {
-        var x = rb.left - rs.left + rb.width * p[0] / 100;
-        var y = rb.top - rs.top + rb.height * p[1] / 100;
-        return (cx + (x - cx) * k).toFixed(1) + 'px ' +
-          (cy + (y - cy) * k).toFixed(1) + 'px';
-      }).join(', ');
+      // Silueta como trazado: la estrella grande y, mientras está cerrada (k = 1), también la
+      // de Nochevieja, para que las dos dejen ver el mismo fondo real del menú.
+      function silueta(r, k) {
+        var ox = r.left - rs.left, oy = r.top - rs.top, mx = ox + r.width / 2, my = oy + r.height / 2;
+        return 'M' + SILUETA.map(function (p) {
+          var x = ox + r.width * p[0] / 100, y = oy + r.height * p[1] / 100;
+          return (mx + (x - mx) * k).toFixed(1) + ' ' + (my + (y - my) * k).toFixed(1);
+        }).join(' L') + ' Z';
+      }
+      var d = silueta(rb, k);
+      var nv = k === 1 && seccion.querySelector('.cielo-nochevieja');
+      if (nv) { var rn = nv.getBoundingClientRect(); if (rn.width) d += ' ' + silueta(rn, 1); }
       capasFondo().forEach(function (cv) {
-        cv.style.clipPath = 'polygon(' + puntos + ')';
+        cv.style.clipPath = 'path(\'' + d + '\')';
       });
     }
     function liberarFondo() {
@@ -203,6 +209,7 @@
       new ResizeObserver(function () { recortarFondo(); }).observe(boton);
     }
     window.addEventListener('resize', function () { recortarFondo(); });
+    caja.recortarFondo = function () { recortarFondo(); };
 
     var abriendo = false;
     function mostrarMenu() {
@@ -251,6 +258,7 @@
       }
     }
     function cerrarMenu() {
+      if (seccion.classList.contains('menu-directo')) return;   // sin estrellas, «Ir a la web» solo entra en la web
       seccion.classList.remove('nav-abriendo');
       contenido.hidden = true;
       caja.hidden = false;
@@ -266,11 +274,20 @@
     boton.addEventListener('click', abrir);
     cerrar.addEventListener('click', cerrarMenu);
 
-    // Estado inicial: cerrado, con la ventana-estrella y, a través de
-    // ella, el fondo real del menú.
-    contenido.hidden = true;
-    seccion.classList.add('nav-cerrado');
-    requestAnimationFrame(function () { recortarFondo(); });
+    // 2026-12-15 · A petición del usuario, de prueba: sin estrellas. Al bajar de la pantalla
+    // principal ya está el menú de Navidad abierto, con el cielo, las nubes y el pueblo de fondo.
+    // (Para volver a las estrellas: SIN_ESTRELLAS = false.)
+    var SIN_ESTRELLAS = true;
+    if (SIN_ESTRELLAS) {
+      seccion.classList.add('menu-directo');
+      contenido.hidden = false;
+      caja.hidden = true;
+      boton.setAttribute('aria-expanded', 'true');
+    } else {
+      contenido.hidden = true;
+      seccion.classList.add('nav-cerrado');
+      requestAnimationFrame(function () { recortarFondo(); });
+    }
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', aperturaNavidad);
@@ -365,6 +382,26 @@
   var COPAS = '<g transform="translate(24 1)">' + COPA('cpA', [['2', 0], ['2', 4.4]]) + '</g>' +
     '<g transform="translate(58 1)">' + COPA('cpB', [['0', 2.2], ['7', 6.6]]) + '</g>';
 
+
+  // Estrella de Nochevieja: la misma silueta y el mismo trazo dorado que la del menú de
+  // Navidad, a 0,75 de su tamaño; dentro, un cielo de estrellitas que titilan.
+  var PUNTAS = '50,0 50.96,6.92 52.17,13.33 53.62,19.25 55.33,24.67 57.29,29.58 59.5,34 61.96,37.92 64.67,41.33 67.62,44.25 70.83,46.67 74.29,48.58 78,50 74.29,51.42 70.83,53.33 67.62,55.75 64.67,58.67 61.96,62.08 59.5,66 57.29,70.42 55.33,75.33 53.62,80.75 52.17,86.67 50.96,93.08 50,100 49.04,93.08 47.83,86.67 46.38,80.75 44.67,75.33 42.71,70.42 40.5,66 38.04,62.08 35.33,58.67 32.38,55.75 29.17,53.33 25.71,51.42 22,50 25.71,48.58 29.17,46.67 32.38,44.25 35.33,41.33 38.04,37.92 40.5,34 42.71,29.58 44.67,24.67 46.38,19.25 47.83,13.33 49.04,6.92';
+  var ESTRELLA_NV = (function () {
+    var semilla = 7, al = function () { semilla = (semilla * 9301 + 49297) % 233280; return semilla / 233280; };
+    var pts = '';
+    for (var i = 0; i < 70; i++) {
+      var x = (4 + al() * 92).toFixed(1), y = (2 + al() * 88).toFixed(1), r = (.12 + al() * .32).toFixed(2);
+      var d = (2.4 + al() * 4).toFixed(1), b = (-al() * 6).toFixed(1), o = (.25 + al() * .6).toFixed(2);
+      pts += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" opacity="' + o + '"><animate attributeName="opacity" dur="' + d +
+        's" begin="' + b + 's" repeatCount="indefinite" values="' + o + ';.05;' + o + '"/></circle>';
+    }
+    return function (id) {
+      return '<defs><clipPath id="' + id + '"><polygon points="' + PUNTAS + '"/></clipPath></defs>' +
+        '<g class="nv-cielo" clip-path="url(#' + id + ')">' + pts + '</g>' +
+        '<polygon class="nv-borde" points="' + PUNTAS + '"/>';
+    };
+  })();
+
   // Estrella fugaz que hace de flecha hacia la web: cabeza en el mismo trazo dorado que la
   // estrella grande, apuntando a la derecha, con su estela y «www» sobre ella.
   var FUGAZ = '<defs><linearGradient id="fgEstela" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="180" y2="0">' +
@@ -392,7 +429,7 @@
         cielo += (i ? ',' : '') + x + 'vw ' + y + 'vh 0 ' + (Math.random() < .15 ? '1px' : '0') + ' rgba(255,240,210,' + o + ')';
       }
       panelNV.innerHTML = '<span class="nv-estrellas" aria-hidden="true" style="box-shadow:' + cielo + '"></span>' +
-        '<div class="nv-caja"><svg class="cielo-copas nv-copas" viewBox="0 0 80 136" aria-hidden="true">' + COPAS.replace(/cp([AB])/g, 'nv$1') + '</svg>' +
+        '<div class="nv-caja"><svg class="cielo-nv-estrella nv-copas" viewBox="0 0 100 100" aria-hidden="true">' + ESTRELLA_NV('nvPanel') + '</svg>' +
         '<p class="nv-sobre"></p><h2 class="nv-titulo"></h2>' +
         '<span class="nav-estrella-mini-orn" aria-hidden="true"><i></i></span>' +
         '<p class="nv-pronto"></p><button type="button" class="nv-volver"></button></div>';
@@ -523,7 +560,7 @@
     // 38,2 % derecho van «Felices fiestas», la llamada a la estrella y el logo para entrar.
     var col = document.createElement('div'); col.className = 'cielo-col';
     var fel = document.createElement('div'); fel.className = 'cielo-felices';
-    fel.innerHTML = '<p class="cf-titulo"></p><span class="nav-estrella-mini-orn" aria-hidden="true"><i></i></span><p class="cf-sub"></p>';
+    fel.innerHTML = '<p class="cf-titulo"></p><span class="nav-estrella-mini-orn" aria-hidden="true"><i></i></span><p class="cf-sub"></p><p class="cf-deseo"></p>';
     var nav = document.createElement('button'); nav.type = 'button'; nav.className = 'cielo-navidad';
     nav.innerHTML = '<span class="nav-estrella-mini-nombre"></span><span class="nav-estrella-mini-orn" aria-hidden="true"><i></i></span><span class="nav-estrella-mini-toca"></span>';
     var estrella = caja.querySelector('.nav-estrella');
@@ -534,6 +571,9 @@
       var en = raiz.lang === 'en';
       fel.querySelector('.cf-titulo').textContent = en ? 'Season\u2019s greetings' : 'Felices fiestas';
       fel.querySelector('.cf-sub').textContent = en ? 'and a happy 2027' : 'y feliz 2027';
+      fel.querySelector('.cf-deseo').textContent = en
+        ? 'From all of us at Floriana Eventos, we wish you happy holidays and look forward to making your wishes come true for one more year.'
+        : 'De parte del equipo de Floriana Eventos, os deseamos unas felices fiestas y esperamos hacer realidad vuestros deseos un año más.';
       nav.querySelector('.nav-estrella-mini-nombre').textContent = en ? 'Christmas 2026' : 'Navidad 2026';
       nav.querySelector('.nav-estrella-mini-toca').textContent = en ? 'Tap the star to see the menu' : 'Toca la estrella para ver el menú';
       nav.setAttribute('aria-label', en ? 'Open the Christmas 2026 tasting menu' : 'Abrir el menú de Navidad 2026');
@@ -542,19 +582,34 @@
     new MutationObserver(textos2).observe(raiz, { attributes: true, attributeFilter: ['lang'] });
     // Nochevieja: dos copas de trazo dorado brindando; al tocarlas se abre su menú (próximamente).
     var nv = document.createElement('button'); nv.type = 'button'; nv.className = 'cielo-nochevieja';
-    nv.innerHTML = '<svg class="cielo-copas" viewBox="0 0 80 136" aria-hidden="true">' + COPAS + '</svg>' +
+    nv.innerHTML = '<svg class="cielo-nv-estrella" viewBox="0 0 100 100" aria-hidden="true">' + ESTRELLA_NV('nvPortada') + '</svg>' +
       '<span class="cn-texto"><span class="nav-estrella-mini-nombre"></span><span class="nav-estrella-mini-orn" aria-hidden="true"><i></i></span><span class="nav-estrella-mini-toca"></span></span>';
     nv.addEventListener('click', function () { abrirNochevieja(nv); });
+    // Papá Noel también cruza por dentro de la estrella de Nochevieja: el mismo dibujo que en la
+    // de Navidad, recortado con su silueta, y sale poco después, como si pasara de una a otra.
+    var santaN = estrella && estrella.querySelector('.nav-estrella-santa');
+    if (santaN) {
+      var vent = document.createElement('span'); vent.className = 'nv-ventana'; vent.setAttribute('aria-hidden', 'true');
+      var copia = santaN.cloneNode(true); copia.classList.add('nv-santa'); copia.removeAttribute('style');
+      vent.appendChild(copia); nv.insertBefore(vent, nv.firstChild.nextSibling);
+    }
     function textos3() {
       var en = raiz.lang === 'en';
       nv.querySelector('.nav-estrella-mini-nombre').textContent = en ? 'New Year\u2019s Eve 2026' : 'Nochevieja 2026';
-      nv.querySelector('.nav-estrella-mini-toca').textContent = en ? 'Tap the glasses' : 'Toca las copas';
+      nv.querySelector('.nav-estrella-mini-toca').textContent = en ? 'Tap the star' : 'Toca la estrella';
       nv.setAttribute('aria-label', en ? 'Open the New Year\u2019s Eve menu' : 'Abrir el menú especial de Nochevieja');
     }
     textos3();
     new MutationObserver(textos3).observe(raiz, { attributes: true, attributeFilter: ['lang'] });
-    col.appendChild(fel); col.appendChild(nav); col.appendChild(nv); col.appendChild(b);
+    col.appendChild(nav); col.appendChild(nv); col.appendChild(b);
     caja.appendChild(col);
+    // La felicitación va abajo del todo, justo encima del pueblo, entre las nubes.
+    var secM = caja.closest('section') || caja.parentNode; secM.appendChild(fel);
+    // La estrella de Nochevieja deja ver el mismo fondo que la de Navidad (recorte en mix.js › recortarFondo).
+    var recortar = function () { if (caja.recortarFondo) caja.recortarFondo(); };
+    requestAnimationFrame(recortar);
+    if (window.ResizeObserver) new ResizeObserver(recortar).observe(nv);
+    nv.addEventListener('transitionend', recortar);
     return true;
   }
   if (!ponerLuna()) {
@@ -572,13 +627,15 @@
   if (!document.getElementById('intro')) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var azar = function (a, b) { return a + Math.random() * (b - a); };
+  // El Papá Noel del menú (navidad.js › viajeros) no sale hasta que este se haya ido.
+  window.santaIntroVolando = true;
   function volar() {
-    if (window.scrollY > 40) return;
     var estrella = document.querySelector('#menus .nav-estrella');
     var santa = estrella && estrella.querySelector('.nav-estrella-santa');
     var intro = document.getElementById('intro');
-    if (!estrella || !intro) return;
-    if (santa) santa.style.animation = 'none';   // el de dentro espera a que llegue este
+    if (window.scrollY > 40 || !estrella || !intro) { window.santaIntroVolando = false; return; }
+    // los de dentro (estrella de Navidad y de Nochevieja) esperan a que llegue este
+    document.querySelectorAll('#menus .nav-estrella-santa').forEach(function (el) { el.style.animation = 'none'; });
     var cv = document.createElement('canvas'); cv.className = 'cielo-santa-vuelo'; cv.setAttribute('aria-hidden', 'true');
     document.body.appendChild(cv);
     var ctx = cv.getContext('2d'), W = 0, H = 0;
@@ -608,12 +665,21 @@
     }
     function enCirculo(th) { return [cx + R * Math.cos(th), cy - R * Math.sin(th)]; }
     function tangente(th) { return [Math.sin(th), Math.cos(th)]; }   // sentido horario en pantalla
-    var th0 = Math.PI * .75, th1 = th0 - Math.PI * 3;                 // vuelta y media al logo: acaba abajo a la derecha
+    // con estrellas: vuelta y media (acaba abajo a la derecha); sin ellas: una sola vuelta
+    var giro = re.width ? Math.PI * 3 : Math.PI * 2;
+    var th0 = Math.PI * .75, th1 = th0 - giro;
     var Q0 = enCirculo(th0), t0 = tangente(th0);
     var E = [-160, cy + R * .25];
     cubica(E, [E[0] + W * .18, E[1]], [Q0[0] - t0[0] * R * .75, Q0[1] - t0[1] * R * .75], Q0);
-    var pasos = Math.round(3 * Math.PI * R / 1.5);
+    var pasos = Math.round(giro * R / 1.5);
     for (var i = 0; i < pasos; i++) pts.push(enCirculo(th0 + (th1 - th0) * i / pasos));
+    var marca;
+    if (!re.width) {
+      // Sin estrellas: tras las vueltas al logo se aleja con una curva suave y sale por la derecha.
+      var Qz = enCirculo(th1), tz = tangente(th1), Z = [W + 240, cy - R * 1.15], kz = W * .3;
+      cubica(Qz, [Qz[0] + tz[0] * kz, Qz[1] + tz[1] * kz], [Z[0] - kz, Z[1] + R * .2], Z);
+      pts.push(Z); marca = pts.length - 1;
+    } else {
     // Baja a la estrella y le da una vuelta completa por fuera (círculo perfecto alrededor
     // de su centro, en el mismo sentido), y desde su lado derecho entra en ella.
     var Sc = [re.left + re.width * .5, re.top + scrollY + re.height * .526];
@@ -629,10 +695,11 @@
     cubica(Q1, [Q1[0] + t1[0] * k1, Q1[1] + t1[1] * k1], [S0[0] - s0[0] * k1, S0[1] - s0[1] * k1], S0);
     var pasosE = Math.round(2.25 * Math.PI * Rs / 1.5);
     for (i = 0; i < pasosE; i++) pts.push(enEstrella(ph0 + (ph1 - ph0) * i / pasosE));
-    var marca = pts.length;
+    marca = pts.length;
     var S1 = enEstrella(ph1), s1 = tangente(ph1), T = Sc, k = Rs * .5;
     cubica(S1, [S1[0] + s1[0] * k, S1[1] + s1[1] * k], [T[0] + k * .9, T[1] + k * .15], T);
     pts.push(T);
+    }
     var L = [0];
     for (i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     var total = L[L.length - 1], salida = L[marca];
@@ -750,7 +817,11 @@
       if (!acaba || chispas.length) requestAnimationFrame(pintar);
       else {
         cv.remove(); removeEventListener('resize', medir);
-        if (santa) { santa.style.animation = 'none'; void santa.offsetWidth; santa.style.animation = ''; santa.style.animationDelay = '0s'; }
+        window.santaIntroVolando = false;
+        document.querySelectorAll('#menus .nav-estrella-santa').forEach(function (el) {
+          el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+          el.style.animationDelay = el.classList.contains('nv-santa') ? '3.4s' : '0s';
+        });
       }
     }
     requestAnimationFrame(pintar);
@@ -861,4 +932,299 @@
     visible = e[0].isIntersecting; cancelAnimationFrame(pedido);
     if (visible) pedido = requestAnimationFrame(pintar);
   }).observe(intro);
+})();
+
+// ===== 2026-12-14 · «Felices fiestas» en el paso de la bienvenida a la zona de las estrellas =====
+// Nace en la transición entre la pantalla principal y la de las estrellas, crece mientras
+// se baja y, al llegar a las estrellas, estalla en confeti dorado y brillante.
+(function () {
+  var menus = document.getElementById('menus'), intro = document.getElementById('intro');
+  if (!menus || !intro) return;
+  var raiz = document.documentElement;
+  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cartel = document.createElement('div');
+  cartel.className = 'ff-vuelo'; cartel.setAttribute('aria-hidden', 'true');
+  cartel.innerHTML = '<span class="ff-titulo"></span><span class="nav-estrella-mini-orn"><i></i></span><span class="ff-sub"></span>';
+  document.body.appendChild(cartel);
+  var titulo = cartel.querySelector('.ff-titulo'), sub = cartel.querySelector('.ff-sub');
+  // Título art déco: mayúsculas en Monoton (letras hechas de varias líneas paralelas), con
+  // relleno dorado y un brillo que lo recorre.
+  function textos() {
+    var en = raiz.lang === 'en', txt = en ? 'SEASON\u2019S GREETINGS' : 'FELICES FIESTAS';
+    titulo.textContent = txt;
+    sub.textContent = en ? 'and a happy 2027' : 'y feliz 2027';
+  }
+  textos();
+  new MutationObserver(textos).observe(raiz, { attributes: true, attributeFilter: ['lang'] });
+
+  var cv = document.createElement('canvas');
+  cv.className = 'ff-confeti'; cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  var ctx = cv.getContext('2d'), parts = [], animando = false, dpr = 1;
+  var OROS = ['#f0cf86', '#ffe2a0', '#fff4d8', '#e7bf6a', '#c9973f', '#fffaf0'];
+
+  function medir() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+  }
+  medir(); window.addEventListener('resize', function () { medir(); pintar(); });
+
+  // Muestra los píxeles del texto tal y como se ve en ese momento y crea una pieza de confeti por cada uno.
+  function estallar() {
+    var r = cartel.getBoundingClientRect();
+    if (!r.width) return;
+    var w = Math.ceil(r.width), h = Math.ceil(r.height);
+    var o = document.createElement('canvas'); o.width = w; o.height = h;
+    var c2 = o.getContext('2d');
+    var rt = titulo.getBoundingClientRect(), rs = sub.getBoundingClientRect();
+    var est = getComputedStyle(titulo), fam = getComputedStyle(sub).fontFamily;
+    var escala = rt.width / (titulo.offsetWidth || 1) || 1;
+    c2.fillStyle = '#fff'; c2.textAlign = 'center'; c2.textBaseline = 'middle';
+    c2.font = (parseFloat(est.fontSize) * escala) + 'px Monoton';
+    if ('wordSpacing' in c2) c2.wordSpacing = (parseFloat(est.wordSpacing) || 0) * escala + 'px';
+    c2.fillText(titulo.textContent, rt.left - r.left + rt.width / 2, rt.top - r.top + rt.height / 2, rt.width);
+    if ('wordSpacing' in c2) c2.wordSpacing = '0px';
+    c2.textBaseline = 'middle';
+    var es = getComputedStyle(sub);
+    c2.font = '400 ' + (parseFloat(es.fontSize) * escala) + 'px ' + fam;
+    c2.fillText(sub.textContent, rs.left - r.left + rs.width / 2, rs.top - r.top + rs.height / 2, rs.width);
+    var datos = c2.getImageData(0, 0, w, h).data;
+    var paso = Math.max(3, Math.round(Math.sqrt(w * h / 2600)));
+    var cx = r.left + w / 2, cy = r.top + h / 2;
+    for (var y = 0; y < h; y += paso) for (var x = 0; x < w; x += paso) {
+      if (datos[(y * w + x) * 4 + 3] < 120) continue;
+      var px = r.left + x, py = r.top + y, dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy) || 1;
+      var v = 40 + Math.random() * 220;
+      parts.push({ x: px, y: py, vx: dx / d * v + (Math.random() - .5) * 120, vy: dy / d * v * .7 - 60 - Math.random() * 120,
+        g: 120 + Math.random() * 160, rot: Math.random() * 6.3, vr: (Math.random() - .5) * 12,
+        t: 0, vida: 1.6 + Math.random() * 1.6, l: paso * (.7 + Math.random() * .9), a: .35 + Math.random() * .45,
+        col: OROS[(Math.random() * OROS.length) | 0], brillo: Math.random() < .14, fase: Math.random() * 6.3 });
+    }
+    if (!animando) { animando = true; cv.classList.add('activo'); ultimo = performance.now(); requestAnimationFrame(paso1); }
+  }
+  var ultimo = 0;
+  function paso1(ahora) {
+    var dt = Math.min(.05, (ahora - ultimo) / 1000); ultimo = ahora;
+    parts = parts.filter(function (p) { return (p.t += dt) < p.vida; });
+    parts.forEach(function (p) {
+      p.vx *= Math.pow(.35, dt); p.vy = p.vy * Math.pow(.35, dt) + p.g * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+    });
+    pintar();
+    if (parts.length) requestAnimationFrame(paso1);
+    else { animando = false; cv.classList.remove('activo'); }
+  }
+  function pintar() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    parts.forEach(function (p) {
+      var k = p.t / p.vida, al = k < .1 ? k / .1 : 1 - Math.pow((k - .1) / .9, 1.6);
+      if (p.brillo) {
+        var b = .5 + .5 * Math.sin(p.fase + p.t * 14);
+        ctx.globalAlpha = al * (.4 + .6 * b);
+        var R = p.l * (.45 + .5 * b);
+        var gr = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, R * 2.2);
+        gr.addColorStop(0, 'rgba(255,248,225,.95)'); gr.addColorStop(.35, 'rgba(255,226,160,.45)'); gr.addColorStop(1, 'rgba(255,226,160,0)');
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x, p.y, R * 2.2, 0, 6.283); ctx.fill();
+      } else {
+        ctx.globalAlpha = al;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.scale(1, Math.abs(Math.cos(p.rot * 1.7)) * .8 + .2);
+        ctx.fillStyle = p.col; ctx.fillRect(-p.l / 2, -p.l * p.a / 2, p.l, p.l * p.a);
+        ctx.restore();
+      }
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  var roto = false, primero = true, pedido = false;
+  function suave(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function actualizar() {
+    pedido = false;
+    var vh = innerHeight, top = menus.getBoundingClientRect().top + scrollY;
+    var p = Math.max(0, Math.min(1, scrollY / Math.max(1, top)));
+    var oculto = !(menus.classList.contains('nav-cerrado') || menus.classList.contains('menu-directo')) || raiz.classList.contains('nv-abierto') ||
+      !raiz.classList.contains('solo-cielo') && scrollY > top + vh;
+    // Sigue la línea entre las dos pantallas, sin salirse por abajo ni pasar de la mitad.
+    var y = Math.max(vh * .4, Math.min(vh * .82, top - scrollY));
+    var s = .62 + .6 * suave(p);
+    cartel.style.transform = 'translate(-50%, -50%) translateY(' + y.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
+    if (p >= .9 && !roto) {
+      roto = true;
+      if (!primero && !quieto && !oculto) estallar();
+      raiz.classList.add('ff-hecho');
+    } else if (p < .55 && roto) { roto = false; raiz.classList.remove('ff-hecho'); }
+    cartel.classList.toggle('ff-roto', roto || oculto);
+    primero = false;
+  }
+  function pedir() { if (!pedido) { pedido = true; requestAnimationFrame(actualizar); } }
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  new MutationObserver(pedir).observe(menus, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(pedir).observe(raiz, { attributes: true, attributeFilter: ['class'] });
+  actualizar();
+})();
+
+// ===== 2026-12-14 · Abajo del todo de la zona de las estrellas, el pueblo navideño que mandó el cliente,
+// vectorizado en dorado sobre negro (images/pueblo-navidad.svg). Antes era un dibujo propio en trazo
+// dorado, sencillo y variado: sierra lejana, colinas, casas, iglesia, pinos, el árbol con estrella,
+// regalos y dos guirnaldas de luces que titilan. El relleno negro tapa lo de detrás, como una silueta.
+(function () {
+  function poner() {
+    var menus = document.getElementById('menus'), caja = menus && menus.querySelector('.nav-estrella-caja');
+    if (!caja || menus.querySelector('.cielo-pueblo')) return !!caja;
+    var d = document.createElement('div'); d.className = 'cielo-pueblo'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<img src="images/pueblo-navidad.svg" alt="" decoding="async">';
+    caja.parentNode.insertBefore(d, caja.nextSibling);
+    return true;
+  }
+  if (!poner()) {
+    var n = 0, t = setInterval(function () { if (poner() || ++n > 40) clearInterval(t); }, 150);
+  }
+})();
+
+// ===== 2026-12-14 · El cielo de la bienvenida sigue por la zona de las estrellas hasta el pueblo:
+// la misma purpurina (velo tenue y polvo dorado en tres capas), que se va apagando al acercarse
+// al horizonte, donde flotan unas nubes muy sutiles que se desplazan despacio.
+(function () {
+  var sec = document.getElementById('menus');
+  if (!sec) return;
+  var cv = document.createElement('canvas'); cv.className = 'menus-cielo'; cv.setAttribute('aria-hidden', 'true');
+  sec.insertBefore(cv, sec.firstChild);
+  var ctx = cv.getContext('2d'), velo = document.createElement('canvas'), nubes = document.createElement('canvas');
+  var W = 0, H = 0, HOR = 0, motas = [], visible = true, pedido = 0, antes = 0, semilla = 11;
+  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function azar() { semilla = (semilla * 16807) % 2147483647; return (semilla - 1) / 2147483646; }
+  function gauss() { return (azar() + azar() + azar() + azar() - 2) / 2; }
+  function suave(a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+  // Capa con manchas gaussianas calculada en decimales a baja resolución y ampliada con tramado (sin cuadrícula).
+  function capa(destino, w0, h0, manchas) {
+    var q = 4, w = Math.ceil(w0 / q) + 1, h = Math.ceil(h0 / q) + 1, R = new Float32Array(w * h), A = new Float32Array(w * h);
+    manchas.forEach(function (m) {
+      var x0 = Math.max(0, Math.floor((m.x - m.r) / q)), x1 = Math.min(w - 1, Math.ceil((m.x + m.r) / q)),
+        y0 = Math.max(0, Math.floor((m.y - m.r * m.sy) / q)), y1 = Math.min(h - 1, Math.ceil((m.y + m.r * m.sy) / q));
+      for (var yy = y0; yy <= y1; yy++) for (var xx = x0; xx <= x1; xx++) {
+        var dx = (xx * q - m.x) / m.r, dy = (yy * q - m.y) / (m.r * m.sy), d2 = dx * dx + dy * dy;
+        if (d2 >= 1) continue;
+        A[yy * w + xx] += m.a * Math.exp(-d2 * 3.2) * (1 - d2);
+      }
+    });
+    destino.width = w0; destino.height = h0;
+    var c = destino.getContext('2d'), img = c.createImageData(w0, h0), px = img.data;
+    for (var yy = 0; yy < h0; yy++) {
+      var fy = yy / q, iy = Math.min(h - 2, fy | 0), ty = fy - iy;
+      for (var xx = 0; xx < w0; xx++) {
+        var fx = xx / q, ix = Math.min(w - 2, fx | 0), tx = fx - ix, j0 = iy * w + ix, j1 = j0 + w, o = (yy * w0 + xx) * 4;
+        var a = A[j0] * (1 - tx) * (1 - ty) + A[j0 + 1] * tx * (1 - ty) + A[j1] * (1 - tx) * ty + A[j1 + 1] * tx * ty;
+        var v = a * 255 + Math.random() - .5;
+        px[o] = v; px[o + 1] = v * .92; px[o + 2] = v * .8; px[o + 3] = 255;
+      }
+    }
+    c.putImageData(img, 0, 0);
+  }
+  // Nubes realistas: ruido fractal (varias octavas) que se repite en horizontal para poder
+  // desplazarse en bucle sin costura, concentrado alrededor de la felicitación (justo encima del
+  // pueblo) y en una franja fina sobre el horizonte. Muy tenue, en blanco cálido.
+  function nubesReales() {
+    var q = 4, w = Math.ceil(W / q), h = Math.ceil(H / q), A = new Float32Array(w * h);
+    var fel = sec.querySelector('.cielo-felices'), rs = cv.getBoundingClientRect(), ty = HOR - H * .12;
+    if (fel && fel.offsetHeight) { var rf = fel.getBoundingClientRect(); ty = rf.top - rs.top + rf.height / 2; }
+    var redes = [];
+    for (var o = 0; o < 5; o++) {
+      var nx = 6 << o, ny = Math.max(2, Math.round(nx * H / W * 1.6)), g = new Float32Array(nx * (ny + 1));
+      for (var k = 0; k < g.length; k++) g[k] = azar();
+      redes.push({ nx: nx, ny: ny, g: g, a: Math.pow(.52, o) });
+    }
+    function ruido(u, v) {
+      var t = 0, n = 0;
+      redes.forEach(function (r) {
+        var x = u * r.nx, y = v * r.ny, ix = Math.floor(x), iy = Math.min(r.ny - 1, Math.floor(y)), fx = x - ix, fy = y - iy;
+        fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+        var x0 = ix % r.nx, x1 = (ix + 1) % r.nx, g = r.g, N = r.nx;
+        var a = g[iy * N + x0] * (1 - fx) + g[iy * N + x1] * fx, b = g[(iy + 1) * N + x0] * (1 - fx) + g[(iy + 1) * N + x1] * fx;
+        t += r.a * (a * (1 - fy) + b * fy); n += r.a;
+      });
+      return t / n;
+    }
+    for (var yy = 0; yy < h; yy++) {
+      var Y = yy * q, mT = Math.exp(-Math.pow((Y - ty) / (H * .085), 2)), mH = .7 * Math.exp(-Math.pow((Y - (HOR - H * .03)) / (H * .045), 2));
+      if (mT + mH < .01) continue;
+      for (var xx = 0; xx < w; xx++) {
+        var X = xx * q, cx = Math.exp(-Math.pow((X - W / 2) / (W * .42), 2));
+        var m = mT * (.45 + .55 * cx) + mH;
+        var c = ruido(X / W, Y / H);
+        c = Math.max(0, Math.min(1, (c - .42) / .4)); c = c * c * (3 - 2 * c);
+        A[yy * w + xx] = c * m * .17;
+      }
+    }
+    nubes.width = W; nubes.height = H;
+    var cc = nubes.getContext('2d'), img = cc.createImageData(W, H), px = img.data;
+    for (var y2 = 0; y2 < H; y2++) {
+      var fy2 = y2 / q, iy2 = Math.min(h - 2, fy2 | 0), ty2 = fy2 - iy2;
+      for (var x2 = 0; x2 < W; x2++) {
+        var fx2 = x2 / q, ix2 = Math.min(w - 2, fx2 | 0), tx2 = fx2 - ix2, j0 = iy2 * w + ix2, j1 = j0 + w, o2 = (y2 * W + x2) * 4;
+        var v = (A[j0] * (1 - tx2) * (1 - ty2) + A[j0 + 1] * tx2 * (1 - ty2) + A[j1] * (1 - tx2) * ty2 + A[j1 + 1] * tx2 * ty2) * 255 + Math.random() - .5;
+        px[o2] = v; px[o2 + 1] = v * .94; px[o2 + 2] = v * .84; px[o2 + 3] = 255;
+      }
+    }
+    cc.putImageData(img, 0, 0);
+  }
+  function crear() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth || sec.clientWidth; H = cv.clientHeight || sec.clientHeight;
+    var pueblo = sec.querySelector('.cielo-pueblo');
+    HOR = H - (pueblo ? pueblo.offsetHeight * .55 : H * .12);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    semilla = 11;
+    var m = [], i;
+    for (i = 0; i < 30; i++) m.push({ x: azar() * W, y: azar() * HOR * .85, r: Math.min(W, H) * (.25 + azar() * .35), sy: .6 + azar() * .5, a: .002 + azar() * .0035 });
+    capa(velo, W, H, m);
+    // Nubes: bandas alargadas y muy tenues sobre el horizonte, con algo de altura variable.
+    nubesReales();
+    motas = []; var total = Math.round(Math.min(3600, W * H / 520));
+    [{ n: .62, r: [.25, .55], a: .42, v: 1.2 }, { n: .3, r: [.45, .9], a: .62, v: 3 }, { n: .08, r: [.8, 1.5], a: .8, v: 6.5 }].forEach(function (c, k) {
+      for (var j = 0; j < total * c.n; j++) {
+        var y = azar() * HOR;
+        // Las estrellas se van apagando y dejan de aparecer al acercarse al horizonte.
+        var dens = 1 - suave(HOR * .45, HOR * .95, y);
+        if (azar() > dens) continue;
+        motas.push({ x: azar() * W, y: y, r: c.r[0] + azar() * (c.r[1] - c.r[0]), f: c.a * (.35 + .65 * dens), sp: .4 + azar() * 1.8, ph: azar() * 6.283, v: c.v, k: k,
+          c: azar() < .55 ? '255,222,150' : azar() < .7 ? '255,240,205' : '255,250,240' });
+      }
+    });
+  }
+  function pintar(ms) {
+    var t = ms / 1000;
+    if (!quieto && t - antes < 1 / 32) { pedido = requestAnimationFrame(pintar); return; }
+    antes = t;
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = .88 + .12 * Math.sin(t * .25);
+    ctx.drawImage(velo, 0, 0, W, H);
+    ctx.globalAlpha = 1;
+    for (var i = 0; i < motas.length; i++) {
+      var m = motas[i], s = .5 + .5 * Math.sin(t * m.sp + m.ph), a = m.f * (.15 + .85 * s * s * s);
+      if (a < .015) continue;
+      var x = (m.x + t * m.v) % (W + 4) - 2;
+      ctx.fillStyle = 'rgba(' + m.c + ',' + a.toFixed(3) + ')';
+      ctx.fillRect(x - m.r, m.y - m.r, m.r * 2, m.r * 2);
+      if (m.k === 2 && s > .96) {
+        var L = m.r * 4;
+        ctx.fillStyle = 'rgba(' + m.c + ',' + (a * .35).toFixed(3) + ')';
+        ctx.fillRect(x - L, m.y - .3, L * 2, .6); ctx.fillRect(x - .3, m.y - L, .6, L * 2);
+      }
+    }
+    var dx = (t * 4) % W;
+    ctx.drawImage(nubes, dx, 0, W, H); ctx.drawImage(nubes, dx - W, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+    if (!quieto && visible) pedido = requestAnimationFrame(pintar);
+  }
+  function iniciar() { crear(); cancelAnimationFrame(pedido); pedido = requestAnimationFrame(pintar); }
+  setTimeout(iniciar, 60);
+  var espera;
+  new ResizeObserver(function () { clearTimeout(espera); espera = setTimeout(iniciar, 200); }).observe(sec);
+  new IntersectionObserver(function (e) {
+    visible = e[0].isIntersecting; cancelAnimationFrame(pedido);
+    if (visible) pedido = requestAnimationFrame(pintar);
+  }).observe(sec);
 })();
