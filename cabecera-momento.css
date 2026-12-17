@@ -155,3 +155,12 @@
 @media (max-width: 379px) { #lugar .cab-tarjeta .inicio-carta { flex-wrap: wrap; } }
 #lugar .lugar-in > div.cab-tarjeta { grid-template-columns: 1.236fr 1fr; }
 @media (max-width: 699px) { #lugar .cab-tarjeta .boton-carta .bc-texto::before, #lugar .cab-tarjeta .boton-carta .bc-texto::after { display: none; } #lugar .cab-tarjeta .boton-carta { letter-spacing: .118em; } }
+
+/* ===== 2026-12-17 · Nueva entrada de la cabecera (sustituye al telón con hilo de oro) =====
+   La foto aparece como cuando los ojos se acostumbran a la luz de la nieve: llega velada, luminosa y
+   desenfocada, algo más cerca, y en unos segundos se asienta nítida en su sitio. */
+.cab-hilo { display: none !important; }
+.cab-escena { clip-path: none !important; opacity: 0; filter: brightness(1.9) saturate(.4) blur(14px); transform: scale(1.08); transform-origin: 50% 40%; }
+.cab-viva .cab-escena { opacity: 1; filter: none; transform: none;
+  transition: opacity 1.618s ease .2s, filter 2.618s cubic-bezier(.22, .61, .36, 1) .2s, transform 3.236s cubic-bezier(.16, .84, .3, 1) .2s !important; }
+@media (prefers-reduced-motion: reduce) { .cab-escena, .cab-viva .cab-escena { opacity: 1; filter: none; transform: none; transition: none !important; } }
