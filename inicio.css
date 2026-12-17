@@ -113,3 +113,26 @@
   .ij-foto-grande .ij-credito, .ij-foto-peque .ij-credito { font-size: .7rem; }
 }
 .ij-datos li { grid-template-columns: calc(var(--e4) * 1.236) 1fr; }
+
+/* ===== 2026-12-17 · Cabecera de Inicio: la fachada de De Floriana al atardecer =====
+   Foto a todo el ancho que se funde con el papel; el texto descansa en una tarjeta que sube sobre ella. */
+#lugar .lugar-in { display: block !important; max-width: none !important; padding: 0 0 calc(var(--e4) * 1.618) !important; }
+#lugar .lugar-arte.con-foto { position: relative; width: 100%; aspect-ratio: auto !important; height: min(76vh, 48rem); min-height: 22rem;
+  background-image: url("images/inicio/fachada-atardecer.jpg") !important; background-position: center 38% !important; background-size: cover !important;
+  background-color: var(--nuez); box-shadow: none !important; }
+#lugar .lugar-arte.con-foto::after { inset: var(--e2) var(--e2) auto; height: calc(100% - var(--e2) * 2); border: 1px solid rgba(242, 230, 208, .45); z-index: 1; }
+#lugar .lugar-arte.con-foto::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 23, 26, .28) 0, rgba(20, 23, 26, 0) 23.6%, rgba(248, 238, 220, 0) 61.8%, var(--papel) 100%); }
+#lugar .lugar-in > div:last-child { position: relative; z-index: 2; max-width: 40rem; margin: calc(var(--e4) * -2.618) auto 0; padding: var(--e4) var(--e4) var(--e3);
+  background: var(--papel); text-align: center; box-shadow: 0 calc(var(--e3) * -1) var(--e4) calc(var(--e3) * -1) rgba(47, 32, 22, .25); }
+#lugar .lugar-in > div:last-child::before { content: ""; position: absolute; inset: var(--e0); border: 1px solid rgba(185, 130, 47, .3); pointer-events: none; }
+#lugar .lugar-in > div:last-child h2::after { margin-left: auto; margin-right: auto; }
+#lugar .lugar-in > div:last-child .lugar-texto { margin-left: auto; margin-right: auto; }
+@media (max-width: 699px) {
+  #lugar .lugar-arte.con-foto { height: 61.8vh; background-position: 40% 38% !important; }
+  #lugar .lugar-arte.con-foto::after { inset: var(--e1) var(--e1) auto; height: calc(100% - var(--e1) * 2); }
+  #lugar .lugar-in > div:last-child { margin: calc(var(--e4) * -1.618) var(--e1) 0; padding: var(--e3) var(--e2) var(--e2); }
+}
+/* el marco fino se queda en la parte nítida de la foto, sin bajar al fundido */
+#lugar .lugar-arte.con-foto::after { height: calc(76.4% - var(--e2)); border-bottom: 0; }
+@media (max-width: 699px) { #lugar .lugar-arte.con-foto::after { height: calc(76.4% - var(--e1)); } }
