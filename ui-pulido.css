@@ -132,3 +132,13 @@ html:has(.zonas-nav, .ge-indice-caja) { scroll-padding-top: calc(var(--alto-cab,
 
 /* 2026-12-17 · Menú superior opaco al hacer scroll (antes translúcido al 90 % y se transparentaba lo de debajo) */
 .cabecera:not(.arriba) { background-color: var(--pizarra) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+
+/* 2026-12-17 · Portada: el menú superior aparece y desaparece en el MISMO punto (al bajar y al subir).
+   html.ui-con-intro solo en la página principal; .ui-cab-llena la pone ui-pulido.js cuando el logo llega a su esquina. */
+html.ui-con-intro .cabecera { transition: background-color .382s ease, border-color .382s ease; }
+html.ui-con-intro .cabecera .cab-in > *:not(.marca-logo), html.ui-con-intro .cabecera > .cab-pueblo { transition: opacity .382s ease; }
+html.ui-con-intro:not(.ui-cab-llena) .cabecera { background: transparent !important; border-bottom-color: transparent !important; }
+html.ui-con-intro:not(.ui-cab-llena) .cabecera .cab-in > *:not(.marca-logo),
+html.ui-con-intro:not(.ui-cab-llena) .cabecera > .cab-pueblo { opacity: 0 !important; pointer-events: none !important; }
+html.ui-con-intro.ui-cab-llena .cabecera .cab-in > *:not(.marca-logo),
+html.ui-con-intro.ui-cab-llena .cabecera > .cab-pueblo { opacity: 1 !important; pointer-events: auto !important; }

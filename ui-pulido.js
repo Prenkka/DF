@@ -172,3 +172,12 @@ document.querySelectorAll('.it-foto').forEach(function (fig) {
   var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { r.classList.remove('ij-espera'); io.disconnect(); } }, { threshold: 0.4 });
   io.observe(r);
 })();
+
+/* 2026-12-17 · Portada: menú superior con un solo punto de corte, igual al bajar que al subir
+   (el mismo en que extra.js deja el logo en su esquina: 80 % del alto de la ventana) */
+(function () {
+  if (!document.getElementById('intro')) return;
+  var h = document.documentElement; h.classList.add('ui-con-intro');
+  function mira() { h.classList.toggle('ui-cab-llena', window.scrollY >= window.innerHeight * 0.8); }
+  mira(); addEventListener('scroll', mira, { passive: true }); addEventListener('resize', mira);
+})();
