@@ -115,3 +115,21 @@
   #lugar .cab-tarjeta .sobretitulo { letter-spacing: .34em; }
   .cab-brillo { display: none; }
 }
+
+/* ===== 2026-12-17 · Tono invernal y navideño, sin artificio =====
+   La tarde se enfría: color algo más contenido, un velo frío de pizarra arriba, bruma helada abajo
+   y escarcha muy leve en las esquinas. Los ventanales siguen cálidos: dentro se está bien. */
+.cab-foto { filter: saturate(.8) contrast(1.04) brightness(.96); }
+.cab-par::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(20, 23, 26, .34) 0, rgba(20, 23, 26, .12) 38.2%, rgba(20, 23, 26, 0) 61.8%),
+    linear-gradient(0deg, rgba(248, 238, 220, .38) 0, rgba(248, 238, 220, .12) 23.6%, rgba(248, 238, 220, 0) 38.2%); }
+.cab-par::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; opacity: .55;
+  background:
+    radial-gradient(ellipse 38.2% 46% at 0 0, rgba(248, 238, 220, .42), rgba(248, 238, 220, 0) 70%),
+    radial-gradient(ellipse 38.2% 46% at 100% 0, rgba(248, 238, 220, .3), rgba(248, 238, 220, 0) 70%),
+    radial-gradient(ellipse 46% 30% at 0 100%, rgba(248, 238, 220, .38), rgba(248, 238, 220, 0) 70%),
+    radial-gradient(ellipse 46% 30% at 100% 100%, rgba(248, 238, 220, .38), rgba(248, 238, 220, 0) 70%); }
+/* el sol se vuelve un resplandor de invierno, más bajo y más pálido */
+.cab-sol::before { opacity: .618; }
+@media (prefers-reduced-motion: reduce) { .cab-par::before { opacity: .45; } }

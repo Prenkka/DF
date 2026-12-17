@@ -1,7 +1,7 @@
 /* ===== 2026-12-17 · CABECERA ENCANTADA de Inicio (estilos en cabecera-encanto.css) =====
    · Telón: un hilo de oro se traza y la fachada se abre desde él.
    · El sol respira; los ventanales se encienden de derecha a izquierda y un destello fino pasa de cristal en cristal.
-   · Canvas ligero: hojas de castaño y arce que caen girando, y polvo dorado que sube con la luz.
+   · Canvas ligero: nieve fina en tres planos (invierno, 2026-12-17) y algún destello de escarcha.
      El ratón levanta una brisa suave; la luz sigue al cursor. Parallax de la foto al hacer scroll.
    · Tarjeta: el título se escribe letra a letra, la raya se traza y un brillo cruza el marco.
    Pausa fuera de pantalla y en pestaña oculta. prefers-reduced-motion: todo quieto.
@@ -135,14 +135,16 @@
       lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
       movil = W < 700;
     }
+    /* 2026-12-17 · Invierno: en lugar de hojas, nieve fina en tres planos de profundidad
+       (lejos: copos diminutos y lentos; cerca: pocos, más grandes y desenfocados) */
     function nuevaHoja(arriba) {
-      var c = COLORES[(Math.random() * COLORES.length) | 0];
+      var z = Math.random(), plano = z < .55 ? 0 : z < .88 ? 1 : 2;
+      var r = [movil ? .9 : 1.1, movil ? 1.7 : 2.1, movil ? 3 : 3.8][plano] * (.75 + Math.random() * .5);
       return {
-        x: Math.random() * W * 1.1 - W * .05, y: arriba ? -30 - Math.random() * H * .3 : Math.random() * H * .7,
-        s: (movil ? 7 : 9) + Math.random() * (movil ? 7 : 11),
-        vy: 14 + Math.random() * 22, amp: 18 + Math.random() * 34, f: .35 + Math.random() * .5, fase: Math.random() * 6.28,
-        rot: Math.random() * 6.28, vr: (Math.random() - .5) * 1.2, giro: Math.random() * 6.28, vg: 1 + Math.random() * 2.2,
-        tipo: Math.random() < .55 ? 0 : 1, c: c, a: .62 + Math.random() * .3, vx: 0
+        x: Math.random() * W * 1.1 - W * .05, y: arriba ? -12 - Math.random() * H * .25 : Math.random() * H * .85,
+        r: r, plano: plano, vy: [11, 20, 34][plano] * (.8 + Math.random() * .4),
+        amp: [6, 12, 22][plano] * (.6 + Math.random() * .8), f: .25 + Math.random() * .45, fase: Math.random() * 6.28,
+        a: [.5, .7, .55][plano] * (.75 + Math.random() * .25), vx: 0
       };
     }
     function nuevaMota(abajo) {
@@ -150,32 +152,21 @@
         r: .6 + Math.random() * 1.4, vy: 6 + Math.random() * 10, fase: Math.random() * 6.28, vida: Math.random() };
     }
     function poblar() {
-      var nh = movil ? 7 : 13, nm = movil ? 14 : 28;
+      var nh = movil ? 70 : 150, nm = movil ? 5 : 10;
       hojas = []; motas = [];
       for (var i = 0; i < nh; i++) hojas.push(nuevaHoja(false));
       for (var j = 0; j < nm; j++) motas.push(nuevaMota(false));
     }
     // hoja de castaño: lanceolada y aserrada; arce: cinco puntas
     function dibujaHoja(h) {
-      var s = h.s, c = h.c;
-      ctx.beginPath();
-      if (h.tipo === 0) {
-        ctx.moveTo(0, -s);
-        for (var i = 1; i <= 6; i++) { var t = i / 6, yy = -s + t * 2 * s, ww = Math.sin(t * Math.PI) * s * .34; ctx.lineTo(ww * (i % 2 ? 1.12 : .94), yy - s * .06); }
-        ctx.lineTo(0, s);
-        for (var k = 6; k >= 1; k--) { var t2 = k / 6, y2 = -s + t2 * 2 * s, w2 = Math.sin(t2 * Math.PI) * s * .34; ctx.lineTo(-w2 * (k % 2 ? 1.12 : .94), y2 - s * .06); }
+      // copo: punto suave; los cercanos, con halo desenfocado
+      if (h.plano === 2) {
+        var g = ctx.createRadialGradient(0, 0, 0, 0, 0, h.r * 1.618);
+        g.addColorStop(0, 'rgba(248,238,220,' + h.a + ')'); g.addColorStop(.5, 'rgba(248,238,220,' + (h.a * .45) + ')'); g.addColorStop(1, 'rgba(248,238,220,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, h.r * 1.618, 0, 6.283); ctx.fill();
       } else {
-        // hoja ovalada (abedul / haya): dos curvas suaves y punta fina
-        ctx.moveTo(0, -s);
-        ctx.bezierCurveTo(s * .62, -s * .55, s * .58, s * .45, 0, s * .82);
-        ctx.bezierCurveTo(-s * .58, s * .45, -s * .62, -s * .55, 0, -s);
+        ctx.fillStyle = 'rgba(248,238,220,' + h.a + ')'; ctx.beginPath(); ctx.arc(0, 0, h.r, 0, 6.283); ctx.fill();
       }
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + h.a + ')';
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(43,29,18,' + (h.a * .45) + ')'; ctx.lineWidth = .6; ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(0, -s * .85); ctx.lineTo(0, s * (h.tipo ? 1.18 : 1.25));
-      ctx.strokeStyle = 'rgba(248,238,220,' + (h.a * .45) + ')'; ctx.lineWidth = .5; ctx.stroke();
     }
     function cuadro(t) {
       if (!corriendo) return;
@@ -183,7 +174,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       brisa *= .97;
       var fondo = H * .9;
-      // polvo dorado: sube despacio y parpadea
+      // destellos de escarcha: pocos y lentos (antes polvo dorado)
       for (var j = 0; j < motas.length; j++) {
         var m = motas[j]; m.y -= m.vy * dt; m.fase += dt * 1.3; m.x += Math.sin(m.fase) * 4 * dt + brisa * dt * .2;
         if (m.y < -10) motas[j] = m = nuevaMota(true);
@@ -194,20 +185,16 @@
         ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.283);
         ctx.fillStyle = 'rgba(248,238,220,' + al.toFixed(3) + ')'; ctx.fill();
       }
-      // hojas: caída lenta con vaivén y giro en 3D (el ancho sigue a un coseno)
+      // nieve: caída lenta con vaivén; la brisa del ratón empuja más a los copos cercanos
       for (var i = 0; i < hojas.length; i++) {
         var h = hojas[i];
-        h.fase += dt * h.f; h.rot += h.vr * dt; h.giro += h.vg * dt;
-        h.vx += (brisa * (20 / h.s) - h.vx) * Math.min(1, dt * 1.5);
-        h.y += h.vy * dt * (.8 + .4 * Math.abs(Math.sin(h.fase)));
-        var x = h.x + Math.sin(h.fase) * h.amp; h.x += h.vx * dt;
-        if (h.y > H + 30 || h.x < -80 || h.x > W + 80) { hojas[i] = nuevaHoja(true); continue; }
+        h.fase += dt * h.f;
+        h.vx += (brisa * (.3 + h.plano * .35) - h.vx) * Math.min(1, dt * 1.5);
+        h.y += h.vy * dt; h.x += h.vx * dt;
+        var x = h.x + Math.sin(h.fase) * h.amp;
+        if (h.y > H + 12 || x < -40 || x > W + 40) { hojas[i] = nuevaHoja(true); continue; }
         var desv = h.y > fondo * .78 ? Math.max(0, 1 - (h.y - fondo * .78) / (H * .25)) : 1;
-        ctx.save(); ctx.globalAlpha = desv;
-        ctx.translate(x, h.y); ctx.rotate(h.rot + Math.sin(h.fase) * .5);
-        ctx.scale(Math.max(.12, Math.abs(Math.cos(h.giro))), 1);
-        dibujaHoja(h);
-        ctx.restore();
+        ctx.save(); ctx.globalAlpha = desv; ctx.translate(x, h.y); dibujaHoja(h); ctx.restore();
       }
       requestAnimationFrame(cuadro);
     }
