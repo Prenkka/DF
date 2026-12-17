@@ -1193,7 +1193,8 @@ html.ff-activo.ff-hecho #menus .mg-cab { opacity: 1; transform: none; transition
    el pueblo y las estrellas (cielo de lucecitas y estrellas de Navidad y Nochevieja).
    Fuera: Papá Noel (bienvenida, dentro de las estrellas y su viaje), confeti, bokeh y nieve,
    y las lucecitas de «Platos destacados» y del pie. Para recuperarlos, borra este bloque. */
-.cielo-santa-vuelo, .nav-estrella-santa, .nv-ventana, .cielo-viajeros, .ff-confeti,
+/* 2026-12-17 · Papá Noel vuelve, a petición del cliente (.cielo-santa-vuelo, .nav-estrella-santa, .nv-ventana) */
+.cielo-viajeros, .ff-confeti,
 .adornos-navidad, .tema-luces > .luces-navidad { display: none !important; }
 
 /* ===== 2026-12-16 · Fotos-estrella del menú degustación de Navidad (diseño: agente UI Designer).
