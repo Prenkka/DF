@@ -1,0 +1,106 @@
+/* ===== 2026-12-17 · CABECERA DE INICIO SEGÚN LA HORA DE MOLINASECA (lógica en cabecera-momento.js) =====
+   La misma fachada cambia de luz: noche, amanecer, mañana, mediodía, tarde y atardecer (calculados con la
+   salida y puesta de sol reales de Molinaseca). Diseño más actual: sin marco ni tarjeta, el texto sobre la foto.
+   Para probar un momento: index.html?momento=noche (amanecer, manana, mediodia, tarde, atardecer). */
+
+/* ---------- foto a sangre, sin marco ---------- */
+#lugar .lugar-in { position: relative; padding-bottom: 0 !important; }
+#lugar .lugar-arte.con-foto { height: min(88vh, 56rem) !important; min-height: 30rem; }
+#lugar .lugar-arte.con-foto::after, #lugar .lugar-arte.con-foto::before { display: none !important; }
+.cab-esquinas, .cab-rotulo, .cab-brillo { display: none !important; }
+#lugar .inicio-relato { margin-top: calc(var(--e4) * 1.618); }
+
+/* tinte de cada momento, sobre la foto y bajo la nieve */
+.cab-tinte { position: absolute; inset: 0; pointer-events: none; transition: background 4.236s ease, opacity 4.236s ease; }
+/* degradado inferior oscuro para leer el texto, y corte limpio con el papel */
+.cab-suelo { position: absolute; left: 0; right: 0; bottom: 0; height: 61.8%; z-index: 2; pointer-events: none;
+  background: linear-gradient(0deg, rgba(20, 23, 26, .82) 0, rgba(20, 23, 26, .42) 38.2%, rgba(20, 23, 26, 0) 100%); }
+.cab-suelo::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 61.8%; background: linear-gradient(90deg, rgba(20, 23, 26, .38), rgba(20, 23, 26, 0)); }
+
+/* ---------- texto sobre la foto ---------- */
+#lugar .lugar-in > div.cab-tarjeta { position: absolute !important; z-index: 4; left: max(var(--e3), calc((100% - 72rem) / 2)); right: var(--e3);
+  bottom: calc(var(--e4) * 1.618); margin: 0 !important; padding: 0 !important; max-width: 44rem;
+  background: none !important; box-shadow: none !important; text-align: left !important; color: var(--crema); }
+#lugar .lugar-in > div.cab-tarjeta::before { display: none !important; }
+#lugar .cab-tarjeta .sobretitulo { color: var(--miel) !important; }
+#lugar .cab-tarjeta h2 { color: var(--crema) !important; font-size: calc(var(--t-3xl) * 1.272); line-height: 1.09; letter-spacing: -.01em;
+  margin: var(--e0) 0 var(--e2); text-wrap: balance; text-shadow: 0 2px 24px rgba(20, 23, 26, .45); }
+#lugar .cab-tarjeta h2::after { margin: var(--e2) 0 0 !important; background: var(--miel) !important; transform-origin: left center; }
+#lugar .cab-tarjeta .lugar-texto { margin: 0 0 var(--e3) !important; max-width: 34rem; color: rgba(242, 230, 208, .86) !important; }
+#lugar .cab-tarjeta .inicio-carta { margin: 0; text-align: left; }
+
+/* «ahora en Molinaseca»: el momento del día y la hora local */
+.cab-ahora { display: inline-flex; align-items: center; gap: var(--e0); margin: 0 0 var(--e1); padding: var(--e-1) var(--e1);
+  border: 1px solid rgba(242, 230, 208, .28); border-radius: 999px; background: rgba(20, 23, 26, .32);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  font: 400 var(--t-s) / 1.4 var(--serif); letter-spacing: .146em; text-transform: uppercase; color: var(--crema); }
+.cab-ahora i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--miel); box-shadow: 0 0 0 0 rgba(227, 192, 124, .6); animation: cabPulso 2.618s ease-out infinite; }
+.cab-ahora b { font-weight: 400; color: var(--miel); }
+@keyframes cabPulso { 0% { box-shadow: 0 0 0 0 rgba(227, 192, 124, .55); } 100% { box-shadow: 0 0 0 .618rem rgba(227, 192, 124, 0); } }
+
+/* ---------- luz de cada momento ---------- */
+.cab-foto { transition: filter 4.236s ease; }
+.cab-sol, .cab-ventana { transition: opacity 4.236s ease; }
+
+.mom-noche .cab-foto { filter: brightness(.46) saturate(.55) contrast(1.1) !important; }
+.mom-noche .cab-tinte { background: linear-gradient(180deg, rgba(20, 23, 26, .62) 0, rgba(20, 23, 26, .3) 61.8%, rgba(20, 23, 26, .5) 100%); }
+.mom-noche .cab-sol { opacity: 0; }
+.mom-noche .cab-ventana { opacity: 1; }
+.mom-noche .cab-ventana::before { filter: brightness(1.3); }
+.mom-noche .cab-cielo { opacity: 1; }
+
+.mom-amanecer .cab-foto { filter: brightness(.72) saturate(.62) sepia(.12) contrast(1.05) !important; }
+.mom-amanecer .cab-tinte { background: linear-gradient(180deg, rgba(20, 23, 26, .3) 0, rgba(227, 192, 124, .14) 46%, rgba(248, 238, 220, .1) 100%); }
+.mom-amanecer .cab-sol { opacity: .45; }
+.mom-amanecer .cab-ventana { opacity: .55; }
+
+.mom-manana .cab-foto { filter: brightness(1.1) saturate(.45) hue-rotate(10deg) contrast(1.02) !important; }
+.mom-manana .cab-tinte { background: linear-gradient(180deg, rgba(248, 238, 220, .5) 0, rgba(242, 230, 208, .22) 38.2%, rgba(248, 238, 220, 0) 61.8%); }
+.mom-manana .cab-sol { opacity: 0; }
+.mom-manana .cab-ventana { opacity: .12; }
+
+.mom-mediodia .cab-foto { filter: brightness(1.22) saturate(.4) hue-rotate(12deg) contrast(1.08) !important; }
+.mom-mediodia .cab-tinte { background: linear-gradient(180deg, rgba(248, 238, 220, .62) 0, rgba(248, 238, 220, .3) 38.2%, rgba(248, 238, 220, .06) 61.8%, rgba(248, 238, 220, 0) 100%); }
+.mom-mediodia .cab-sol { opacity: 0; }
+.mom-mediodia .cab-ventana { opacity: 0; }
+
+.mom-tarde .cab-foto { filter: brightness(1.04) saturate(.62) hue-rotate(8deg) !important; }
+.mom-tarde .cab-tinte { background: linear-gradient(180deg, rgba(242, 230, 208, .3) 0, rgba(227, 192, 124, .1) 38.2%, rgba(227, 192, 124, 0) 61.8%); }
+.mom-tarde .cab-sol { opacity: .35; }
+.mom-tarde .cab-ventana { opacity: .25; }
+
+.mom-atardecer .cab-foto { filter: saturate(.82) contrast(1.04) brightness(.96) !important; }
+.mom-atardecer .cab-sol { opacity: 1; }
+.mom-atardecer .cab-ventana { opacity: 1; }
+
+/* cielo de noche: estrellas finas que titilan en la parte alta */
+.cab-cielo { position: absolute; left: 0; right: 0; top: 0; height: 46%; pointer-events: none; opacity: 0; transition: opacity 4.236s ease;
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 50%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 50%, transparent 100%); }
+.cab-cielo span { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: var(--crema);
+  box-shadow: 0 0 6px rgba(248, 238, 220, .8); animation: cabEstrella 4.236s ease-in-out infinite; }
+@keyframes cabEstrella { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+/* ---------- móvil: el texto baja bajo la foto, sobre pizarra que continúa el degradado ---------- */
+@media (max-width: 699px) {
+  #lugar .lugar-arte.con-foto { height: 68vh !important; min-height: 24rem; }
+  #lugar .lugar-in > div.cab-tarjeta { position: relative !important; left: auto; right: auto; bottom: auto; max-width: none;
+    margin: calc(var(--e4) * -2.618) 0 0 !important; padding: 0 var(--e2) calc(var(--e4) * 1.272) !important;
+    background: linear-gradient(180deg, rgba(20, 23, 26, 0) 0, var(--pizarra) calc(var(--e4) * 2.618)) !important; }
+  #lugar .cab-tarjeta h2 { font-size: var(--t-2xl); }
+  .cab-suelo { height: 46%; background: linear-gradient(0deg, var(--pizarra) 0, rgba(20, 23, 26, .5) 38.2%, rgba(20, 23, 26, 0) 100%); }
+  #lugar .inicio-relato { margin-top: var(--e4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cab-foto, .cab-sol, .cab-ventana, .cab-tinte, .cab-cielo { transition: none; }
+  .cab-ahora i, .cab-cielo span { animation: none; }
+}
+
+/* botón «Ver la carta» sobre la foto: claro sobre oscuro */
+#lugar .cab-tarjeta .boton-carta { color: var(--crema) !important; border-color: rgba(227, 192, 124, .7) !important; background: rgba(20, 23, 26, .25) !important; }
+#lugar .cab-tarjeta .boton-carta .bc-marco { border-color: rgba(227, 192, 124, .45) !important; }
+#lugar .cab-tarjeta .boton-carta:hover, #lugar .cab-tarjeta .boton-carta:focus-visible { background: var(--miel) !important; color: var(--pizarra) !important; }
+@media (max-width: 699px) { .cab-suelo::after { display: none; } }
+.cab-ahora { white-space: nowrap; }
+.cab-ahora i { flex: none; }
+@media (max-width: 699px) { .cab-ahora { font-size: .7rem; letter-spacing: .08em; padding: var(--e-1) var(--e0); } }

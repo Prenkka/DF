@@ -163,7 +163,8 @@ window.RESTAURANTE = {
   // El texto anterior de «Nuestra esencia» sigue arriba, en historia.texto, por si se quiere recuperar.
   inicio: {
     sobre: { es: 'Molinaseca · El Bierzo', en: 'Molinaseca · El Bierzo' },
-    titulo: { es: 'Un lugar entre castaños', en: 'A place among chestnut trees' },
+    // 2026-12-17 · título más actual para la cabecera (antes «Un lugar entre castaños» / «A place among chestnut trees»)
+    titulo: { es: 'Cocina de El Bierzo, en pleno Camino', en: 'Bierzo cooking, right on the Way' },
     texto: {
       es: 'De Floriana está en Molinaseca, en plena comarca de El Bierzo (León), a pocos minutos de Ponferrada. Un rincón tranquilo entre montañas, castaños y el río Meruelo, a un paso del Camino de Santiago.',
       en: 'De Floriana is in Molinaseca, in the heart of El Bierzo (León), a few minutes from Ponferrada. A quiet corner among mountains, chestnut trees and the Meruelo river, just off the Way of St James.',
