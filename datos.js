@@ -184,6 +184,25 @@ window.RESTAURANTE = {
         texto: { es: 'Sotos de castaños centenarios, montañas, viñedos y el agua limpia del Meruelo. El paisaje de El Bierzo cambia de color con cada estación, y nuestra cocina cambia con él: lo que da el campo cercano es lo que llega a la mesa.', en: 'Centuries-old chestnut groves, mountains, vineyards and the clear waters of the Meruelo. The landscape of El Bierzo changes colour with every season, and our cooking changes with it: what the nearby land gives is what reaches the table.' },
         texto2: { es: 'Muy cerca hay rutas a pie como la de las Puentes de Malpaso y, a poca distancia, Las Médulas, Patrimonio de la Humanidad. Buen plan para antes o después de sentarse a comer.', en: 'Close by there are walking trails such as the Puentes de Malpaso route and, a short drive away, Las Médulas, a World Heritage Site. A good plan before or after sitting down to eat.' } },
     ],
+    // 2026-12-17 · Bloques nuevos de Inicio (sustituyen a «El pueblo» y «Los peregrinos»)
+    joya: {
+      sobre: { es: 'Molinaseca · El Bierzo', en: 'Molinaseca · El Bierzo' },
+      titulo: { es: 'Joya del Camino', en: 'Jewel of the Way' },
+      texto: { es: 'Molinaseca es piedra, pizarra y madera de castaño. Sus casas blasonadas y sus galerías se asoman a la Calle Real, el río Meruelo corre bajo un puente medieval y las montañas de El Bierzo cierran el valle. Un pueblo pequeño, señorial y tranquilo, de los que invitan a quedarse.', en: 'Molinaseca is stone, slate and chestnut wood. Its houses with coats of arms and wooden galleries line the Calle Real, the Meruelo river flows under a medieval bridge and the mountains of El Bierzo close the valley. A small, stately and peaceful village, the kind that makes you want to stay.' },
+      datos: [
+        { cifra: '1975', texto: { es: 'Conjunto Histórico-Artístico', en: 'Historic-Artistic Site' } },
+        { cifra: '2021', texto: { es: 'Uno de los Pueblos más Bonitos de España', en: 'One of the Most Beautiful Villages in Spain' } },
+        { cifra: { es: 's. XII', en: '12th c.' }, texto: { es: 'Puente de los Peregrinos sobre el Meruelo', en: 'Pilgrims’ Bridge over the Meruelo' } },
+      ],
+    },
+    camino: {
+      sobre: { es: 'Camino Francés', en: 'French Way' },
+      titulo: { es: 'Justo en el Camino de Santiago', en: 'Right on the Way of St James' },
+      texto: { es: 'Los peregrinos bajan de los Montes de León, desde la Cruz de Ferro y El Acebo, y entran en Molinaseca cruzando el Puente de los Peregrinos. El Camino atraviesa el pueblo de punta a punta y pasa a unos pasos de nuestra puerta.', en: 'Pilgrims come down from the Montes de León, from the Cruz de Ferro and El Acebo, and enter Molinaseca over the Pilgrims’ Bridge. The Way crosses the village from end to end and passes a few steps from our door.' },
+      texto2: { es: 'Aquí se descansa desde hace siglos antes de seguir hacia Ponferrada. En nuestra mesa el peregrino siempre tiene sitio: cocina de temporada para recuperar fuerzas y seguir caminando.', en: 'Walkers have rested here for centuries before heading on to Ponferrada. There is always a place for pilgrims at our table: seasonal cooking to regain strength and keep walking.' },
+      aqui: { es: 'Estás aquí', en: 'You are here' },
+      santiago: { es: 'Santiago · unos 210 km', en: 'Santiago · about 210 km' },
+    },
     // Franja de fotos al final del apartado: images/inicio/paisaje-1.jpg, paisaje-2.jpg, paisaje-3.jpg
     franja: { es: 'Molinaseca en imágenes', en: 'Molinaseca in pictures' },
   },

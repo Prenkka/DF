@@ -19,11 +19,12 @@
   <link rel="stylesheet" href="navidad.css?v=20261216marca">
   <link rel="stylesheet" href="mix.css?v=20261216conste3">
   <link rel="stylesheet" href="principal.css?v=20261216marca">
+  <link rel="stylesheet" href="inicio.css?v=20261217c">
   <link rel="stylesheet" href="navidad-web.css?v=20261216d">
   <!-- Portada de solo cielo: el resto de la página aparece al tocar la luna (ver final de mix.js).
        Si se llega con #lugar, #contacto… se muestra todo directamente. -->
   <script>if (!/^#(lugar|destacados|galeria|contacto)$/.test(location.hash)) document.documentElement.classList.add('solo-cielo');</script>
-  <link rel="stylesheet" href="ui-pulido.css?v=20261216ui5">
+  <link rel="stylesheet" href="ui-pulido.css?v=20261217i">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -102,7 +103,70 @@
           <p class="inicio-carta"><a href="carta/" class="boton-carta"><span class="bc-marco" aria-hidden="true"></span><span class="bc-texto" data-ui="verCarta"></span></a></p>
         </div>
       </div>
-      <div class="inicio-temas">
+      <!-- 2026-12-17 · Inicio rediseñado: «Joya del Camino» y «Justo en el Camino». Textos en datos.js › inicio.joya / inicio.camino.
+           Estilos en inicio.css. Fotos de Wikimedia Commons con licencia libre (créditos bajo cada foto, obligatorios). -->
+      <div class="inicio-relato">
+        <article class="ij-joya">
+          <div class="ij-fotos">
+            <figure class="ij-foto ij-foto-grande">
+              <img src="images/inicio/molinaseca-puente-iglesia.jpg" alt="Molinaseca: el puente medieval sobre el río Meruelo y la iglesia de San Nicolás" width="2000" height="1324" loading="lazy">
+              <figcaption class="ij-credito">Foto: <a href="https://commons.wikimedia.org/wiki/File:Molinaseca_01_Meruelo_by-dpc.jpg" target="_blank" rel="noopener">David Perez</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption>
+            </figure>
+            <figure class="ij-foto ij-foto-peque">
+              <img src="images/inicio/molinaseca-calle-real.jpg" alt="La Calle Real de Molinaseca, de piedra y madera" width="2000" height="1458" loading="lazy">
+              <figcaption class="ij-credito">Foto: <a href="https://commons.wikimedia.org/wiki/File:Molinaseca_(Le%C3%B3n)_Spain_(51084484153).jpg" target="_blank" rel="noopener">Gabriel Fdez.</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></figcaption>
+            </figure>
+          </div>
+          <div class="ij-texto">
+            <p class="sobretitulo oscuro" data-bind="inicio.joya.sobre"></p>
+            <h3 class="ij-titulo"><span data-bind="inicio.joya.titulo"></span><span class="ij-titulo-lugar">Molinaseca</span></h3>
+            <p class="ij-parrafo" data-bind="inicio.joya.texto"></p>
+            <ul class="ij-datos">
+              <li><span class="ij-cifra" data-bind="inicio.joya.datos.0.cifra"></span><span data-bind="inicio.joya.datos.0.texto"></span></li>
+              <li><span class="ij-cifra" data-bind="inicio.joya.datos.1.cifra"></span><span data-bind="inicio.joya.datos.1.texto"></span></li>
+              <li><span class="ij-cifra" data-bind="inicio.joya.datos.2.cifra"></span><span data-bind="inicio.joya.datos.2.texto"></span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="ij-camino">
+          <figure class="ij-foto ij-foto-camino">
+            <img src="images/inicio/molinaseca-puente-peregrinos.jpg" alt="El Puente de los Peregrinos de Molinaseca reflejado en el río Meruelo" width="2000" height="1333" loading="lazy">
+            <figcaption class="ij-credito">Foto: <a href="https://commons.wikimedia.org/wiki/File:Molinaseca_2018004.jpg" target="_blank" rel="noopener">Anual</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption>
+          </figure>
+          <div class="ij-texto">
+            <svg class="ij-concha" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42 6 22C6 12 14 6 24 6s18 6 18 16L24 42Z"/><path d="M24 42V7"/><path d="M24 42 13 9"/><path d="M24 42 35 9"/><path d="M24 42 7.5 15"/><path d="M24 42 40.5 15"/><path d="M19 42h10l-2 3h-6Z"/></svg>
+            <p class="sobretitulo oscuro" data-bind="inicio.camino.sobre"></p>
+            <h3 class="ij-titulo" data-bind="inicio.camino.titulo"></h3>
+            <p class="ij-parrafo" data-bind="inicio.camino.texto"></p>
+            <p class="ij-parrafo" data-bind="inicio.camino.texto2"></p>
+          </div>
+          <ol class="ij-ruta" aria-label="Etapas del Camino Francés alrededor de Molinaseca">
+            <li>Foncebadón</li>
+            <li>Cruz de Ferro</li>
+            <li>El Acebo</li>
+            <li class="ij-aqui"><strong>Molinaseca</strong><span data-bind="inicio.camino.aqui"></span></li>
+            <li>Ponferrada</li>
+            <li class="ij-meta" data-bind="inicio.camino.santiago"></li>
+          </ol>
+        </article>
+
+        <div class="ij-pareja">
+          <article class="ij-ficha">
+            <svg class="it-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44C24 44 10 29 10 19a14 14 0 0 1 28 0c0 10-14 25-14 25Z"/><circle cx="24" cy="19" r="5"/></svg>
+            <h3 data-bind="inicio.temas.0.titulo"></h3>
+            <p data-bind="inicio.temas.0.texto"></p>
+            <p class="it-enlace"><a data-link="mapa" data-ui="abrirMapa" target="_blank" rel="noopener"></a></p>
+          </article>
+          <article class="ij-ficha">
+            <svg class="it-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c-6 5-10 9-10 9l2 2-4 3 3 2-4 4 3 2-3 4 4 1-2 4 5-1 1 4c3-3 5-5 5-5s2 2 5 5l1-4 5 1-2-4 4-1-3-4 3-2-4-4 3-2-4-3 2-2s-4-4-10-9Z"/><path d="M24 4v42"/><path d="M24 16l-5-4M24 16l5-4M24 24l-7-5M24 24l7-5M24 32l-7-5M24 32l7-5"/></svg>
+            <h3 data-bind="inicio.temas.3.titulo"></h3>
+            <p data-bind="inicio.temas.3.texto"></p>
+            <p data-bind="inicio.temas.3.texto2"></p>
+          </article>
+        </div>
+
+      <!-- Versión anterior de los cuatro temas (2026-12-16), guardada por si se quiere volver:
         <article class="it-fila">
           <figure class="it-foto">
             <span class="it-hueco"><svg class="it-hueco-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44C24 44 10 29 10 19a14 14 0 0 1 28 0c0 10-14 25-14 25Z"/><circle cx="24" cy="19" r="5"/></svg><span>Foto · Dónde estamos</span><small>images/inicio/ubicacion.jpg</small></span>
@@ -156,6 +220,7 @@
             <p data-bind="inicio.temas.3.texto2"></p>
           </div>
         </article>
+      -->
         <div class="it-franja">
           <p class="sobretitulo" data-bind="inicio.franja"></p>
           <div class="it-franja-fotos">
@@ -233,13 +298,13 @@
     <div class="pestana-cuerpo" id="pestana-cuerpo" data-novedad></div>
   </aside>
 
-  <script src="datos.js?v=20261217h"></script>
+  <script src="datos.js?v=20261217i"></script>
   <script src="core.js?v=20261214ct"></script>
   <script src="extra.js?v=20261214x"></script>
   <script src="navidad.js?v=20261214zv"></script>
   <script src="mix.js?v=20261216conste3"></script>
   <script src="principal.js?v=20261216b"></script>
   <script src="navidad-web.js?v=20261216marca"></script>
-  <script src="ui-pulido.js?v=20261216ui5"></script>
+  <script src="ui-pulido.js?v=20261217i"></script>
 </body>
 </html>

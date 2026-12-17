@@ -90,7 +90,7 @@ document.querySelectorAll('.it-foto').forEach(function (fig) {
 /* Aparición suave al hacer scroll (usa .mix-revela de mix.css) */
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  var sel = ['#lugar .it-fila', '#destacados .seccion-in > *', '#galeria .seccion-in', '#contacto .contacto-in > div',
+  var sel = ['#lugar .it-fila', '#lugar .ij-fotos', '#lugar .ij-joya .ij-texto', '#lugar .ij-camino .ij-texto', '#lugar .ij-foto-camino', '#lugar .ij-ficha', '#destacados .seccion-in > *', '#galeria .seccion-in', '#contacto .contacto-in > div',
     '.ge-bloque .ge-cab', '.ge-bloque .ge-texto', '.ge-galeria',
     '.zona .seccion-in > :is(.sobretitulo, h2, .esp-intro, .zona-partes, .zona-acciones, .zona-hotel)',
     '.ev-apartado .seccion-in > :not(.colab-grid)', '.colab-hotel', '.res-datos > li', '.res-horario'].join(',');
@@ -161,4 +161,14 @@ document.querySelectorAll('.it-foto').forEach(function (fig) {
   }
   aplicar();
   new MutationObserver(aplicar).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+
+/* 2026-12-17 · Inicio: la línea del Camino se dibuja al llegar a ella */
+(function () {
+  var r = document.querySelector('.ij-ruta');
+  if (!r || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (r.getBoundingClientRect().top < innerHeight) return;
+  r.classList.add('ij-espera');
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { r.classList.remove('ij-espera'); io.disconnect(); } }, { threshold: 0.4 });
+  io.observe(r);
 })();

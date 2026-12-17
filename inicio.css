@@ -1,0 +1,115 @@
+/* ===== 2026-12-17 · INICIO: «Joya del Camino» y «Justo en el Camino» =====
+   Solo para index.html (#lugar). Paleta y escala áurea de la casa: papel, crema, castaña,
+   nuez, erizo, suave, tinta; espacios --e*, tamaños --t-*. DejaVu Serif. */
+
+.inicio-relato { margin: 0 auto; padding: 0 var(--e2) calc(var(--e4) * 1.618); max-width: 72rem;
+  display: grid; gap: calc(var(--e4) * 1.618); }
+
+/* Fotos: marco fino dorado, como el resto de la portada */
+.ij-foto { position: relative; margin: 0; overflow: hidden; background: var(--crema); }
+.ij-foto img { display: block; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.618s cubic-bezier(.22, .8, .25, 1); }
+.ij-foto::after { content: ""; position: absolute; inset: var(--e0); border: 1px solid rgba(242, 230, 208, .55);
+  pointer-events: none; z-index: 2; }
+.ij-foto:hover img { transform: scale(1.034); }
+.ij-credito { position: absolute; right: var(--e1); bottom: calc(var(--e0) + var(--e-1)); z-index: 3; margin: 0;
+  font: italic 400 var(--t-s) var(--serif); letter-spacing: .02em; color: rgba(242, 230, 208, .82);
+  text-shadow: 0 1px 6px rgba(20, 23, 26, .7); }
+.ij-credito a { color: inherit; text-decoration: none; }
+.ij-credito a:hover, .ij-credito a:focus-visible { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Títulos y texto */
+.ij-texto { max-width: 34rem; }
+.ij-titulo { margin: 0 0 var(--e2); font: 400 var(--t-3xl) var(--serif); line-height: 1.146; letter-spacing: .01em; color: var(--tinta); }
+.ij-titulo::after { content: ""; display: block; width: var(--raya); height: 1px; margin-top: var(--e2); background: var(--erizo); }
+.ij-titulo-lugar { display: block; margin-top: var(--e-1); font-style: italic; font-size: var(--t-xl); letter-spacing: .06em; color: var(--castana); }
+.ij-parrafo { margin: 0 0 var(--e1); font-size: var(--t-m); line-height: var(--interlinea); color: var(--suave); }
+
+/* ── Joya del Camino ── */
+.ij-joya { display: grid; gap: var(--e4); align-items: center; }
+.ij-fotos { position: relative; padding-bottom: var(--e4); }
+.ij-foto-grande { aspect-ratio: 1.618 / 1; box-shadow: 0 var(--e2) var(--e3) calc(var(--e2) * -1) rgba(47, 32, 22, .35); }
+.ij-foto-peque { position: absolute; right: calc(var(--e2) * -1); bottom: 0; width: 38.2%; aspect-ratio: 1 / 1.236;
+  outline: var(--e0) solid var(--papel); box-shadow: 0 var(--e1) var(--e3) rgba(47, 32, 22, .3); }
+.ij-foto-peque .ij-credito { left: var(--e1); right: var(--e1); text-align: right; }
+.ij-datos { list-style: none; margin: var(--e3) 0 0; padding: var(--e2) 0 0; border-top: 1px solid rgba(185, 130, 47, .35);
+  display: grid; gap: var(--e2); }
+.ij-datos li { display: grid; grid-template-columns: var(--e4) 1fr; gap: var(--e1); align-items: baseline;
+  font-size: var(--t-s); letter-spacing: .146em; text-transform: uppercase; line-height: 1.618; color: var(--suave); }
+.ij-cifra { font: 400 var(--t-l) var(--serif); letter-spacing: .02em; text-transform: none; color: var(--castana); }
+
+/* ── Justo en el Camino ── */
+.ij-camino { position: relative; display: grid; gap: var(--e4); align-items: center;
+  padding: calc(var(--e4) * 1.618) var(--e2); margin: 0 calc(var(--e2) * -1);
+  background: var(--crema); }
+.ij-camino::before { content: ""; position: absolute; inset: var(--e0); border: 1px solid rgba(185, 130, 47, .28); pointer-events: none; }
+.ij-foto-camino { aspect-ratio: 1.618 / 1; box-shadow: 0 var(--e2) var(--e3) calc(var(--e2) * -1) rgba(47, 32, 22, .35); }
+.ij-concha { display: block; width: var(--e3); height: var(--e3); margin-bottom: var(--e1); fill: none; stroke: var(--erizo);
+  stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Ruta del Camino: línea fina dorada con las etapas; Molinaseca marcada */
+.ij-ruta { --punto: .618rem; grid-column: 1 / -1; position: relative; list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(6, 1fr); counter-reset: none; }
+.ij-ruta::before { content: ""; position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: calc(var(--punto) / 2);
+  height: 1px; background: repeating-linear-gradient(90deg, var(--erizo) 0 var(--e0), transparent var(--e0) calc(var(--e0) + var(--e-1)));
+  transform-origin: left center; transition: transform 2.618s cubic-bezier(.22, .8, .25, 1); }
+.ij-ruta.ij-espera::before { transform: scaleX(0); }
+.ij-ruta li { position: relative; padding-top: calc(var(--punto) + var(--e1)); text-align: center;
+  font-size: var(--t-s); letter-spacing: .146em; text-transform: uppercase; line-height: 1.618; color: var(--suave); }
+.ij-ruta li::before { content: ""; position: absolute; top: 0; left: 50%; width: var(--punto); height: var(--punto); margin-left: calc(var(--punto) / -2);
+  border: 1px solid var(--erizo); border-radius: 50%; background: var(--crema); box-sizing: border-box; }
+.ij-ruta .ij-aqui { color: var(--castana); }
+.ij-ruta .ij-aqui strong { display: block; font-weight: 400; letter-spacing: .146em; }
+.ij-ruta .ij-aqui span { display: block; font-style: italic; text-transform: none; letter-spacing: .04em; color: var(--erizo); }
+.ij-ruta .ij-aqui::before { --g: calc(var(--punto) * 1.618); width: var(--g); height: var(--g); top: calc((var(--punto) - var(--g)) / 2); margin-left: calc(var(--g) / -2);
+  background: var(--castana); border-color: var(--castana); box-shadow: 0 0 0 var(--e-1) rgba(185, 130, 47, .25); animation: ijLatido 3.236s ease-in-out infinite; }
+.ij-ruta .ij-meta { font-style: italic; text-transform: none; letter-spacing: .04em; }
+.ij-ruta .ij-meta::before { border-radius: 0; transform: rotate(45deg); background: var(--erizo); }
+@keyframes ijLatido { 0%, 100% { box-shadow: 0 0 0 var(--e-1) rgba(185, 130, 47, .25); } 50% { box-shadow: 0 0 0 var(--e0) rgba(185, 130, 47, .08); } }
+
+/* ── Dónde estamos · La naturaleza ── */
+.ij-pareja { display: grid; gap: var(--e4); padding-top: var(--e3); border-top: 1px solid rgba(185, 130, 47, .35); }
+.ij-ficha h3 { margin: 0 0 var(--e1); font: 400 var(--t-2xl) var(--serif); color: var(--tinta); }
+.ij-ficha h3::after { content: ""; display: block; width: var(--raya); height: 1px; margin-top: var(--e1); background: var(--erizo); }
+.ij-ficha p { margin: 0 0 var(--e1); font-size: var(--t-m); line-height: var(--interlinea); color: var(--suave); }
+.ij-ficha .it-enlace a { color: var(--castana); text-underline-offset: 3px; text-decoration-color: rgba(122, 82, 48, .4); }
+
+/* Escritorio */
+@media (min-width: 860px) {
+  .ij-joya { grid-template-columns: 1.618fr 1fr; gap: calc(var(--e4) * 1.618); }
+  .ij-camino { grid-template-columns: 1fr 1.618fr; gap: var(--e4) calc(var(--e4) * 1.618); padding-inline: var(--e4); margin: 0; }
+  .ij-camino .ij-texto { grid-row: 1; grid-column: 1; }
+  .ij-camino .ij-foto-camino { grid-row: 1; grid-column: 2; }
+  .ij-ruta { margin-top: var(--e2); }
+  .ij-pareja { grid-template-columns: 1fr 1fr; gap: calc(var(--e4) * 1.618); }
+}
+
+/* Móvil: ruta en vertical, foto pequeña más contenida */
+@media (max-width: 699px) {
+  .ij-titulo { font-size: var(--t-2xl); }
+  .ij-foto-peque { right: calc(var(--e0) * -1); width: 44%; }
+  .ij-ruta { grid-template-columns: 1fr; gap: var(--e1); padding-left: var(--e3); }
+  .ij-ruta::before { left: calc(var(--e3) / 2); right: auto; top: calc(var(--punto) / 2); bottom: calc(var(--punto) / 2); width: 1px; height: auto;
+    background: repeating-linear-gradient(180deg, var(--erizo) 0 var(--e0), transparent var(--e0) calc(var(--e0) + var(--e-1)));
+    transform-origin: center top; }
+  .ij-ruta.ij-espera::before { transform: scaleY(0); }
+  .ij-ruta li { padding-top: 0; text-align: left; }
+  .ij-ruta li::before { top: calc((1.618em - var(--punto)) / 2); left: calc(var(--e3) / -2); }
+  .ij-ruta .ij-aqui::before { top: calc((1.618em - var(--punto) * 1.618) / 2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ij-foto img, .ij-ruta::before { transition: none; }
+  .ij-foto:hover img { transform: none; }
+  .ij-ruta.ij-espera::before { transform: none; }
+  .ij-ruta .ij-aqui::before { animation: none; }
+}
+
+/* Créditos: el de la foto grande, a la izquierda (no queda tapado por la pequeña) */
+.ij-foto-grande .ij-credito { left: var(--e1); right: auto; }
+@media (max-width: 699px) {
+  .ij-fotos { padding-bottom: calc(var(--e4) * 1.618); }
+  .ij-foto-peque { width: 41.4%; }
+  .ij-foto-grande .ij-credito, .ij-foto-peque .ij-credito { font-size: .7rem; }
+}
+.ij-datos li { grid-template-columns: calc(var(--e4) * 1.236) 1fr; }
