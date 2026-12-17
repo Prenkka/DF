@@ -136,3 +136,7 @@
 /* el marco fino se queda en la parte nítida de la foto, sin bajar al fundido */
 #lugar .lugar-arte.con-foto::after { height: calc(76.4% - var(--e2)); border-bottom: 0; }
 @media (max-width: 699px) { #lugar .lugar-arte.con-foto::after { height: calc(76.4% - var(--e1)); } }
+
+/* 2026-12-17 · Sin franja de papel encima de la foto: la cabecera empieza justo debajo del menú de Navidad */
+body #menus + #lugar .lugar-in, body #lugar.lugar .lugar-in { padding-top: 0 !important; }
+body #menus + #lugar::before, body #lugar.lugar::before { display: none !important; }

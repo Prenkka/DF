@@ -129,3 +129,6 @@ html:has(.zonas-nav, .ge-indice-caja) { scroll-padding-top: calc(var(--alto-cab,
 /* Separadores de zona sin «·» al principio de línea */
 .zona-partes li + li::before { content: none; }
 .zona-partes li:not(:last-child)::after { content: "·"; color: var(--erizo); margin: 0 var(--e0); }
+
+/* 2026-12-17 · Menú superior opaco al hacer scroll (antes translúcido al 90 % y se transparentaba lo de debajo) */
+.cabecera:not(.arriba) { background-color: var(--pizarra) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }

@@ -1,0 +1,117 @@
+/* ===== 2026-12-17 · CABECERA ENCANTADA de Inicio (#lugar .lugar-arte.con-foto) =====
+   La fachada al atardecer cobra vida: el telón se abre desde un hilo de oro, el sol respira,
+   los ventanales se encienden uno a uno, caen hojas de otoño y flota polvo dorado (canvas),
+   la foto se mueve con el scroll y con el ratón, y el título se escribe letra a letra.
+   Todo lo crea cabecera-encanto.js; sin JS se ve la cabecera de siempre (inicio.css).
+   Solo colores de la casa y medidas áureas. prefers-reduced-motion: todo quieto. */
+
+/* --- la foto pasa a una capa interior (así el parallax no pisa el transform de .mix-revela) --- */
+#lugar .lugar-arte.con-foto.cab-on { background-image: none !important; overflow: hidden; isolation: isolate; }
+/* el telón sustituye al fundido de .mix-revela: sin desplazamiento no asoma una franja de papel sobre la foto */
+#lugar .lugar-arte.con-foto.cab-on.mix-revela { opacity: 1; transform: none; transition: none; }
+.cab-escena { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--nuez); }
+.cab-par { position: absolute; inset: 0; will-change: transform;
+  transform: translate3d(var(--cab-x, 0px), var(--cab-y, 0px), 0) scale(1.146); }
+.cab-foto { position: absolute; inset: 0; background: url("images/inicio/fachada-atardecer.jpg") center 38% / cover no-repeat;
+  transform-origin: 61.8% 45%; animation: cabKen 34s ease-in-out 2.618s infinite alternate; }
+@keyframes cabKen { from { transform: scale(1); } to { transform: scale(1.0618) translate3d(-.618%, .382%, 0); } }
+
+/* sol que respira, en el borde derecho de la foto */
+.cab-sol { position: absolute; width: 0; height: 0; }
+.cab-sol::before { content: ""; position: absolute; left: -32vmax; top: -32vmax; width: 64vmax; height: 64vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(248, 238, 220, .55), rgba(227, 192, 124, .28) 38.2%, rgba(185, 130, 47, 0) 100%);
+  mix-blend-mode: screen; opacity: .618; animation: cabSol 9.708s ease-in-out infinite; }
+@keyframes cabSol { 0%, 100% { opacity: .5; transform: scale(.94); } 50% { opacity: .9; transform: scale(1.06); } }
+
+/* ventanales: se encienden de derecha a izquierda (de donde viene el sol) y luego titilan */
+.cab-ventana { position: absolute; width: 0; height: 0; }
+.cab-ventana::before { content: ""; position: absolute; left: calc(var(--vw) * -1); top: calc(var(--vh) * -1); width: calc(var(--vw) * 2); height: calc(var(--vh) * 2);
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(248, 238, 220, .9), rgba(227, 192, 124, .5) 38.2%, rgba(227, 192, 124, 0));
+  mix-blend-mode: screen; opacity: 0; }
+.cab-viva .cab-ventana::before { animation: cabEnciende 1.618s cubic-bezier(.22, .61, .36, 1) var(--vd) both, cabTitila 6.854s ease-in-out calc(var(--vd) + 1.618s) infinite; }
+@keyframes cabEnciende { from { opacity: 0; transform: scale(.618); } to { opacity: 1; transform: none; } }
+@keyframes cabTitila { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+/* destello fino de cristal: una cruz de luz que pasa de un ventanal a otro */
+.cab-destello { position: absolute; width: 0; height: 0; opacity: 0; }
+.cab-destello::before, .cab-destello::after { content: ""; position: absolute; left: calc(var(--e3) * -1); top: -.5px; width: calc(var(--e3) * 2); height: 1px;
+  background: linear-gradient(90deg, rgba(248, 238, 220, 0), rgba(248, 238, 220, .95), rgba(248, 238, 220, 0)); box-shadow: 0 0 var(--e-1) rgba(227, 192, 124, .9); }
+.cab-destello::after { transform: rotate(90deg) scaleX(.618); }
+.cab-destello.cab-brilla { animation: cabDestello 2.058s ease-in-out both; }
+@keyframes cabDestello { 0% { opacity: 0; transform: scale(.382) rotate(-23.6deg); } 38.2% { opacity: 1; transform: scale(1) rotate(0); } 100% { opacity: 0; transform: scale(.618) rotate(14.6deg); } }
+
+/* luz cálida que sigue al cursor (solo con ratón) */
+.cab-luz { position: absolute; inset: 0; opacity: 0; transition: opacity 1.618s ease; mix-blend-mode: soft-light;
+  background: radial-gradient(circle at var(--mx, 61.8%) var(--my, 38.2%), rgba(248, 238, 220, .7), rgba(227, 192, 124, .28) 14.6%, rgba(227, 192, 124, 0) 38.2%); }
+.cab-raton .cab-luz { opacity: 1; }
+
+/* telón: un hilo de oro se traza en el centro y la foto se abre desde él */
+.cab-escena { clip-path: inset(0 50% 0 50%); filter: brightness(.618) saturate(.786); }
+.cab-viva .cab-escena { clip-path: inset(0 0 0 0); filter: none;
+  transition: clip-path 1.618s cubic-bezier(.77, 0, .175, 1) .618s, filter 2.618s ease .618s; }
+.cab-hilo { position: absolute; left: 50%; top: 0; bottom: 0; z-index: 3; width: 1px; margin-left: -.5px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(227, 192, 124, 0), var(--miel) 23.6%, var(--miel) 61.8%, rgba(227, 192, 124, 0));
+  box-shadow: 0 0 var(--e0) rgba(227, 192, 124, .8); transform: scaleY(0); transform-origin: 50% 0; opacity: 1; }
+.cab-viva .cab-hilo { transform: scaleY(1); opacity: 0; transition: transform .618s cubic-bezier(.22, .61, .36, 1), opacity 1s ease 1.2s; }
+
+/* hojas y polvo dorado */
+.cab-lienzo { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+
+/* esquinas del marco: escuadras de oro que se trazan al terminar el telón */
+.cab-esquinas { position: absolute; inset: var(--e2) var(--e2) auto; height: calc(76.4% - var(--e2)); z-index: 2; pointer-events: none; }
+.cab-esq { position: absolute; width: var(--e3); height: var(--e3); border: 0 solid var(--miel); opacity: 0; transition: opacity 1s ease, transform 1s cubic-bezier(.22, .61, .36, 1); }
+.cab-esq.e1 { left: calc(var(--e-1) * -1); top: calc(var(--e-1) * -1); border-width: 1px 0 0 1px; transform: translate(var(--e0), var(--e0)); }
+.cab-esq.e2 { right: calc(var(--e-1) * -1); top: calc(var(--e-1) * -1); border-width: 1px 1px 0 0; transform: translate(calc(var(--e0) * -1), var(--e0)); }
+.cab-esq.e3 { left: calc(var(--e-1) * -1); bottom: 0; border-width: 0 0 0 1px; height: var(--e4);
+  border-image: linear-gradient(180deg, var(--miel), rgba(227, 192, 124, 0)) 1; transform: translateY(calc(var(--e0) * -1)); }
+.cab-esq.e4 { right: calc(var(--e-1) * -1); bottom: 0; border-width: 0 1px 0 0; height: var(--e4);
+  border-image: linear-gradient(180deg, var(--miel), rgba(227, 192, 124, 0)) 1; transform: translateY(calc(var(--e0) * -1)); }
+.cab-viva .cab-esq { opacity: .9; transform: none; transition-delay: 1.9s; }
+.cab-viva .cab-esq.e2 { transition-delay: 2.05s; } .cab-viva .cab-esq.e3 { transition-delay: 2.2s; } .cab-viva .cab-esq.e4 { transition-delay: 2.35s; }
+
+/* rótulos del marco: el Camino a un lado, las coordenadas al otro */
+.cab-rotulo { position: absolute; top: var(--e1); margin: 0; font: 400 var(--t-s) / 1 var(--serif); letter-spacing: .382em; text-transform: uppercase;
+  color: var(--crema); text-shadow: 0 1px var(--e-1) rgba(43, 29, 18, .75), 0 0 var(--e1) rgba(43, 29, 18, .4); white-space: nowrap;
+  opacity: 0; transition: opacity 1.618s ease 2.4s, letter-spacing 2.618s cubic-bezier(.22, .61, .36, 1) 2.4s; }
+.cab-rotulo.r1 { left: var(--e2); } .cab-rotulo.r2 { right: var(--e2); font-style: italic; letter-spacing: .236em; text-transform: none; }
+.cab-rotulo.r1::before { content: ""; display: inline-block; width: var(--e2); height: 1px; margin-right: var(--e0); vertical-align: .3em; background: var(--miel); }
+.cab-viva .cab-rotulo { opacity: .92; }
+.cab-viva .cab-rotulo.r1 { letter-spacing: .236em; }
+
+/* --- la tarjeta: el título se escribe letra a letra, la raya se traza, un brillo cruza el marco --- */
+#lugar .cab-letras .cab-pal { display: inline-block; white-space: nowrap; }
+#lugar .cab-letras .cab-l { display: inline-block; opacity: 0; transform: translateY(.236em); filter: blur(4px);
+  transition: opacity .786s ease, transform 1s cubic-bezier(.22, .61, .36, 1), filter .786s ease; transition-delay: calc(var(--i) * 38ms + .2s); }
+#lugar .cab-escrito .cab-letras .cab-l { opacity: 1; transform: none; filter: none; }
+#lugar .cab-tarjeta h2::after { transform: scaleX(0); transition: transform 1.618s cubic-bezier(.22, .61, .36, 1) 1.2s; }
+#lugar .cab-tarjeta.cab-escrito h2::after { transform: scaleX(1); }
+#lugar .cab-tarjeta .sobretitulo { opacity: 0; letter-spacing: .618em; transition: opacity 1.618s ease, letter-spacing 2.618s cubic-bezier(.22, .61, .36, 1); }
+#lugar .cab-tarjeta.cab-escrito .sobretitulo { opacity: 1; letter-spacing: .34em; }
+.cab-brillo { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.cab-brillo::before { content: ""; position: absolute; top: -50%; bottom: -50%; left: -38.2%; width: 23.6%; transform: translateX(-100%) rotate(14.6deg);
+  background: linear-gradient(90deg, rgba(227, 192, 124, 0), rgba(227, 192, 124, .2), rgba(248, 238, 220, .5), rgba(227, 192, 124, .2), rgba(227, 192, 124, 0)); }
+.cab-escrito .cab-brillo::before { transform: translateX(800%) rotate(14.6deg); transition: transform 2.618s cubic-bezier(.65, 0, .35, 1) 1.4s; }
+#lugar .cab-tarjeta > :not(.cab-brillo) { position: relative; z-index: 1; }
+
+/* fuera de pantalla o en pestaña oculta: todo en pausa */
+.cab-pausa .cab-foto, .cab-pausa .cab-sol::before, .cab-pausa .cab-ventana::before { animation-play-state: paused !important; }
+
+@media (max-width: 699px) {
+  .cab-esquinas { inset: var(--e1) var(--e1) auto; height: calc(76.4% - var(--e1)); }
+  .cab-esq { width: var(--e2); height: var(--e2); }
+  .cab-esq.e3, .cab-esq.e4 { height: var(--e3); }
+  .cab-rotulo.r1 { left: var(--e1); top: var(--e0); font-size: calc(var(--t-s) * .786); }
+  .cab-rotulo.r2 { display: none; }
+  .cab-foto { background-position: 40% 38%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cab-escena, .cab-viva .cab-escena { clip-path: none; filter: none; transition: none; }
+  .cab-foto, .cab-sol::before, .cab-viva .cab-ventana::before { animation: none; }
+  .cab-viva .cab-ventana::before { opacity: .62; }
+  .cab-par { transform: none; }
+  .cab-hilo, .cab-destello, .cab-lienzo, .cab-luz { display: none; }
+  .cab-esq, .cab-rotulo, .cab-viva .cab-esq, .cab-viva .cab-rotulo { transition: none; }
+  #lugar .cab-letras .cab-l, #lugar .cab-tarjeta h2::after, #lugar .cab-tarjeta .sobretitulo { transition: none; opacity: 1; transform: none; filter: none; }
+  #lugar .cab-tarjeta .sobretitulo { letter-spacing: .34em; }
+  .cab-brillo { display: none; }
+}
