@@ -425,3 +425,18 @@ Corrección a la revisión anterior: el «Eventos» bajo el logo forma parte del
 logo y se queda. Lo que va en otra pestaña es el enlace «Eventos» del menú
 superior: abre `eventos/` con `target="_blank"`, como un segundo subdominio,
 sin sacar al visitante de la página principal.
+
+## Revisión 2026-12-16: marca (Brand Guardian)
+
+- **Logotipo:** «DF» y debajo solo «EVENTOS». En los textos se escribe «De Floriana Eventos» (eventos) y «De Floriana» (restaurante).
+- **Colores oficiales** (bloque «REVISIÓN DE MARCA» al final de `estilo.css`): pizarra `#14171a` como único oscuro, un solo dorado (miel) con variante clara `--oro`, brillo `--oro-claro` y variante oscura erizo. Los dorados sueltos de `mix.css` y `navidad.css` ya usan esas variables.
+- **Contraste:** los rótulos pequeños sobre crema o papel van en castaña (antes ocre, que se leía mal). Ningún texto por debajo de `--t-s`.
+- **Portada de Navidad:** «FELICES FIESTAS» ya va en DejaVu Serif (antes Monoton). Bajo el menú sale «Imágenes ilustrativas» mientras las fotos sean bocetos: con las fotos reales, pon `FOTOS_NAVIDAD_REALES = true` en `mix.js`.
+
+### Después de Navidad
+
+Una sola fecha en `datos.js` (`FIN_NAVIDAD = '2027-01-07'`). Ese día se apagan solos el tema navideño, el pueblo dorado de la cabecera, el «Felices fiestas» que estalla y la felicitación de la portada. Hay que revisar a mano:
+
+1. El menú degustación «Navidad 2026» en `datos.js › degustacion` (poner el nuevo o dejarlo en `[]`).
+2. La descripción de `index.html` (línea `<meta name="description">`), que menciona el «Menú degustación Navidad 2026».
+3. La portada de cielo estrellado con la estrella de Navidad y la de Nochevieja (`mix.js` / `mix.css`): decidir qué se queda.

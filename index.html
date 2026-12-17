@@ -15,12 +15,15 @@
   <meta property="og:description" content="Restaurante De Floriana: cocina de autor de temporada, jardín y luz natural. Menú degustación Navidad 2026, carta, eventos y reservas.">
   <meta property="og:url" content="https://prenkka.github.io/floriana/Floriana/">
   <meta property="og:image" content="https://prenkka.github.io/floriana/Floriana/images/portada.jpg">
-  <link rel="stylesheet" href="estilo.css?v=20261214i2">
-  <link rel="stylesheet" href="navidad.css?v=20261214u">
-  <link rel="stylesheet" href="mix.css?v=20261214zv">
+  <link rel="stylesheet" href="estilo.css?v=20261216marca">
+  <link rel="stylesheet" href="navidad.css?v=20261216marca">
+  <link rel="stylesheet" href="mix.css?v=20261216conste3">
+  <link rel="stylesheet" href="principal.css?v=20261216marca">
+  <link rel="stylesheet" href="navidad-web.css?v=20261216d">
   <!-- Portada de solo cielo: el resto de la página aparece al tocar la luna (ver final de mix.js).
        Si se llega con #lugar, #contacto… se muestra todo directamente. -->
   <script>if (!/^#(lugar|destacados|galeria|contacto)$/.test(location.hash)) document.documentElement.classList.add('solo-cielo');</script>
+  <link rel="stylesheet" href="ui-pulido.css?v=20261216ui5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -32,17 +35,15 @@
     <div class="cab-in">
       <a href="#intro" class="marca-logo con-evento" aria-label="De Floriana"><img src="images/logo-blanco.png" alt="De Floriana"><span class="marca-evento" data-bind="eventos.nombre"></span></a>
       <nav class="nav" aria-label="Principal">
-        <a href="#lugar" data-ui="historia" data-show-if="secciones.historia"></a>
+        <a href="#lugar" data-ui="inicio"></a>
         <a href="carta/" data-ui="carta"></a>
-        <a href="#contacto" data-ui="contacto"></a>
         <div class="nav-grupo">
-          <a href="eventos/" class="nav-eventos" data-bind="eventos.nombre" target="_blank" rel="noopener"></a>
+          <a href="eventos/" class="nav-eventos" data-bind="eventos.nombre"></a>
           <button type="button" class="nav-sub-btn" aria-expanded="false" data-ui-label="abrirSubmenu" aria-label="Ver opciones de Eventos"><span aria-hidden="true"></span></button>
           <div class="nav-sub">
             <a href="espacios/" data-ui="espacios"></a>
-            <a href="eventos/#menus-eventos" data-ui="menusEventos" target="_blank" rel="noopener"></a>
+            <a href="menus/" data-ui="menusEventos"></a>
             <a href="grandes-eventos/" data-ui="grandesEventos"></a>
-            <a href="eventos/#colaboradores" data-ui="colaboradores" target="_blank" rel="noopener"></a>
           </div>
         </div>
         <a href="reservas/" data-ui="reservasNav"></a>
@@ -82,7 +83,9 @@
       </div>
     </section>
 
-    <section id="lugar" class="lugar" data-show-if="secciones.historia">
+    <!-- «Inicio» (16-dic-2026): ubicación, el pueblo, los peregrinos y la naturaleza + botón a la carta.
+         Textos en datos.js › inicio. Estilos al final de principal.css. -->
+    <section id="lugar" class="lugar inicio" data-show-if="secciones.historia">
       <div class="lugar-in">
         <div class="lugar-arte" role="img" aria-label="">
           <svg class="l1"><use href="#hoja" width="100%" height="100%"/></svg>
@@ -93,10 +96,73 @@
           <svg class="ca c2"><use href="#castana" width="100%" height="100%"/></svg>
         </div>
         <div>
-          <p class="sobretitulo" data-ui="historia"></p>
-          <h2 data-bind="historia.titulo"></h2>
-          <p class="lugar-texto" data-bind="historia.texto"></p>
-          <ul class="pilares" data-lista="historia.pilares"></ul>
+          <p class="sobretitulo" data-bind="inicio.sobre"></p>
+          <h2 data-bind="inicio.titulo"></h2>
+          <p class="lugar-texto" data-bind="inicio.texto"></p>
+          <p class="inicio-carta"><a href="carta/" class="boton-carta"><span class="bc-marco" aria-hidden="true"></span><span class="bc-texto" data-ui="verCarta"></span></a></p>
+        </div>
+      </div>
+      <div class="inicio-temas">
+        <article class="it-fila">
+          <figure class="it-foto">
+            <span class="it-hueco"><svg class="it-hueco-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44C24 44 10 29 10 19a14 14 0 0 1 28 0c0 10-14 25-14 25Z"/><circle cx="24" cy="19" r="5"/></svg><span>Foto · Dónde estamos</span><small>images/inicio/ubicacion.jpg</small></span>
+            <img src="images/inicio/ubicacion.jpg" alt="" loading="lazy" onerror="this.remove()">
+          </figure>
+          <div class="it-texto">
+            <svg class="it-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44C24 44 10 29 10 19a14 14 0 0 1 28 0c0 10-14 25-14 25Z"/><circle cx="24" cy="19" r="5"/></svg>
+            <p class="it-num">01</p>
+            <h3 data-bind="inicio.temas.0.titulo"></h3>
+            <p data-bind="inicio.temas.0.texto"></p>
+            <p data-bind="inicio.temas.0.texto2"></p>
+            <p class="it-enlace"><a data-link="mapa" data-ui="abrirMapa" target="_blank" rel="noopener"></a></p>
+          </div>
+        </article>
+        <article class="it-fila it-inversa">
+          <figure class="it-foto">
+            <span class="it-hueco"><svg class="it-hueco-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 40h42"/><path d="M5 40c0-9 4-14 9.5-14S24 31 24 40"/><path d="M24 40c0-9 4-14 9.5-14S43 31 43 40"/><path d="M3 26h42"/><path d="M14 26V13l5-5 5 5v13"/><path d="M19 8V4"/><path d="M17.5 5.5h3"/><path d="M28 26v-8l6-5 6 5v8"/></svg><span>Foto · El pueblo</span><small>images/inicio/pueblo.jpg</small></span>
+            <img src="images/inicio/pueblo.jpg" alt="" loading="lazy" onerror="this.remove()">
+          </figure>
+          <div class="it-texto">
+            <svg class="it-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 40h42"/><path d="M5 40c0-9 4-14 9.5-14S24 31 24 40"/><path d="M24 40c0-9 4-14 9.5-14S43 31 43 40"/><path d="M3 26h42"/><path d="M14 26V13l5-5 5 5v13"/><path d="M19 8V4"/><path d="M17.5 5.5h3"/><path d="M28 26v-8l6-5 6 5v8"/></svg>
+            <p class="it-num">02</p>
+            <h3 data-bind="inicio.temas.1.titulo"></h3>
+            <p data-bind="inicio.temas.1.texto"></p>
+            <p data-bind="inicio.temas.1.texto2"></p>
+          </div>
+        </article>
+        <article class="it-fila">
+          <figure class="it-foto">
+            <span class="it-hueco"><svg class="it-hueco-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42 6 22C6 12 14 6 24 6s18 6 18 16L24 42Z"/><path d="M24 42V7"/><path d="M24 42 13 9"/><path d="M24 42 35 9"/><path d="M24 42 7.5 15"/><path d="M24 42 40.5 15"/><path d="M19 42h10l-2 3h-6Z"/></svg><span>Foto · Los peregrinos</span><small>images/inicio/peregrinos.jpg</small></span>
+            <img src="images/inicio/peregrinos.jpg" alt="" loading="lazy" onerror="this.remove()">
+          </figure>
+          <div class="it-texto">
+            <svg class="it-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42 6 22C6 12 14 6 24 6s18 6 18 16L24 42Z"/><path d="M24 42V7"/><path d="M24 42 13 9"/><path d="M24 42 35 9"/><path d="M24 42 7.5 15"/><path d="M24 42 40.5 15"/><path d="M19 42h10l-2 3h-6Z"/></svg>
+            <p class="it-num">03</p>
+            <h3 data-bind="inicio.temas.2.titulo"></h3>
+            <p data-bind="inicio.temas.2.texto"></p>
+            <p data-bind="inicio.temas.2.texto2"></p>
+          </div>
+        </article>
+        <article class="it-fila it-inversa">
+          <figure class="it-foto">
+            <span class="it-hueco"><svg class="it-hueco-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c-6 5-10 9-10 9l2 2-4 3 3 2-4 4 3 2-3 4 4 1-2 4 5-1 1 4c3-3 5-5 5-5s2 2 5 5l1-4 5 1-2-4 4-1-3-4 3-2-4-4 3-2-4-3 2-2s-4-4-10-9Z"/><path d="M24 4v42"/><path d="M24 16l-5-4M24 16l5-4M24 24l-7-5M24 24l7-5M24 32l-7-5M24 32l7-5"/></svg><span>Foto · La naturaleza</span><small>images/inicio/naturaleza.jpg</small></span>
+            <img src="images/inicio/naturaleza.jpg" alt="" loading="lazy" onerror="this.remove()">
+          </figure>
+          <div class="it-texto">
+            <svg class="it-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c-6 5-10 9-10 9l2 2-4 3 3 2-4 4 3 2-3 4 4 1-2 4 5-1 1 4c3-3 5-5 5-5s2 2 5 5l1-4 5 1-2-4 4-1-3-4 3-2-4-4 3-2-4-3 2-2s-4-4-10-9Z"/><path d="M24 4v42"/><path d="M24 16l-5-4M24 16l5-4M24 24l-7-5M24 24l7-5M24 32l-7-5M24 32l7-5"/></svg>
+            <p class="it-num">04</p>
+            <h3 data-bind="inicio.temas.3.titulo"></h3>
+            <p data-bind="inicio.temas.3.texto"></p>
+            <p data-bind="inicio.temas.3.texto2"></p>
+          </div>
+        </article>
+        <div class="it-franja">
+          <p class="sobretitulo" data-bind="inicio.franja"></p>
+          <div class="it-franja-fotos">
+            <figure class="it-foto"><span class="it-hueco"><span>Foto · paisaje 1</span><small>images/inicio/paisaje-1.jpg</small></span><img src="images/inicio/paisaje-1.jpg" alt="" loading="lazy" onerror="this.remove()"></figure>
+            <figure class="it-foto"><span class="it-hueco"><span>Foto · paisaje 2</span><small>images/inicio/paisaje-2.jpg</small></span><img src="images/inicio/paisaje-2.jpg" alt="" loading="lazy" onerror="this.remove()"></figure>
+            <figure class="it-foto"><span class="it-hueco"><span>Foto · paisaje 3</span><small>images/inicio/paisaje-3.jpg</small></span><img src="images/inicio/paisaje-3.jpg" alt="" loading="lazy" onerror="this.remove()"></figure>
+          </div>
         </div>
       </div>
     </section>
@@ -123,13 +189,14 @@
       <div class="seccion-in contacto-in">
         <div>
           <p class="sobretitulo" data-ui="contacto"></p>
-          <h2 data-ui="direccion"></h2>
+          <h2 data-bind="tituloContacto"></h2>
           <p><span data-bind="direccion"></span> <span data-bind="ciudad"></span></p>
           <p><a data-link="mapa" data-ui="abrirMapa"></a></p>
           <p><a data-link="tel" data-bind="telefono"></a> · <a data-link="tel2" data-bind="telefono2"></a></p>
           <p><a data-link="mail" data-bind="email"></a><br><a data-link="mail2" data-bind="email2"></a></p>
         </div>
         <div>
+          <p class="sobretitulo" data-bind="sobreHorario"></p>
           <h2 data-ui="horario"></h2>
           <dl class="horas" data-horario></dl>
         </div>
@@ -154,6 +221,7 @@
       <ul class="pie-redes">
         <li><a data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="ico ico-instagram"></i></a></li>
         <li><a data-link="facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="ico ico-facebook"></i></a></li>
+        <li><a data-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ico ico-whatsapp"></i></a></li>
       </ul>
     </div>
     <p>© <span data-year></span> · <span data-ui="derechos"></span></p>
@@ -165,10 +233,13 @@
     <div class="pestana-cuerpo" id="pestana-cuerpo" data-novedad></div>
   </aside>
 
-  <script src="datos.js?v=20261214rs"></script>
+  <script src="datos.js?v=20261217h"></script>
   <script src="core.js?v=20261214ct"></script>
   <script src="extra.js?v=20261214x"></script>
   <script src="navidad.js?v=20261214zv"></script>
-  <script src="mix.js?v=20261214zv"></script>
+  <script src="mix.js?v=20261216conste3"></script>
+  <script src="principal.js?v=20261216b"></script>
+  <script src="navidad-web.js?v=20261216marca"></script>
+  <script src="ui-pulido.js?v=20261216ui5"></script>
 </body>
 </html>

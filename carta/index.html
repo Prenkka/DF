@@ -15,7 +15,9 @@
   <meta property="og:description" content="Carta de De Floriana: platos para compartir, ensaladas, arroces, brasas y postres, con sus alérgenos.">
   <meta property="og:url" content="https://prenkka.github.io/floriana/Floriana/carta/">
   <meta property="og:image" content="https://prenkka.github.io/floriana/Floriana/images/portada.jpg">
-  <link rel="stylesheet" href="../estilo.css?v=20261214i2">
+  <link rel="stylesheet" href="../estilo.css?v=20261216marca">
+  <link rel="stylesheet" href="../navidad-web.css?v=20261216d">
+  <link rel="stylesheet" href="carta-nueva.css?v=20261216e">
 </head>
 <body class="pagina-carta">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -27,18 +29,15 @@
     <div class="cab-in">
       <a href="../" class="marca-logo con-evento" aria-label="De Floriana"><img src="../images/logo-blanco.png" alt="De Floriana"><span class="marca-evento" data-bind="eventos.nombre"></span></a>
       <nav class="nav" aria-label="Principal">
-        <a href="../" data-ui="inicio"></a>
-        <a href="../#lugar" data-ui="historia" data-show-if="secciones.historia"></a>
+        <a href="../#lugar" data-ui="inicio"></a>
         <a href="./" data-ui="carta" class="nav-activa" aria-current="page"></a>
-        <a href="../#contacto" data-ui="contacto"></a>
         <div class="nav-grupo">
           <a href="../eventos/" class="nav-eventos" data-bind="eventos.nombre" target="_blank" rel="noopener"></a>
           <button type="button" class="nav-sub-btn" aria-expanded="false" data-ui-label="abrirSubmenu" aria-label="Ver opciones de Eventos"><span aria-hidden="true"></span></button>
           <div class="nav-sub">
             <a href="../espacios/" data-ui="espacios"></a>
-            <a href="../eventos/#menus-eventos" data-ui="menusEventos" target="_blank" rel="noopener"></a>
+            <a href="../menus/" data-ui="menusEventos" target="_blank" rel="noopener"></a>
             <a href="../grandes-eventos/" data-ui="grandesEventos"></a>
-            <a href="../eventos/#colaboradores" data-ui="colaboradores" target="_blank" rel="noopener"></a>
           </div>
         </div>
         <a href="../reservas/" data-ui="reservasNav"></a>
@@ -61,12 +60,16 @@
       </div>
     </section>
 
+    <!-- 2026-12-16 · Carta anterior (lunas), guardada por si se quiere volver:
     <section class="carta carta-pagina">
       <div class="carta-grid">
         <aside class="lunas" data-lunas-col></aside>
         <div class="carta-lista" data-carta="lista" data-lunas data-leyenda data-huecos></div>
       </div>
     </section>
+    -->
+    <!-- 2026-12-16 · Carta nueva: la pinta carta-nueva.js con los platos de datos.js -->
+    <section class="cn" data-carta-nueva aria-label="Carta"></section>
   </main>
 
   <footer class="pie">
@@ -83,6 +86,7 @@
       <ul class="pie-redes">
         <li><a data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="ico ico-instagram"></i></a></li>
         <li><a data-link="facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="ico ico-facebook"></i></a></li>
+        <li><a data-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ico ico-whatsapp"></i></a></li>
       </ul>
     </div>
     <p><a href="../" class="pie-volver" data-ui="volverInicio"></a></p>
@@ -91,9 +95,12 @@
   </footer>
 
   <script>window.BASE = '../';</script>
-  <script src="../datos.js?v=20261214rs"></script>
+  <script src="../navidad-web.js?v=20261216marca"></script>
+  <script src="../datos.js?v=20261217h"></script>
   <script src="../core.js?v=20261214ct"></script>
   <script src="../extra.js?v=20261214x"></script>
   <script src="carta.js?v=20261214u"></script>
+  <script src="carta-nueva.js?v=20261216d"></script>
+  <script src="../pie-estrellas.js?v=1"></script>
 </body>
 </html>

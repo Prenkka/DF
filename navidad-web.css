@@ -1,0 +1,10 @@
+/* 2026-12-16 · Pueblo navideño de fondo en la cabecera de todas las páginas (ver navidad-web.js),
+   hasta el 7 de enero de 2027. Trazo dorado tenue sobre la pizarra de la barra; el relleno negro
+   del dibujo desaparece con el modo «screen», así solo se ven las líneas. */
+.cabecera .cab-pueblo { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.cabecera .cab-pueblo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%;
+  mix-blend-mode: screen; opacity: .1; }
+.cabecera .cab-in { position: relative; z-index: 1; }
+@media (max-width: 699px) {
+  .cabecera .cab-pueblo img { object-position: 30% 100%; opacity: .1; }
+}

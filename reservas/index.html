@@ -5,36 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14171a">
   <title>Reservas · De Floriana</title>
-  <meta name="description" content="Reserva tu mesa en De Floriana. De momento, las reservas se hacen por teléfono: 679 845 673.">
+  <meta name="description" content="Reserva tu mesa en De Floriana por teléfono (679 845 673 · 987 453 146) o por correo.">
   <link rel="icon" type="image/png" href="../images/favicon.png?v=2">
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png?v=2">
   <!-- Vista previa al compartir (WhatsApp, redes). Si la web cambia de dirección, actualiza og:url y og:image. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="De Floriana">
   <meta property="og:title" content="Reservas · De Floriana">
-  <meta property="og:description" content="Reserva tu mesa en De Floriana. De momento, las reservas se hacen por teléfono: 679 845 673.">
+  <meta property="og:description" content="Reserva tu mesa en De Floriana por teléfono (679 845 673 · 987 453 146) o por correo.">
   <meta property="og:url" content="https://prenkka.github.io/floriana/Floriana/reservas/">
   <meta property="og:image" content="https://prenkka.github.io/floriana/Floriana/images/portada.jpg">
-  <link rel="stylesheet" href="../estilo.css?v=20261214i2">
-  <link rel="stylesheet" href="../mix.css?v=20261214zv">
+  <link rel="stylesheet" href="../estilo.css?v=20261216marca">
+  <link rel="stylesheet" href="../navidad-web.css?v=20261216d">
+  <link rel="stylesheet" href="../mix.css?v=20261216sobria">
+  <link rel="stylesheet" href="../ui-pulido.css?v=20261216ui5">
 </head>
 <body>
   <header class="cabecera">
     <div class="cab-in">
       <a href="../" class="marca-logo con-evento" aria-label="De Floriana"><img src="../images/logo-blanco.png" alt="De Floriana"><span class="marca-evento" data-bind="eventos.nombre"></span></a>
       <nav class="nav" aria-label="Principal">
-        <a href="../" data-ui="inicio"></a>
-        <a href="../#lugar" data-ui="historia" data-show-if="secciones.historia"></a>
+        <a href="../#lugar" data-ui="inicio"></a>
         <a href="../carta/" data-ui="carta"></a>
-        <a href="../#contacto" data-ui="contacto"></a>
         <div class="nav-grupo">
-          <a href="../eventos/" class="nav-eventos" data-bind="eventos.nombre" target="_blank" rel="noopener"></a>
+          <a href="../eventos/" class="nav-eventos" data-bind="eventos.nombre"></a>
           <button type="button" class="nav-sub-btn" aria-expanded="false" data-ui-label="abrirSubmenu" aria-label="Ver opciones de Eventos"><span aria-hidden="true"></span></button>
           <div class="nav-sub">
             <a href="../espacios/" data-ui="espacios"></a>
-            <a href="../eventos/#menus-eventos" data-ui="menusEventos" target="_blank" rel="noopener"></a>
+            <a href="../menus/" data-ui="menusEventos"></a>
             <a href="../grandes-eventos/" data-ui="grandesEventos"></a>
-            <a href="../eventos/#colaboradores" data-ui="colaboradores" target="_blank" rel="noopener"></a>
           </div>
         </div>
         <a href="./" data-ui="reservasNav" class="nav-activa" aria-current="page"></a>
@@ -47,253 +46,61 @@
   </header>
 
   <main>
-    <section id="inicio" class="hero hero-peq">
+    <section id="inicio" class="hero hero-peq hero-espacios hero-menus">
+      <img class="hero-espacios-foto" src="../images/espacios/terraza-noche.jpg" alt="" fetchpriority="high"> <!-- 2026-12-16 · PULIDO UI: foto propia -->
       <div class="hojas" aria-hidden="true"></div>
       <div class="hero-in">
         <p class="hero-lema" data-bind="nombre"></p>
         <h1>Reservas</h1>
-        <p class="hero-intro">De momento, las reservas se hacen por teléfono.</p>
+        <p class="hero-intro">Llámanos o escríbenos y te guardamos mesa.</p>
       </div>
     </section>
 
-    <!-- MIX: pestaña de reservas. De momento la reserva es por teléfono;
-         el formulario queda preparado para la base de datos (envío en
-         reservas.js, RESERVAS_ENDPOINT) y en modo prueba, como secundario. -->
-    <section class="reservas">
+    <!-- 16-dic-2026 · Reservas = página sencilla con los datos de contacto (a petición del cliente).
+         Todo sale de datos.js (teléfonos, correos, dirección, horario). El formulario de reserva
+         online anterior está guardado en la copia del 16-dic (reservas.js sigue en la carpeta). -->
+    <section class="reservas res-sencilla">
       <div class="seccion-in res-in">
-        <p class="sobretitulo oscuro">Tu mesa</p>
-        <h2>Reserva por teléfono</h2>
-        <div class="res-telefono">
-          <p class="res-telefono-texto">De momento, las reservas se hacen por teléfono. Llámanos y te guardamos mesa:</p>
-          <a class="boton boton-lleno res-telefono-boton" href="tel:+34679845673">Llamar al 679 845 673</a>
-          <p class="res-telefono-otro">o al <a href="tel:+34987453146">987 453 146</a> · <a href="mailto:deflorianaeventos@gmail.com">deflorianaeventos@gmail.com</a></p>
+        <p class="sobretitulo oscuro">Contacto</p>
+        <h2>Reserva tu mesa</h2>
+        <p class="res-intro">Las reservas se hacen por teléfono, WhatsApp o correo. Te atendemos encantados.</p>
+        <p class="res-llamar"><a class="boton-carta" data-link="tel"><span class="bc-marco" aria-hidden="true"></span><span class="bc-texto">Llamar al <span data-bind="telefono"></span></span></a></p>
+
+        <ul class="res-datos">
+          <li>
+            <i class="ico ico-movil" aria-hidden="true"></i>
+            <h3>Teléfonos</h3>
+            <p><a data-link="tel" data-bind="telefono"></a> · móvil</p>
+            <p><a data-link="tel2" data-bind="telefono2"></a> · fijo</p>
+          </li>
+          <li>
+            <i class="ico ico-whatsapp" aria-hidden="true"></i>
+            <h3>WhatsApp</h3>
+            <p><a data-link="whatsapp" target="_blank" rel="noopener">Escríbenos</a> · <span data-bind="whatsapp"></span></p>
+          </li>
+          <li>
+            <i class="ico ico-email" aria-hidden="true"></i>
+            <h3>Correo</h3>
+            <p><a data-link="mail" data-bind="email"></a></p>
+          </li>
+          <li>
+            <i class="ico ico-email" aria-hidden="true"></i>
+            <h3>Eventos</h3>
+            <p><span data-bind="eventos.menus.contacto.nombre"></span>, <span data-bind="eventos.menus.contacto.cargo"></span></p>
+            <p><a data-link="mail2" data-bind="email2"></a></p>
+          </li>
+          <li>
+            <i class="ico ico-lugar" aria-hidden="true"></i>
+            <h3>Dónde estamos</h3>
+            <p><span data-bind="direccion"></span><br><span data-bind="ciudad"></span></p>
+            <p><a data-link="mapa" target="_blank" rel="noopener">Abrir en el mapa</a></p>
+          </li>
+        </ul>
+
+        <div class="res-horario">
+          <h3>Horario</h3>
+          <dl class="horas" data-horario></dl>
         </div>
-
-        <h3 class="res-proximamente">Reserva online, próximamente</h3>
-        <p class="res-intro">Estamos preparando la reserva desde la web. El formulario de abajo aún no está conectado con el restaurante y funciona solo en modo prueba, así que de momento no sirve para reservar: para asegurar tu mesa, llámanos al <a href="tel:+34679845673">679 845 673</a> o al <a href="tel:+34987453146">987 453 146</a>.</p>
-
-        <form id="form-reserva" class="res-form" novalidate>
-          <div class="res-errores" id="res-errores" role="alert" tabindex="-1" hidden></div>
-
-          <div class="res-grid">
-            <div class="res-campo">
-              <label for="res-nombre">Nombre *</label>
-              <input id="res-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="err-nombre">
-              <p class="res-error" id="err-nombre" hidden></p>
-            </div>
-            <div class="res-campo">
-              <label for="res-telefono">Teléfono *</label>
-              <input id="res-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="err-telefono">
-              <p class="res-error" id="err-telefono" hidden></p>
-            </div>
-            <div class="res-campo res-ancho">
-              <label for="res-email">Correo electrónico <span class="res-opcional">(opcional)</span></label>
-              <input id="res-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="err-email">
-              <p class="res-error" id="err-email" hidden></p>
-            </div>
-            <div class="res-campo">
-              <label for="res-fecha">Fecha *</label>
-              <input id="res-fecha" name="fecha" type="date" required aria-describedby="err-fecha">
-              <p class="res-error" id="err-fecha" hidden></p>
-            </div>
-            <div class="res-campo">
-              <label for="res-hora">Hora *</label>
-              <input id="res-hora" name="hora" type="time" step="900" required aria-describedby="err-hora">
-              <p class="res-error" id="err-hora" hidden></p>
-            </div>
-            <div class="res-campo">
-              <label for="res-comensales">Comensales *</label>
-              <input id="res-comensales" name="comensales" type="number" min="1" max="50" step="1" inputmode="numeric" required aria-describedby="err-comensales">
-              <p class="res-error" id="err-comensales" hidden></p>
-            </div>
-            <fieldset class="res-campo res-ancho res-grupo">
-              <legend>Zona preferida</legend>
-              <div class="res-opciones">
-                <label><input type="radio" name="zona" value="sin-preferencia" checked> Sin preferencia</label>
-                <label><input type="radio" name="zona" value="comedor"> Comedor</label>
-                <label><input type="radio" name="zona" value="jardin-terraza"> Jardín / terraza</label>
-              </div>
-            </fieldset>
-
-            <fieldset class="res-campo res-ancho res-grupo">
-              <legend>Alérgenos o intolerancias</legend>
-              <p class="res-ayuda">Si en la mesa hay alguna alergia o intolerancia, toca el alérgeno e indica cuántos comensales la tienen; así la cocina lo tiene en cuenta. No hace falta decir quién.</p>
-              <div class="res-alergenos" id="res-alergenos">
-                <div class="res-alergeno" data-alergeno="gluten">
-                  <button type="button" class="res-alergeno-tarjeta" aria-pressed="false" aria-label="Indicar comensales con alergia o intolerancia: Gluten">
-                    <svg class="res-alergeno-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42V16"/><path d="M24 16c-6 0-9-4-9-10 6 0 9 4 9 10Z"/><path d="M24 16c6 0 9-4 9-10-6 0-9 4-9 10Z"/><path d="M24 26c-6 0-9-4-9-10 6 0 9 4 9 10Z"/><path d="M24 26c6 0 9-4 9-10-6 0-9 4-9 10Z"/></svg>
-                    <span class="res-alergeno-nombre">Gluten</span>
-                  </button>
-                  <div class="res-contador" hidden>
-                    <button type="button" class="res-contador-btn" data-paso="-1" aria-label="Un comensal menos con Gluten">−</button>
-                    <output class="res-contador-num" aria-label="Comensales con Gluten">0</output>
-                    <button type="button" class="res-contador-btn" data-paso="1" aria-label="Un comensal más con Gluten">+</button>
-                  </div>
-                </div>
-                <div class="res-alergeno" data-alergeno="crustaceos">
-                  <button type="button" class="res-alergeno-tarjeta" aria-pressed="false" aria-label="Indicar comensales con alergia o intolerancia: Crustáceos">
-                    <svg class="res-alergeno-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 34c8 6 20 4 24-6-8-2-14 1-17 6"/><path d="M21 34c-3 3-7 4-11 3M27 36c-2 4-6 6-10 6"/><circle cx="34" cy="24" r="1.6"/><path d="M38 28c4-1 6-4 6-8-4 0-7 2-8 5"/></svg>
-                    <span class="res-alergeno-nombre">Crustáceos</span>
-                  </button>
-                  <div class="res-contador" hidden>
-                    <button type="button" class="res-contador-btn" data-paso="-1" aria-label="Un comensal menos con Crustáceos">−</button>
-                    <output class="res-contador-num" aria-label="Comensales con Crustáceos">0</output>
-                    <button type="button" class="res-contador-btn" data-paso="1" aria-label="Un comensal más con Crustáceos">+</button>
-                  </div>
-                </div>
-                <div class="res-alergeno" data-alergeno="huevos">
-                  <button type="button" class="res-alergeno-tarjeta" aria-pressed="false" aria-label="Indicar comensales con alergia o intolerancia: Huevos">
-                    <svg class="res-alergeno-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6c7 8 12 15 12 23a12 12 0 1 1-24 0c0-8 5-15 12-23Z"/><circle cx="24" cy="31" r="5"/></svg>
-                    <span class="res-alergeno-nombre">Huevos</span>
-                  </button>
-                  <div class="res-contador" hidden>
-                    <button type="button" class="res-contador-btn" data-paso="-1" aria-label="Un comensal menos con Huevos">−</button>
-                    <output class="res-contador-num" aria-label="Comensales con Huevos">0</output>
-                    <button type="button" class="res-contador-btn" data-paso="1" aria-label="Un comensal más con Huevos">+</button>
-                  </div>
-                </div>
-                <div class="res-alergeno" data-alergeno="pescado">
-                  <button type="button" class="res-alergeno-tarjeta" aria-pressed="false" aria-label="Indicar comensales con alergia o intolerancia: Pescado">
-                    <svg class="res-alergeno-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 24c6-8 13-12 20-12 7 0 12 5 16 12-4 7-9 12-16 12-7 0-14-4-20-12Z"/><circle cx="34" cy="21" r="1.6"/><path d="M14 18c3 4 3 8 0 12"/></svg>
-                    <span class="res-alergeno-nombre">Pescado</span>
-                  </button>
-                  <div class="res-contador" hidden>
-                    <button type="button" class="res-contador-btn" data-paso="-1" aria-label="Un comensal menos con Pescado">−</button>
-                    <output class="res-contador-num" aria-label="Comensales con Pescado">0</output>
-                    <button type="button" class="res-contador-btn" data-paso="1" aria-label="Un comensal más con Pescado">+</button>
-                  </div>
-                </div>
-                <div class="res-alergeno" data-alergeno="cacahuetes">
-                  <button type="button" class="res-alergeno-tarjeta" aria-pressed="false" aria-label="Indicar comensales con alergia o intolerancia: Cacahuetes">
-                    <svg class="res-alergeno-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8c6-2 12 3 11 9-.6 4-4 6-4 10s3 6 2 10c-1 5-8 7-12 3S10 29 12 24c1-3 0-5-1-8C9 11 12 9 18 8Z"/><circle cx="19" cy="17" r="1"/><circle cx="23" cy="31" r="1"/><circle cx="17" cy="27" r="1"/></svg>
-                    <span class="res-alergeno-nombre">Cacahuetes</span>
-                  </button>
-                  <div class="res-contador" hidden>
-                    <button type="button" class="res-contador-btn" data-paso="-1" aria-label="Un comensal menos con Cacahuetes">−</button>
-                    <output class="res-contador-num" aria-label="Comensales con Cacahuetes">0</output>
-                    <button type="button" class="res-contador-btn" data-paso="1" aria-label="Un comensal más con Cacahuetes">+</button>
-                  </div>
-                </div>
-                <div class="res-alergeno" data-alergeno="soja">
-                  <button type="button" class="res-alergeno-tarjeta" aria-pressed="false" aria-label="Indicar comensales con alergia o intolerancia: Soja">
-                    <svg class="res-alergeno-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 40C10 24 20 10 38 8c1 17-9 29-26 32Z"/><circle cx="20" cy="30" r="4"/><circle cx="28" cy="21" r="4"/></svg>
-                    <span class="res-alergeno-nombre">Soja</span>
-                  </button>
-                  <div class="res-contador" hidden>
-                    <button type="button" class="res-contador-btn" data-paso="-1" aria-label="Un comensal menos con Soja">−</button>
-                    <output class="res-contador-num" aria-label="Comensales con Soja">0</output>
-                    <button type="button" class="res-contador-btn" data-paso="1" aria-label="Un comensal más con Soja">+</button>
-                  </div>
-                </div>
-                <div class="res-alergeno" data-alergeno="lacteos">
-                  <button type="button" class="res-alergeno-tarjeta" aria-pressed="false" aria-label="Indicar comensales con alergia o intolerancia: Lácteos">
-                    <svg class="res-alergeno-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 8h10M20 8v6l-3 6v20h14V20l-3-6V8"/><path d="M17 28h14"/></svg>
-                    <span class="res-alergeno-nombre">Lácteos</span>
-                  </button>
-                  <div class="res-contador" hidden>
-                    <button type="button" class="res-contador-btn" data-paso="-1" aria-label="Un comensal menos con Lácteos">−</button>
-                    <output class="res-contador-num" aria-label="Comensales con Lácteos">0</output>
-                    <button type="button" class="res-contador-btn" data-paso="1" aria-label="Un comensal más con Lácteos">+</button>
-                  </div>
-                </div>
-                <div class="res-alergeno" data-alergeno="frutos-secos">
-                  <button type="button" class="res-alergeno-tarjeta" aria-pressed="false" aria-label="Indicar comensales con alergia o intolerancia: Frutos secos">
-                    <svg class="res-alergeno-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 14c8 0 13 6 13 14 0 9-6 14-13 14S11 37 11 28c0-8 5-14 13-14Z"/><path d="M24 14c0-4 3-7 8-8 0 5-3 8-8 8Z"/><path d="M18 24c3 3 9 3 12 0"/></svg>
-                    <span class="res-alergeno-nombre">Frutos secos</span>
-                  </button>
-                  <div class="res-contador" hidden>
-                    <button type="button" class="res-contador-btn" data-paso="-1" aria-label="Un comensal menos con Frutos secos">−</button>
-                    <output class="res-contador-num" aria-label="Comensales con Frutos secos">0</output>
-                    <button type="button" class="res-contador-btn" data-paso="1" aria-label="Un comensal más con Frutos secos">+</button>
-                  </div>
-                </div>
-                <div class="res-alergeno" data-alergeno="apio">
-                  <button type="button" class="res-alergeno-tarjeta" aria-pressed="false" aria-label="Indicar comensales con alergia o intolerancia: Apio">
-                    <svg class="res-alergeno-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 42V20M26 42V16M34 42V22"/><path d="M18 20c-6-1-9-5-9-11 6 1 9 5 9 11ZM26 16c-5-3-6-8-4-13 5 3 6 8 4 13ZM34 22c5-2 7-6 6-12-5 2-7 6-6 12Z"/></svg>
-                    <span class="res-alergeno-nombre">Apio</span>
-                  </button>
-                  <div class="res-contador" hidden>
-                    <button type="button" class="res-contador-btn" data-paso="-1" aria-label="Un comensal menos con Apio">−</button>
-                    <output class="res-contador-num" aria-label="Comensales con Apio">0</output>
-                    <button type="button" class="res-contador-btn" data-paso="1" aria-label="Un comensal más con Apio">+</button>
-                  </div>
-                </div>
-                <div class="res-alergeno" data-alergeno="mostaza">
-                  <button type="button" class="res-alergeno-tarjeta" aria-pressed="false" aria-label="Indicar comensales con alergia o intolerancia: Mostaza">
-                    <svg class="res-alergeno-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 16h14l2 26H15Z"/><path d="M19 16c0-5 3-8 5-8s5 3 5 8"/><path d="M20 27h8M20 33h8"/></svg>
-                    <span class="res-alergeno-nombre">Mostaza</span>
-                  </button>
-                  <div class="res-contador" hidden>
-                    <button type="button" class="res-contador-btn" data-paso="-1" aria-label="Un comensal menos con Mostaza">−</button>
-                    <output class="res-contador-num" aria-label="Comensales con Mostaza">0</output>
-                    <button type="button" class="res-contador-btn" data-paso="1" aria-label="Un comensal más con Mostaza">+</button>
-                  </div>
-                </div>
-                <div class="res-alergeno" data-alergeno="sesamo">
-                  <button type="button" class="res-alergeno-tarjeta" aria-pressed="false" aria-label="Indicar comensales con alergia o intolerancia: Sésamo">
-                    <svg class="res-alergeno-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="17" cy="16" rx="4" ry="7" transform="rotate(-24 17 16)"/><ellipse cx="31" cy="15" rx="4" ry="7" transform="rotate(20 31 15)"/><ellipse cx="24" cy="31" rx="4" ry="7"/></svg>
-                    <span class="res-alergeno-nombre">Sésamo</span>
-                  </button>
-                  <div class="res-contador" hidden>
-                    <button type="button" class="res-contador-btn" data-paso="-1" aria-label="Un comensal menos con Sésamo">−</button>
-                    <output class="res-contador-num" aria-label="Comensales con Sésamo">0</output>
-                    <button type="button" class="res-contador-btn" data-paso="1" aria-label="Un comensal más con Sésamo">+</button>
-                  </div>
-                </div>
-                <div class="res-alergeno" data-alergeno="sulfitos">
-                  <button type="button" class="res-alergeno-tarjeta" aria-pressed="false" aria-label="Indicar comensales con alergia o intolerancia: Sulfitos">
-                    <svg class="res-alergeno-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 14v28M14 42h20"/><path d="M14 8h20c0 10-4 16-10 16S14 18 14 8Z"/><path d="M14 15h20"/></svg>
-                    <span class="res-alergeno-nombre">Sulfitos</span>
-                  </button>
-                  <div class="res-contador" hidden>
-                    <button type="button" class="res-contador-btn" data-paso="-1" aria-label="Un comensal menos con Sulfitos">−</button>
-                    <output class="res-contador-num" aria-label="Comensales con Sulfitos">0</output>
-                    <button type="button" class="res-contador-btn" data-paso="1" aria-label="Un comensal más con Sulfitos">+</button>
-                  </div>
-                </div>
-                <div class="res-alergeno" data-alergeno="altramuces">
-                  <button type="button" class="res-alergeno-tarjeta" aria-pressed="false" aria-label="Indicar comensales con alergia o intolerancia: Altramuces">
-                    <svg class="res-alergeno-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42V24"/><circle cx="24" cy="10" r="5"/><circle cx="15" cy="17" r="5"/><circle cx="33" cy="17" r="5"/><path d="M24 32c-7 0-11-3-13-9 7 0 11 3 13 9ZM24 36c7 0 11-3 13-9-7 0-11 3-13 9Z"/></svg>
-                    <span class="res-alergeno-nombre">Altramuces</span>
-                  </button>
-                  <div class="res-contador" hidden>
-                    <button type="button" class="res-contador-btn" data-paso="-1" aria-label="Un comensal menos con Altramuces">−</button>
-                    <output class="res-contador-num" aria-label="Comensales con Altramuces">0</output>
-                    <button type="button" class="res-contador-btn" data-paso="1" aria-label="Un comensal más con Altramuces">+</button>
-                  </div>
-                </div>
-                <div class="res-alergeno" data-alergeno="moluscos">
-                  <button type="button" class="res-alergeno-tarjeta" aria-pressed="false" aria-label="Indicar comensales con alergia o intolerancia: Moluscos">
-                    <svg class="res-alergeno-icono" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 36a16 16 0 0 1 32 0Z"/><path d="M24 20v16M15 24l4 12M33 24l-4 12"/><path d="M6 42h36"/></svg>
-                    <span class="res-alergeno-nombre">Moluscos</span>
-                  </button>
-                  <div class="res-contador" hidden>
-                    <button type="button" class="res-contador-btn" data-paso="-1" aria-label="Un comensal menos con Moluscos">−</button>
-                    <output class="res-contador-num" aria-label="Comensales con Moluscos">0</output>
-                    <button type="button" class="res-contador-btn" data-paso="1" aria-label="Un comensal más con Moluscos">+</button>
-                  </div>
-                </div>
-              </div>
-              <p class="res-error" id="err-alergenos" hidden></p>
-              <label class="res-otros" for="res-alergenos-otros">Otros</label>
-              <input id="res-alergenos-otros" name="alergenosOtros" type="text" placeholder="Otra alergia o intolerancia (indica también cuántos comensales)">
-            </fieldset>
-
-            <div class="res-campo res-ancho">
-              <label for="res-observaciones">Observaciones <span class="res-opcional">(opcional)</span></label>
-              <textarea id="res-observaciones" name="observaciones" rows="3" placeholder="Ocasión especial, trona, accesibilidad, mesa tranquila…"></textarea>
-            </div>
-
-            <div class="res-campo res-ancho res-consentimiento">
-              <label><input id="res-consentimiento" name="consentimiento" type="checkbox" required aria-describedby="err-consentimiento">
-              Acepto que el restaurante use estos datos solo para gestionar mi reserva. *</label>
-              <p class="res-error" id="err-consentimiento" hidden></p>
-            </div>
-          </div>
-
-          <button type="submit" class="boton boton-lleno res-enviar" id="res-enviar">Solicitar reserva</button>
-          <p class="res-estado" id="res-estado" role="status" aria-live="polite" hidden></p>
-        </form>
       </div>
     </section>
   </main>
@@ -312,18 +119,23 @@
       <ul class="pie-redes">
         <li><a data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="ico ico-instagram"></i></a></li>
         <li><a data-link="facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="ico ico-facebook"></i></a></li>
+        <li><a data-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ico ico-whatsapp"></i></a></li>
       </ul>
     </div>
     <p><a href="../" class="pie-volver" data-ui="volver"></a></p>
     <p>© <span data-year></span> · <span data-ui="derechos"></span></p>
     <p class="pie-res"><a class="pie-restoratec" href="https://restoratec.com" target="_blank" rel="noopener" aria-label="Restoratec (abre su web)"><img src="../images/restoratec-logo.svg" alt="" width="40" height="40"><span>RESTORATEC</span></a></p>
   </footer>
+  <a class="llamar-flotante" data-link="tel" aria-label="Llamar para reservar">Llamar</a>
 
   <script>window.BASE = '../';</script>
-  <script src="../datos.js?v=20261214rs"></script>
+  <script src="../navidad-web.js?v=20261216marca"></script>
+  <script src="../datos.js?v=20261217h"></script>
   <script src="../core.js?v=20261214ct"></script>
   <script src="../extra.js?v=20261214x"></script>
-  <script src="../mix.js?v=20261214zv"></script>
-  <script src="reservas.js?v=20261214u"></script>
+  <script src="../mix.js?v=20261216marca"></script>
+  <script src="../pie-estrellas.js?v=1"></script>
+  <script src="../ingles.js?v=20261216en"></script>
+  <script src="../ui-pulido.js?v=20261216ui5"></script>
 </body>
 </html>

@@ -1,0 +1,190 @@
+/* 2026-12-16 · Carta nueva: intuitiva, sencilla y elegante (carta-nueva.js).
+   Une la carta de los círculos con la lista: los apartados son círculos y, al tocar uno, de él
+   salen sus platos, cada uno con su foto redonda. Papel claro, una columna de lectura,
+   letra DejaVu Serif, precios en castaña y adornos en erizo. Medidas del SISTEMA ÁUREO. */
+
+/* ---------- Cabecera de la sección: «Carta» ---------- */
+.pagina-carta .hero.cn-hero { place-items: center; text-align: center; }
+.pagina-carta .hero.cn-hero::after { inset: var(--e2); border-color: rgba(227, 192, 124, .5); }
+.pagina-carta .hero.cn-hero .hero-in { width: 100%; max-width: 42rem; margin: 0 auto; padding: var(--e4) var(--e2); text-align: center; justify-self: center; }
+.pagina-carta .hero.cn-hero .hero-in > * { margin-left: auto; margin-right: auto; }
+.pagina-carta .hero.cn-hero .hero-lema { margin: 0; font: 400 var(--t-s)/1.618 var(--serif); font-style: normal;
+  letter-spacing: .382em; text-transform: uppercase; color: var(--miel); }
+.pagina-carta .hero.cn-hero h1 { margin: var(--e0) 0 0; font-size: clamp(var(--t-3xl), 9vw, var(--t-5xl)); letter-spacing: .236em;
+  padding-left: .236em; line-height: 1.236; white-space: nowrap; }
+.cn-hero-orn { display: flex; align-items: center; justify-content: center; gap: var(--e0); margin: var(--e0) auto var(--e1); color: var(--miel); }
+.cn-hero-orn i { display: block; width: var(--e4); height: 1px; background: linear-gradient(90deg, transparent, rgba(227, 192, 124, .8)); }
+.cn-hero-orn i:last-child { transform: scaleX(-1); }
+.cn-hero-orn span { font-size: var(--t-s); }
+.pagina-carta .hero.cn-hero .hero-intro { margin: 0; font-style: italic; font-size: var(--t-l); color: var(--crema); }
+.cn-hero-datos { margin: var(--e2) 0 0; font: 400 var(--t-s)/1.618 'DejaVu Serif Condensed', var(--serif); letter-spacing: .236em;
+  text-transform: uppercase; color: rgba(242, 230, 208, .78); white-space: pre-wrap; }
+
+.cn { background: var(--papel); color: var(--tinta); }
+
+/* ---------- Círculos de apartados ---------- */
+.cn-circulos-caja { max-width: 68rem; margin: 0 auto; padding: var(--e3) var(--e2) var(--e2); text-align: center; }
+.cn-elige { margin: 0 0 var(--e2); font: 400 var(--t-s)/1.618 var(--serif); letter-spacing: .382em; text-transform: uppercase; color: var(--castana); }
+.cn-circulos { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e1) var(--e2); }
+.cn-circulo { --d: 9.5rem; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-1);
+  width: var(--d); height: var(--d); padding: var(--e1); border-radius: 50%; border: 1px solid var(--linea); cursor: pointer;
+  background: radial-gradient(circle at 50% 35%, var(--papel), var(--crema)); color: var(--tinta);
+  box-shadow: 0 var(--e0) var(--e2) calc(var(--e0) * -1) rgba(47, 32, 22, .25);
+  transition: transform .618s cubic-bezier(.2, .8, .2, 1), border-color .382s ease, box-shadow .618s ease; }
+.cn-circulo:nth-child(even) { transform: translateY(var(--e2)); }
+.cn-circulo:hover { border-color: var(--erizo); }
+.cn-circulo.activa { border-color: var(--erizo); box-shadow: 0 0 0 4px var(--papel), 0 0 0 5px rgba(185, 130, 47, .55), 0 var(--e1) var(--e3) calc(var(--e0) * -1) rgba(47, 32, 22, .32); }
+.cn-circulo:focus-visible { outline: 1px solid var(--castana); outline-offset: 4px; }
+.cn-circulo-nombre { font: 400 var(--t-m)/1.236 var(--serif); }
+.cn-circulo-n { font: 400 var(--t-s)/1.382 'DejaVu Serif Condensed', var(--serif); letter-spacing: .236em; text-transform: uppercase; color: var(--castana); }
+.cn-circulo-mas { font-size: var(--t-l); line-height: 1; color: var(--erizo); }
+
+/* ---------- Barra fija con el apartado que se está viendo ---------- */
+.cn-nav { position: sticky; top: var(--cn-cab, 0px); z-index: 20; margin-top: var(--e3); background: rgba(248, 238, 220, .96);
+  backdrop-filter: blur(6px); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); overflow-x: auto; scrollbar-width: none; }
+.cn-nav::-webkit-scrollbar { display: none; }
+.cn-nav-in { display: flex; justify-content: center; gap: var(--e0); width: max-content; min-width: 100%; margin: 0 auto; padding: var(--e0) var(--e2); }
+.cn-chip { flex: none; padding: var(--e-1) var(--e1); border: 1px solid transparent; border-radius: 999px; background: none; cursor: pointer;
+  font: 400 var(--t-s)/1.618 'DejaVu Serif Condensed', var(--serif); letter-spacing: .146em; text-transform: uppercase;
+  color: var(--suave); transition: color .382s ease, border-color .382s ease, background .382s ease; white-space: nowrap; }
+.cn-chip:hover { color: var(--castana); }
+.cn-chip.activa { color: var(--castana); border-color: var(--erizo); background: rgba(185, 130, 47, .08); }
+.cn-chip:focus-visible { outline: 1px solid var(--castana); outline-offset: 2px; }
+
+.cn-in { max-width: 42rem; margin: 0 auto; padding: var(--e3) var(--e2) var(--e4); }
+
+/* ---------- Alérgenos: un desplegable discreto ---------- */
+.cn-filtro { margin: 0 0 var(--e3); border: 1px solid var(--linea); background: var(--crema); }
+.cn-filtro summary { display: flex; align-items: center; justify-content: center; gap: var(--e0); cursor: pointer; list-style: none;
+  padding: var(--e0) var(--e1); font: 400 var(--t-s)/1.618 var(--serif); letter-spacing: .236em; text-transform: uppercase; color: var(--castana); }
+.cn-filtro summary::-webkit-details-marker { display: none; }
+.cn-filtro summary::after { content: ""; width: .5em; height: .5em; border: solid currentColor; border-width: 0 1px 1px 0;
+  transform: translateY(-.15em) rotate(45deg); transition: transform .382s ease; }
+.cn-filtro[open] summary::after { transform: translateY(.1em) rotate(-135deg); }
+.cn-filtro-n { min-width: 1.618em; padding: 0 .382em; border-radius: 999px; background: var(--castana); color: var(--papel); letter-spacing: 0; text-align: center; }
+.cn-filtro-panel { padding: 0 var(--e2) var(--e2); border-top: 1px solid var(--linea); }
+.cn-filtro-ayuda { margin: var(--e1) 0; text-align: center; font-style: italic; font-size: var(--t-s); color: var(--suave); }
+.cn-filtro-lista { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-1); margin: 0; padding: 0; list-style: none; }
+.cn-alg { display: inline-flex; align-items: center; gap: var(--e-1); padding: var(--e-1) var(--e0); border: 1px solid var(--linea);
+  border-radius: 999px; background: var(--papel); color: var(--tinta); font: 400 var(--t-s)/1.618 var(--serif); cursor: pointer;
+  transition: background .382s ease, color .382s ease, border-color .382s ease; }
+.cn-alg:hover { border-color: var(--erizo); }
+.cn-alg[aria-pressed="true"] { background: var(--castana); border-color: var(--castana); color: var(--papel); }
+.cn-filtro-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--e0) var(--e1); margin: var(--e1) 0 0; font-size: var(--t-s); color: var(--castana); }
+.cn-quitar { background: none; border: 0; padding: 0; font: inherit; color: var(--suave); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* ---------- El apartado abierto ---------- */
+.cn-cat { scroll-margin-top: calc(var(--cn-cab, 0px) + 4.2rem); }
+.cn-cat-cab { text-align: center; margin-bottom: var(--e2); }
+.cn-num { margin: 0 0 var(--e-1); font: 400 var(--t-s)/1.618 var(--serif); letter-spacing: .382em; color: var(--castana); }
+.cn-cat-cab h2 { font-size: clamp(var(--t-xl), 4vw, var(--t-2xl)); line-height: 1.236; color: var(--tinta); }
+.cn-cat-cab h2::after { content: ""; display: block; width: var(--raya); height: 1px; margin: var(--e1) auto 0; background: var(--erizo); }
+
+.cn-platos { margin: 0; padding: 0; list-style: none; }
+.cn-plato { display: grid; grid-template-columns: 4.236rem 1fr; gap: var(--e1); align-items: start;
+  padding: var(--e1) 0; border-bottom: 1px solid rgba(226, 207, 174, .7); }
+.cn-plato:last-child { border-bottom: 0; }
+
+/* Foto redonda (o círculo con ✦ hasta que haya foto) */
+.cn-foto { position: relative; display: grid; place-items: center; width: 4.236rem; height: 4.236rem; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, var(--papel), var(--crema)); border: 1px solid var(--linea);
+  box-shadow: 0 var(--e-1) var(--e1) calc(var(--e-1) * -1) rgba(47, 32, 22, .3); }
+.cn-foto.es-vacio { border-style: dashed; border-color: rgba(185, 130, 47, .45); box-shadow: none; }
+.cn-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cn-foto-estrella { color: var(--erizo); font-size: var(--t-s); }
+
+/* Al abrir un apartado, sus platos salen uno a uno desde arriba (el círculo) */
+@keyframes cnSale { from { opacity: 0; transform: translateY(calc(var(--e3) * -1)) scale(.618); } to { opacity: 1; transform: none; } }
+@keyframes cnCabSale { from { opacity: 0; transform: scale(.786); } to { opacity: 1; transform: none; } }
+.cn-cat.sale .cn-cat-cab { animation: cnCabSale .618s cubic-bezier(.2, .8, .2, 1) both; }
+.cn-cat.sale .cn-plato { animation: cnSale .618s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.12s + var(--j, 0) * .07s); }
+.cn-cat.sale .cn-foto { animation: cnCabSale .618s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.2s + var(--j, 0) * .07s); }
+
+.cn-info { min-width: 0; }
+.cn-linea { display: flex; align-items: baseline; gap: var(--e0); }
+.cn-nombre { margin: 0; font: 400 var(--t-m)/1.382 var(--serif); color: var(--tinta); }
+.cn-puntos { flex: 1; min-width: var(--e2); border-bottom: 1px dotted rgba(122, 82, 48, .45); transform: translateY(-.25em); }
+.cn-precio { flex: none; white-space: nowrap; font: 400 var(--t-m)/1.382 var(--serif); color: var(--castana); }
+.cn-estrella { color: var(--erizo); margin-right: .382em; font-size: .786em; }
+.cn-desc { margin: var(--e-1) 0 0; font: italic 400 var(--t-s)/1.618 var(--serif); color: var(--suave); }
+.cn-algs { display: flex; flex-wrap: wrap; gap: var(--e-1); margin: var(--e-1) 0 0; }
+.cn-ico { display: inline-flex; width: 1.15rem; height: 1.15rem; color: rgba(122, 82, 48, .62); --ico-bg: var(--papel); }
+.cn-ico svg { width: 100%; height: 100%; }
+.cn-alg .cn-ico { width: 1rem; height: 1rem; color: currentColor; }
+
+/* Platos con algo que has marcado: se apagan y lo dicen */
+.cn-choca .cn-linea, .cn-choca .cn-desc, .cn-choca .cn-foto { opacity: .382; }
+.cn-ico-choca { color: var(--castana); }
+.cn-contiene { margin: var(--e-1) 0 0; font-size: var(--t-s); color: var(--castana); }
+.cn-contiene::before { content: "✕ "; }
+
+.cn-siguiente { display: block; margin: var(--e2) auto 0; padding: var(--e0) var(--e2); background: none; border: 1px solid var(--erizo);
+  color: var(--castana); font: 400 var(--t-s)/1.618 var(--serif); letter-spacing: .236em; text-transform: uppercase; cursor: pointer;
+  transition: background .382s ease, color .382s ease; }
+.cn-siguiente:hover, .cn-siguiente:focus-visible { background: var(--erizo); color: var(--papel); }
+
+/* Pie de la carta */
+.cn-pie { margin-top: var(--e4); padding-top: var(--e2); border-top: 1px solid var(--linea); text-align: center; }
+.cn-leyenda { margin: 0 0 var(--e0); font-size: var(--t-s); letter-spacing: .118em; color: var(--castana); }
+.cn-aviso { margin: 0 auto; max-width: 32rem; font: italic 400 var(--t-s)/1.618 var(--serif); color: var(--suave); }
+
+@media (max-width: 699px) {
+  .pagina-carta .hero.cn-hero::after { inset: var(--e1); }
+  .pagina-carta .hero.cn-hero .hero-in { padding: var(--e3) var(--e2); }
+  .cn-hero-orn i { width: var(--e3); }
+  .cn-circulos-caja { padding: var(--e2) var(--e1) var(--e1); }
+  .cn-circulos { gap: var(--e0); }
+  .cn-circulo { --d: 6.854rem; padding: var(--e0); }
+  .cn-circulo:nth-child(even) { transform: none; }
+  .cn-circulo-nombre { font-size: var(--t-s); }
+  .cn-circulo-n { letter-spacing: .118em; }
+  .cn-circulo-mas { font-size: var(--t-m); }
+  .cn-nav { margin-top: var(--e2); }
+  .cn-nav-in { justify-content: flex-start; padding: var(--e0) var(--e1); }
+  .cn-in { padding: var(--e2) var(--e1) var(--e3); }
+  .cn-plato { grid-template-columns: 3.236rem 1fr; gap: var(--e0); }
+  .cn-foto { width: 3.236rem; height: 3.236rem; }
+  .cn-filtro-panel { padding: 0 var(--e1) var(--e1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cn-chip, .cn-alg, .cn-circulo, .cn-siguiente, .cn-filtro summary::after { transition: none; }
+  .cn-cat.sale .cn-cat-cab, .cn-cat.sale .cn-plato, .cn-cat.sale .cn-foto { animation: none; }
+}
+
+/* ===== 2026-12-16 (2) · Más color y círculos en panal =====
+   Cada apartado lleva un color de la paleta de la marca (carta-nueva.js › COLORES, de claro a oscuro):
+   --c fondo del círculo, --ct su letra, --ca acento del apartado abierto sobre papel.
+   Los círculos se colocan en panal: filas que se alternan (4 y 3; en el móvil 2, 3 y 2) y que
+   encajan unas en otras como las celdas de un panal (desplazamiento vertical = 0,866 · paso). */
+.cn-circulos-caja { position: relative; background:
+  radial-gradient(ellipse 60% 70% at 50% 55%, rgba(226, 207, 174, .55), transparent 70%); }
+.cn-circulos { --d: 9.5rem; --g: var(--e1); display: flex; flex-direction: column; align-items: center; gap: 0; }
+.cn-fila { display: flex; justify-content: center; gap: var(--g); }
+.cn-fila + .cn-fila { margin-top: calc((var(--d) + var(--g)) * .866 - var(--d)); }
+.cn-circulo, .cn-circulo:nth-child(even) { transform: none; }
+.cn-circulo { --d: inherit; width: var(--d); height: var(--d); border: 0; color: var(--ct);
+  background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--c) 78%, #fff), var(--c) 68%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 var(--e0) var(--e2) calc(var(--e0) * -1) rgba(32, 23, 15, .45); }
+.cn-circulo::after { content: ""; position: absolute; inset: var(--e-1); border-radius: 50%; border: 1px solid currentColor; opacity: .28; pointer-events: none; }
+.cn-circulo:hover { transform: translateY(calc(var(--e-1) * -1)); }
+.cn-circulo.activa { transform: scale(1.04); box-shadow: 0 0 0 4px var(--papel), 0 0 0 5px var(--c), 0 var(--e1) var(--e3) calc(var(--e0) * -1) rgba(32, 23, 15, .5); }
+.cn-circulo-n { color: inherit; opacity: .82; }
+.cn-circulo-mas { color: inherit; opacity: .9; }
+
+/* El apartado abierto toma el color de su círculo */
+.cn-chip.activa { color: var(--ca); border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+.cn-num { color: var(--ca); }
+.cn-num::before { content: ""; display: block; width: var(--e0); height: var(--e0); margin: 0 auto var(--e0); border-radius: 50%; background: var(--c);
+  box-shadow: 0 0 0 3px var(--papel), 0 0 0 4px var(--c); }
+.cn-cat-cab h2::after { background: var(--c); height: 2px; }
+.cn-foto { background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--c) 18%, var(--papel)), color-mix(in srgb, var(--c) 34%, var(--papel))); }
+.cn-foto.es-vacio { border-color: color-mix(in srgb, var(--c) 70%, var(--castana)); }
+.cn-foto-estrella, .cn-cat .cn-estrella { color: var(--ca); }
+.cn-precio { color: var(--ca); }
+.cn-siguiente { border-color: var(--c); color: var(--ca); }
+.cn-siguiente:hover, .cn-siguiente:focus-visible { background: var(--c); color: var(--papel); }
+
+@media (max-width: 699px) {
+  .cn-circulos { --d: 6.854rem; --g: var(--e0); }
+  .cn-circulo:hover { transform: none; }
+}

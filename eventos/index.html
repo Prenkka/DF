@@ -15,8 +15,10 @@
   <meta property="og:description" content="Bodas, celebraciones y comidas de empresa en De Floriana: jardín amplio, chiringuito para barras libres y cocina de eventos.">
   <meta property="og:url" content="https://prenkka.github.io/floriana/Floriana/eventos/">
   <meta property="og:image" content="https://prenkka.github.io/floriana/Floriana/images/portada.jpg">
-  <link rel="stylesheet" href="../estilo.css?v=20261214i2">
-  <link rel="stylesheet" href="../mix.css?v=20261214zv">
+  <link rel="stylesheet" href="../estilo.css?v=20261216marca">
+  <link rel="stylesheet" href="../navidad-web.css?v=20261216d">
+  <link rel="stylesheet" href="../mix.css?v=20261216sobria">
+  <link rel="stylesheet" href="../ui-pulido.css?v=20261216ui5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -28,18 +30,15 @@
     <div class="cab-in">
       <a href="../" class="marca-logo con-evento" aria-label="De Floriana"><img src="../images/logo-blanco.png" alt="De Floriana"><span class="marca-evento" data-bind="eventos.nombre"></span></a>
       <nav class="nav" aria-label="Principal">
-        <a href="../" data-ui="inicio"></a>
-        <a href="../#lugar" data-ui="historia" data-show-if="secciones.historia"></a>
+        <a href="../#lugar" data-ui="inicio"></a>
         <a href="../carta/" data-ui="carta"></a>
-        <a href="#consulta" data-ui="contacto"></a>
         <div class="nav-grupo nav-grupo-activo">
           <a href="./" class="nav-eventos nav-activa" data-bind="eventos.nombre" aria-current="page"></a>
           <button type="button" class="nav-sub-btn" aria-expanded="false" data-ui-label="abrirSubmenu" aria-label="Ver opciones de Eventos"><span aria-hidden="true"></span></button>
           <div class="nav-sub">
             <a href="../espacios/" data-ui="espacios"></a>
-            <a href="#menus-eventos" data-ui="menusEventos"></a>
+            <a href="../menus/" data-ui="menusEventos"></a>
             <a href="../grandes-eventos/" data-ui="grandesEventos"></a>
-            <a href="#colaboradores" data-ui="colaboradores"></a>
           </div>
         </div>
         <a href="../reservas/" data-ui="reservasNav"></a>
@@ -57,27 +56,16 @@
     <section id="apartados" class="diag-cab" aria-label="Apartados de eventos">
       <h1 class="solo-lector" data-bind="eventos.nombre">Eventos</h1>
       <nav class="diag-fila">
-        <a class="diag-panel" href="#celebraciones"><span class="diag-foto"><img src="../images/eventos-cabecera/eventos.jpg" alt="" loading="eager" decoding="async"></span><span class="diag-texto"><span class="diag-sobre">Celebraciones</span><span class="diag-titulo">Eventos</span><span class="diag-sub">Comidas, cumpleaños y reuniones</span></span></a>
-        <a class="diag-panel" href="#menus-eventos"><span class="diag-foto"><img src="../images/eventos-cabecera/menus.jpg" alt="" loading="eager" decoding="async"></span><span class="diag-texto"><span class="diag-sobre">Para compartir</span><span class="diag-titulo">Menús</span><span class="diag-sub">Cinco menús para elegir</span></span></a>
+        <a class="diag-panel" href="../espacios/"><span class="diag-foto"><img src="../images/espacios/cabecera-espacios.jpg?v=2" alt="" loading="eager" decoding="async"></span><span class="diag-texto"><span class="diag-sobre">Nuestro lugar</span><span class="diag-titulo">Espacios</span><span class="diag-sub">Jardín, salones y terraza</span></span></a>
+        <a class="diag-panel" href="../menus/"><span class="diag-foto"><img src="../images/eventos-cabecera/menus.jpg" alt="" loading="eager" decoding="async"></span><span class="diag-texto"><span class="diag-sobre">Para compartir</span><span class="diag-titulo">Menús</span><span class="diag-sub">Cinco menús para elegir</span></span></a>
         <a class="diag-panel" href="../grandes-eventos/"><span class="diag-foto"><img src="../images/eventos-cabecera/grandes-eventos.jpg" alt="" loading="eager" decoding="async"></span><span class="diag-texto"><span class="diag-sobre">Bodas a medida</span><span class="diag-titulo">Grandes eventos</span><span class="diag-sub">Cocktail, banquete y fiesta</span></span></a>
-        <a class="diag-panel" href="#colaboradores"><span class="diag-foto"><img src="../images/eventos-cabecera/colaboradores.jpg" alt="" loading="eager" decoding="async"></span><span class="diag-texto"><span class="diag-sobre">Con quién trabajamos</span><span class="diag-titulo">Colaboradores</span><span class="diag-sub">Alojamiento y profesionales</span></span></a>
       </nav>
     </section>
 
-    <section id="celebraciones" class="ev-intro">
-      <div class="seccion-in ev-intro-in">
-        <p class="sobretitulo oscuro" data-bind="eventos.nombre"></p>
-        <h2 data-bind="eventos.titulo"></h2>
-        <p class="lugar-texto" data-bind="eventos.texto"></p>
-      </div>
-    </section>
-
-    <section class="ev-tipos">
-      <div class="seccion-in"><div class="tipos" id="tipos"></div></div>
-    </section>
 
 
-    <!-- MIX: espacios de eventos con huecos automáticos para las fotos pendientes. -->
+    <!-- 2026-12-16 · Quitado a petición: los espacios ya tienen su propia página (../espacios/).
+    <!~~ MIX: espacios de eventos con huecos automáticos para las fotos pendientes. ~~>
     <section class="espacios">
       <div class="seccion-in">
         <p class="sobretitulo oscuro">Los espacios</p>
@@ -93,34 +81,19 @@
         </div>
       </div>
     </section>
+    -->
 
     <!-- 2026-12-14: secciones enlazadas desde el desplegable «Eventos» del menú. -->
     <!-- Menús para eventos: el contenido (platos, precios, notas) se edita en datos.js › eventos.menus -->
-    <section id="menus-eventos" class="ev-menus">
-      <div class="seccion-in">
-        <div class="seccion-cab">
-          <p class="sobretitulo oscuro" data-ui="evMenusSobre">Celebraciones</p>
-          <h2 data-ui="menusEventos">Menús</h2>
-          <p class="evm-intro" id="evm-intro"></p>
-        </div>
-        <div class="evm-pestanas" role="tablist" aria-label="Menús" id="evm-pestanas"></div>
-        <article class="evm-menu" id="evm-menu" role="tabpanel" aria-live="polite"></article>
-        <p class="evm-incluye" id="evm-incluye"></p>
-        <!-- 2026-12-14: vinos de la casa (Encima Wines) -->
-        <p class="vino-casa"><span>Vinos de la casa de la bodega</span><a href="https://www.encimawines.com/" target="_blank" rel="noopener" aria-label="Encima Wines (abre su web)"><img src="../images/colaboradores/encima-wines.png" alt="Encima Wines" width="605" height="164" loading="lazy"></a></p>
-        <div class="evm-extras">
-          <div class="evm-caja" id="evm-segundos"></div>
-          <div class="evm-caja evm-infantil" id="evm-infantil"></div>
-        </div>
-        <div class="evm-pie" id="evm-pie"></div>
-      </div>
-    </section>
+    <!-- 2026-12-16 · Los menús tienen ahora su propia página: ../menus/ -->
 
     <section id="colaboradores" class="ev-intro ev-apartado">
       <div class="seccion-in ev-intro-in">
         <p class="sobretitulo oscuro">Eventos</p>
         <h2>Colaboradores</h2>
-        <p class="lugar-texto">Para que todo salga redondo trabajamos con profesionales de confianza. Muy pronto los presentaremos aquí.</p>
+        <p class="lugar-texto">Para que todo salga redondo trabajamos con profesionales de confianza. Estos son algunos de ellos.</p>
+        <!-- 2026-12-16 · Colaboradores en dos columnas. -->
+        <div class="colab-grid">
         <!-- Colaborador: hotel con el que compartimos instalaciones. Logo en images/colaboradores/. -->
         <div class="colab-hotel">
           <a class="colab-hotel-logo" href="https://no-mad-hotel.es/" target="_blank" rel="noopener" aria-label="NO-MAD Green Hotel (abre su web)">
@@ -145,9 +118,11 @@
             <a class="colab-hotel-web" href="https://www.encimawines.com/" target="_blank" rel="noopener">Visitar su web</a>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
+    <!-- 2026-12-16 · Quitado a petición («Cuéntanos tu evento…»): la página termina en el pie con el logo.
     <section id="consulta" class="ev-cta">
       <div class="seccion-in cta-in">
         <h2 data-bind="eventos.contacto"></h2>
@@ -159,6 +134,7 @@
         </ul>
       </div>
     </section>
+    -->
   </main>
 
   <footer class="pie">
@@ -175,18 +151,24 @@
       <ul class="pie-redes">
         <li><a data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram"><i class="ico ico-instagram"></i></a></li>
         <li><a data-link="facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="ico ico-facebook"></i></a></li>
+        <li><a data-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ico ico-whatsapp"></i></a></li>
       </ul>
     </div>
     <p><a href="../" class="pie-volver" data-ui="volver"></a></p>
     <p>© <span data-year></span> · <span data-ui="derechos"></span></p>
     <p class="pie-res"><a class="pie-restoratec" href="https://restoratec.com" target="_blank" rel="noopener" aria-label="Restoratec (abre su web)"><img src="../images/restoratec-logo.svg" alt="" width="40" height="40"><span>RESTORATEC</span></a></p>
   </footer>
+  <a class="llamar-flotante" data-link="tel" aria-label="Llamar para reservar">Llamar</a>
 
   <script>window.BASE = '../';</script>
-  <script src="../datos.js?v=20261214rs"></script>
+  <script src="../navidad-web.js?v=20261216marca"></script>
+  <script src="../datos.js?v=20261217h"></script>
   <script src="../core.js?v=20261214ct"></script>
   <script src="../extra.js?v=20261214x"></script>
-  <script src="eventos.js?v=20261214ct"></script>
-  <script src="../mix.js?v=20261214zv"></script>
+  <script src="eventos.js?v=20261216r"></script>
+  <script src="../mix.js?v=20261216marca"></script>
+  <script src="../pie-estrellas.js?v=1"></script>
+  <script src="../ingles.js?v=20261216en"></script>
+  <script src="../ui-pulido.js?v=20261216ui5"></script>
 </body>
 </html>

@@ -65,6 +65,18 @@
       fig.appendChild(img);
       paso.appendChild(fig);
     });
+    // 2026-12-16 · Mientras las fotos sean bocetos, una nota discreta al pie del menú lo dice.
+    // Cuando estén las fotos reales, pon FOTOS_NAVIDAD_REALES = true y la nota desaparece.
+    var FOTOS_NAVIDAD_REALES = false;
+    var pasos = document.querySelector('.menus .mg-pasos');
+    if (!FOTOS_NAVIDAD_REALES && pasos && !document.querySelector('.menus .mg-ilustrativas')) {
+      var nota = document.createElement('p');
+      nota.className = 'mg-ilustrativas';
+      var textoNota = function () { nota.textContent = document.documentElement.lang === 'en' ? 'Illustrative images' : 'Imágenes ilustrativas'; };
+      textoNota();
+      new MutationObserver(textoNota).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      pasos.parentNode.insertBefore(nota, pasos.nextSibling);
+    }
   }
   document.addEventListener('DOMContentLoaded', ponerFotosNavidad);
   document.querySelectorAll('[data-degustacion]').forEach(function (caja) {
@@ -572,14 +584,16 @@
       fel.querySelector('.cf-titulo').textContent = en ? 'Season\u2019s greetings' : 'Felices fiestas';
       fel.querySelector('.cf-sub').textContent = en ? 'and a happy 2027' : 'y feliz 2027';
       fel.querySelector('.cf-deseo').textContent = en
-        ? 'From all of us at Floriana Eventos, we wish you happy holidays and look forward to making your wishes come true for one more year.'
-        : 'De parte del equipo de Floriana Eventos, os deseamos unas felices fiestas y esperamos hacer realidad vuestros deseos un año más.';
+        ? 'We wish you happy holidays and look forward to making your wishes come true for one more year. De Floriana Eventos'
+        : 'Os deseamos unas felices fiestas y esperamos hacer realidad vuestros deseos un año más. De Floriana Eventos';
       nav.querySelector('.nav-estrella-mini-nombre').textContent = en ? 'Christmas 2026' : 'Navidad 2026';
       nav.querySelector('.nav-estrella-mini-toca').textContent = en ? 'Tap the star to see the menu' : 'Toca la estrella para ver el menú';
       nav.setAttribute('aria-label', en ? 'Open the Christmas 2026 tasting menu' : 'Abrir el menú de Navidad 2026');
     }
     textos2();
     new MutationObserver(textos2).observe(raiz, { attributes: true, attributeFilter: ['lang'] });
+    // 2026-12-16 · Pasada la fecha FIN_NAVIDAD de datos.js, la felicitación desaparece sola.
+    if (new Date() >= new Date(((window.RESTAURANTE || {}).finNavidad || '2027-01-07') + 'T00:00:00')) fel.hidden = true;
     // Nochevieja: dos copas de trazo dorado brindando; al tocarlas se abre su menú (próximamente).
     var nv = document.createElement('button'); nv.type = 'button'; nv.className = 'cielo-nochevieja';
     nv.innerHTML = '<svg class="cielo-nv-estrella" viewBox="0 0 100 100" aria-hidden="true">' + ESTRELLA_NV('nvPortada') + '</svg>' +
@@ -941,11 +955,15 @@
   var menus = document.getElementById('menus'), intro = document.getElementById('intro');
   if (!menus || !intro) return;
   var raiz = document.documentElement;
+  // 2026-12-16 · El «Felices fiestas» que estalla no sale pasada la fecha FIN_NAVIDAD de datos.js.
+  var Rf = window.RESTAURANTE || {};
+  if (new Date() >= new Date((Rf.finNavidad || '2027-01-07') + 'T00:00:00')) return;
   var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cartel = document.createElement('div');
   cartel.className = 'ff-vuelo'; cartel.setAttribute('aria-hidden', 'true');
   cartel.innerHTML = '<span class="ff-titulo"></span><span class="nav-estrella-mini-orn"><i></i></span><span class="ff-sub"></span>';
   document.body.appendChild(cartel);
+  raiz.classList.add('ff-activo');   // el título del menú espera a que estalle (final de mix.css)
   var titulo = cartel.querySelector('.ff-titulo'), sub = cartel.querySelector('.ff-sub');
   // Título art déco: mayúsculas en Monoton (letras hechas de varias líneas paralelas), con
   // relleno dorado y un brillo que lo recorre.
@@ -980,10 +998,12 @@
     var est = getComputedStyle(titulo), fam = getComputedStyle(sub).fontFamily;
     var escala = rt.width / (titulo.offsetWidth || 1) || 1;
     c2.fillStyle = '#fff'; c2.textAlign = 'center'; c2.textBaseline = 'middle';
-    c2.font = (parseFloat(est.fontSize) * escala) + 'px Monoton';
+    c2.font = (parseFloat(est.fontSize) * escala) + 'px ' + est.fontFamily;   // 2026-12-16: la letra de la marca, no Monoton
     if ('wordSpacing' in c2) c2.wordSpacing = (parseFloat(est.wordSpacing) || 0) * escala + 'px';
+    if ('letterSpacing' in c2) c2.letterSpacing = (parseFloat(est.letterSpacing) || 0) * escala + 'px';
     c2.fillText(titulo.textContent, rt.left - r.left + rt.width / 2, rt.top - r.top + rt.height / 2, rt.width);
     if ('wordSpacing' in c2) c2.wordSpacing = '0px';
+    if ('letterSpacing' in c2) c2.letterSpacing = '0px';
     c2.textBaseline = 'middle';
     var es = getComputedStyle(sub);
     c2.font = '400 ' + (parseFloat(es.fontSize) * escala) + 'px ' + fam;
@@ -1048,12 +1068,31 @@
     // Sigue la línea entre las dos pantallas, sin salirse por abajo ni pasar de la mitad.
     var y = Math.max(vh * .4, Math.min(vh * .82, top - scrollY));
     var s = .62 + .6 * suave(p);
+    // Y siempre en el hueco libre: por debajo del logo (y del «Desliza» si aún se ve) y por
+    // encima del contenido del menú. Si el hueco se queda pequeño, se encoge; si ya no cabe, estalla.
+    var vw = innerWidth, nw = cartel.offsetWidth || 1, nh = cartel.offsetHeight || 1;
+    s = Math.min(s, vw * .88 / nw);
+    var arriba = 8, abajo = vh - 8, bw = nw * s;
+    function cruza(r) { return r.width && r.right > vw / 2 - bw / 2 && r.left < vw / 2 + bw / 2; }
+    var logo = document.querySelector('.intro-marca'), baja = intro.querySelector('.bajar');
+    var cont = menus.querySelector('.mg-cab + .mg-orn') || menus.querySelector('.menu-gran > *') || menus.querySelector('#menu-navidad-contenido');
+    if (logo) { var rl = logo.getBoundingClientRect(); if (cruza(rl) && rl.bottom < y) arriba = Math.max(arriba, rl.bottom + 14); }
+    if (baja && scrollY < 12) {
+      var rb = baja.getBoundingClientRect(), bt = rb.top - 34;   // con su rótulo «Desliza» encima
+      if (rb.bottom < y) arriba = Math.max(arriba, rb.bottom + 14); else abajo = Math.min(abajo, bt - 10);
+    }
+    if (cont) { var rc = cont.getBoundingClientRect(); abajo = Math.min(abajo, rc.top - 18); }
+    var hueco = abajo - arriba;
+    s = Math.max(.3, Math.min(s, hueco / nh));
+    var mh = nh * s / 2;
+    y = Math.max(arriba + mh, Math.min(abajo - mh, y));
+    var noCabe = hueco < nh * .5;
     cartel.style.transform = 'translate(-50%, -50%) translateY(' + y.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
-    if (p >= .9 && !roto) {
+    if ((p >= .9 || noCabe && p > .15) && !roto) {
       roto = true;
       if (!primero && !quieto && !oculto) estallar();
       raiz.classList.add('ff-hecho');
-    } else if (p < .55 && roto) { roto = false; raiz.classList.remove('ff-hecho'); }
+    } else if (p < .55 && !noCabe && roto) { roto = false; raiz.classList.remove('ff-hecho'); }
     cartel.classList.toggle('ff-roto', roto || oculto);
     primero = false;
   }
@@ -1227,4 +1266,397 @@
     visible = e[0].isIntersecting; cancelAnimationFrame(pedido);
     if (visible) pedido = requestAnimationFrame(pintar);
   }).observe(sec);
+})();
+
+// ===== 2026-12-15 · Nada tapa el contenido al bajar: el «Desliza» se apaga en cuanto se empieza a
+// bajar y, en el móvil, el logo de la esquina se oculta mientras se recorre el menú (vuelve arriba).
+(function () {
+  var intro = document.getElementById('intro');
+  if (!intro) return;
+  var raiz = document.documentElement, pedido = false;
+  function mirar() {
+    pedido = false;
+    raiz.classList.toggle('ya-bajando', scrollY > 12);
+    raiz.classList.toggle('marca-fuera', raiz.classList.contains('solo-cielo') && innerHeight > innerWidth && scrollY > intro.offsetHeight * .45);
+  }
+  addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(mirar); } }, { passive: true });
+  addEventListener('resize', mirar);
+  new MutationObserver(mirar).observe(raiz, { attributes: true, attributeFilter: ['class'] , subtree: false });
+  mirar();
+})();
+
+// ===== 2026-12-16 · Pasos del menú de Navidad al estilo de la lámina de referencia: cada foto con
+// su marco dorado distinto (corona de estrellas, octógono, óvalo, art déco, filigrana, medallón),
+// número al lado, texto junto a la foto, zigzag izquierda/derecha unido por una estela de purpurina,
+// y en el cielo del menú nebulosas de polvo dorado, dos constelaciones y esquinas art déco.
+// Colores, letra y textos: los mismos de siempre (dorado sobre negro).
+(function () {
+  var NS = 'http://www.w3.org/2000/svg', ORO = '#f0cf86';
+  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function f(n) { return Math.round(n * 100) / 100; }
+  function est(cx, cy, s) {   // estrella de cuatro puntas, de lados curvos
+    return 'M' + f(cx) + ' ' + f(cy - s) + 'Q' + f(cx) + ' ' + f(cy) + ' ' + f(cx + s) + ' ' + f(cy) +
+      'Q' + f(cx) + ' ' + f(cy) + ' ' + f(cx) + ' ' + f(cy + s) + 'Q' + f(cx) + ' ' + f(cy) + ' ' + f(cx - s) + ' ' + f(cy) +
+      'Q' + f(cx) + ' ' + f(cy) + ' ' + f(cx) + ' ' + f(cy - s) + 'Z';
+  }
+  function anillo(n, r, g, p, cx, cy, desfase) {
+    var d = '';
+    for (var k = 0; k < n; k++) {
+      var a = k * 2 * Math.PI / n - Math.PI / 2 + (desfase || 0);
+      d += est((cx || 50) + r * Math.cos(a), (cy || 50) + r * Math.sin(a), k % 2 ? p : g);
+    }
+    return '<path fill="' + ORO + '" stroke="none" d="' + d + '"/>';
+  }
+  function oct(h) { var s = h * .4142, c = 50; return 'M' + f(c - s) + ' ' + f(c - h) + 'H' + f(c + s) + 'L' + f(c + h) + ' ' + f(c - s) + 'V' + f(c + s) + 'L' + f(c + s) + ' ' + f(c + h) + 'H' + f(c - s) + 'L' + f(c - h) + ' ' + f(c + s) + 'V' + f(c - s) + 'Z'; }
+  var L = '<g fill="none" stroke="' + ORO + '" vector-effect="non-scaling-stroke" ';
+  var MARCOS = [
+    // 1 · círculo con doble aro y corona de estrellas
+    { forma: 'circulo', vb: '0 0 100 100', svg: L + 'stroke-width="1.2"><circle cx="50" cy="50" r="42.6"/></g>' + L + 'stroke-width=".6" opacity=".8"><circle cx="50" cy="50" r="45.2"/></g>' + anillo(16, 48.4, 3.4, 1.5) },
+    // 2 · octógono de doble trazo con adornos en las puntas
+    { forma: 'octogono', vb: '0 0 100 100', svg: L + 'stroke-width="1.2"><path d="' + oct(42.4) + '"/></g>' + L + 'stroke-width=".6" opacity=".8"><path d="' + oct(45.6) + '"/></g>' +
+      anillo(8, 49.3, 2.6, 2.6, 50, 50, Math.PI / 8) + anillo(4, 49, 1.6, 1.6) },
+    // 3 · óvalo vertical con doble aro y estrella arriba y abajo
+    { forma: 'ovalo', vb: '0 0 100 125', svg: L + 'stroke-width="1.2"><ellipse cx="50" cy="62.5" rx="42.6" ry="53"/></g>' + L + 'stroke-width=".6" opacity=".8"><ellipse cx="50" cy="62.5" rx="45.4" ry="55.8"/></g>' +
+      '<path fill="' + ORO + '" d="' + est(50, 3.4, 4.6) + est(50, 121.6, 4.6) + est(96.6, 62.5, 2) + est(3.4, 62.5, 2) + est(81, 16, 1.4) + est(19, 109, 1.4) + '"/>' },
+    // 4 · marco art déco cuadrado, doble línea y esquinas escalonadas
+    { forma: 'cuadro', vb: '0 0 100 100', svg: L + 'stroke-width="1.2"><rect x="7.4" y="7.4" width="85.2" height="85.2"/></g>' + L + 'stroke-width=".6" opacity=".8"><rect x="4.4" y="4.4" width="91.2" height="91.2"/>' +
+      '<path d="M1 12V1H12M3 9V3H9M88 1H99V12M91 3H97V9M99 88V99H88M97 91V97H91M12 99H1V88M9 97H3V91"/></g>' +
+      '<path fill="' + ORO + '" d="' + est(50, 4.4, 2.6) + est(50, 95.6, 2.6) + est(4.4, 50, 1.8) + est(95.6, 50, 1.8) + '"/>' },
+    // 5 · círculo con aro de filigrana punteada y estrellitas
+    { forma: 'circulo', vb: '0 0 100 100', svg: L + 'stroke-width="1.2"><circle cx="50" cy="50" r="42.6"/></g>' + L + 'stroke-width="1.4" stroke-linecap="round" stroke-dasharray=".1 3.2" opacity=".9"><circle cx="50" cy="50" r="45.4"/></g>' +
+      L + 'stroke-width=".5" opacity=".6"><circle cx="50" cy="50" r="47.6"/></g>' + anillo(8, 48.6, 3.2, 3.2, 50, 50, Math.PI / 8) },
+    // 6 · medallón: doble aro con cuatro estrellas grandes y cuatro pequeñas
+    { forma: 'circulo', vb: '0 0 100 100', svg: L + 'stroke-width="1.2"><circle cx="50" cy="50" r="42.6"/></g>' + L + 'stroke-width=".6" opacity=".8"><circle cx="50" cy="50" r="46"/></g>' +
+      anillo(8, 46, 5.4, 2.2) + anillo(24, 46, .7, .7, 50, 50, Math.PI / 24) }
+  ];
+
+  function marcar() {
+    var pasos = document.querySelectorAll('#menus .mg-paso');
+    pasos.forEach(function (paso, i) {
+      var fig = paso.querySelector('.mg-foto');
+      if (!fig || fig.querySelector('.mg-marco')) return;
+      var m = MARCOS[0];   // el mismo marco (corona de estrellas) en todos los platos
+      fig.classList.add('con-marco', 'marco-' + m.forma);
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'mg-marco'); svg.setAttribute('viewBox', m.vb); svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = m.svg;
+      fig.appendChild(svg);
+    });
+    var gran = document.querySelector('#menus .menu-gran');
+    if (gran && !gran.querySelector('.mg-cielo-deco')) gran.insertBefore(cielo(), gran.firstChild);
+    var cont = document.querySelector('#menus .mg-pasos');
+    if (cont && !cont.querySelector('.mg-estela')) {
+      var e = document.createElementNS(NS, 'svg');
+      e.setAttribute('class', 'mg-estela'); e.setAttribute('aria-hidden', 'true');
+      cont.appendChild(e);   // al final, para no alterar el orden (nth-child) de los pasos
+      if (window.ResizeObserver) new ResizeObserver(pedirEstela).observe(cont);
+      cont.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', pedirEstela); });
+    }
+    pedirEstela();
+  }
+
+  // ---- estela de purpurina que une las fotos ----
+  var pedida = false;
+  function pedirEstela() { if (!pedida) { pedida = true; requestAnimationFrame(estela); } }
+  function azar(s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  function estela() {
+    pedida = false;
+    var cont = document.querySelector('#menus .mg-pasos'), svg = cont && cont.querySelector('.mg-estela');
+    if (!svg) return;
+    var base = cont.getBoundingClientRect(), W = cont.clientWidth, H = cont.clientHeight;
+    if (!W || !H) return;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var fotos = [].map.call(cont.querySelectorAll('.mg-foto img'), function (im) {
+      var r = im.getBoundingClientRect();
+      return { x: r.left - base.left + r.width / 2, top: r.top - base.top, bot: r.bottom - base.top, w: r.width };
+    });
+    var d = '', movil = innerWidth <= 700;
+    for (var i = 0; i + 1 < fotos.length; i++) {
+      var a = fotos[i], b = fotos[i + 1];
+      // Zigzag: sale del marco de una foto en diagonal hacia la siguiente y entra por arriba en ella.
+      var lado = b.x > a.x ? 1 : -1, R = a.w * .62, cy = (a.top + a.bot) / 2;
+      var sx = a.x + lado * R * .72, sy = cy + R * .72, ex = b.x, ey = (b.top + b.bot) / 2 - b.w * .62;
+      if (movil) {   // en el móvil gira enseguida hacia la columna de la foto siguiente, por fuera del texto
+        d += 'M' + f(sx) + ' ' + f(sy) + 'Q' + f(ex) + ' ' + f(sy) + ' ' + f(ex) + ' ' + f(sy + 70) + 'L' + f(ex) + ' ' + f(ey);
+      } else {
+        sx = a.x + lado * R * .4; sy = cy + R * .92;   // sale por abajo del marco, por debajo del texto
+        d += 'M' + f(sx) + ' ' + f(sy) + 'C' + f(sx + lado * 25) + ' ' + f(sy + 110) + ' ' + f(ex - lado * 40) + ' ' + f(ey - 90) + ' ' + f(ex) + ' ' + f(ey);
+      }
+    }
+    var h = '<defs><filter id="estelaBrillo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></defs>' +
+      '<path class="es-halo" d="' + d + '" filter="url(#estelaBrillo)"/>' +
+      '<path class="es-hilo" d="' + d + '"/>' +
+      '<path class="es-polvo" d="' + d + '"/>' +
+      '<path class="es-polvo es-polvo2" d="' + d + '"/>';
+    svg.innerHTML = h;
+    // chispas que titilan repartidas a lo largo de la estela
+    var camino = svg.querySelector('.es-hilo'), largo = camino.getTotalLength ? camino.getTotalLength() : 0, rnd = azar(7), chispas = '';
+    var n = Math.min(160, Math.round(largo / 22));
+    for (var k = 0; k < n; k++) {
+      var p = camino.getPointAtLength(rnd() * largo), dx = (rnd() - .5) * (movil ? 10 : 26), dyy = (rnd() - .5) * (movil ? 10 : 26);
+      var r = rnd() < .12 ? 2.6 + rnd() * 2.2 : .5 + rnd() * 1.1;
+      var st = 'animation-delay:-' + f(rnd() * 4) + 's;animation-duration:' + f(2.2 + rnd() * 2.6) + 's';
+      chispas += r > 2.5 ? '<path class="es-chispa" style="' + st + '" d="' + est(p.x + dx * .5, p.y + dyy * .5, r) + '"/>'
+        : '<circle class="es-chispa" style="' + st + '" cx="' + f(p.x + dx) + '" cy="' + f(p.y + dyy) + '" r="' + f(r) + '"/>';
+    }
+    svg.insertAdjacentHTML('beforeend', chispas);
+  }
+
+  // ---- esquinas art déco (las nebulosas y constelaciones se quitaron el 2026-12-16) ----
+  function cielo() {
+    var c = document.createElement('div');
+    c.className = 'mg-cielo-deco'; c.setAttribute('aria-hidden', 'true');
+    // (las esquinas art déco se quitaron el 2026-12-16: la capa queda vacía por si se quiere decorar más adelante)
+    return c;
+  }
+
+  function arrancar() { setTimeout(marcar, 60); }
+  document.addEventListener('DOMContentLoaded', function () {
+    arrancar();
+    document.querySelectorAll('[data-degustacion]').forEach(function (caja) { new MutationObserver(arrancar).observe(caja, { childList: true }); });
+  });
+  addEventListener('load', pedirEstela);
+  addEventListener('resize', pedirEstela);
+  if (document.readyState !== 'loading') arrancar();
+})();
+
+// ===== 2026-12-16 · Fotos-estrella del menú degustación de Navidad (ver el mismo bloque al final de mix.css).
+// Cada foto se ve como una estrella brillante; con el ratón se abre al pasar por encima (clic: visor).
+// En el móvil, el primer toque abre la estrella y el segundo amplía la foto. Teclado: Tab la abre,
+// Intro amplía, Esc cierra. No toca el aviso «Imágenes ilustrativas» ni el visor.
+(function () {
+  var NS = 'http://www.w3.org/2000/svg', ultimoPuntero = 'mouse', n = 0, y0 = scrollY;
+  document.documentElement.classList.add('js-estrellas');
+  function f(x) { return Math.round(x * 100) / 100; }
+  function est(cx, cy, s, g) {   // estrella de cuatro puntas, lados curvos (g = grosor de la cintura)
+    return 'M' + cx + ' ' + f(cy - s) + 'Q' + f(cx + g) + ' ' + f(cy - g) + ' ' + f(cx + s) + ' ' + cy +
+      'Q' + f(cx + g) + ' ' + f(cy + g) + ' ' + cx + ' ' + f(cy + s) + 'Q' + f(cx - g) + ' ' + f(cy + g) + ' ' + f(cx - s) + ' ' + cy +
+      'Q' + f(cx - g) + ' ' + f(cy - g) + ' ' + cx + ' ' + f(cy - s) + 'Z';
+  }
+  function aguja(l, w, giro) {   // dos rayos finos en cruz, como agujas de luz
+    return '<path transform="rotate(' + giro + ' 50 50)" d="M50 ' + (50 - l) + 'L' + (50 + w) + ' 50L50 ' + (50 + l) + 'L' + (50 - w) + ' 50Z' +
+      'M' + (50 - l) + ' 50L50 ' + (50 - w) + 'L' + (50 + l) + ' 50L50 ' + (50 + w) + 'Z"/>';
+  }
+  function astro() {
+    var id = 'as' + (n++), s = document.createElement('span');
+    s.className = 'mg-astro'; s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<svg xmlns="' + NS + '" viewBox="0 0 100 100"><defs>' +
+      '<radialGradient id="' + id + 'h"><stop offset="0" stop-color="#ffe9bb" stop-opacity=".55"/><stop offset=".25" stop-color="#f0cf86" stop-opacity=".22"/>' +
+      '<stop offset=".6" stop-color="#e3c07c" stop-opacity=".06"/><stop offset="1" stop-color="#e3c07c" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="' + id + 'n"><stop offset="0" stop-color="#fffdf6"/><stop offset=".45" stop-color="#fff4d6"/><stop offset="1" stop-color="#ffe9bb" stop-opacity="0"/></radialGradient>' +
+      '<filter id="' + id + 'b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.8"/></filter></defs>' +
+      '<circle cx="50" cy="50" r="50" fill="url(#' + id + 'h)"/>' +
+      '<g class="as-rayo2" fill="#ffe9bb" opacity=".85">' + aguja(22, 1.1, 45) + '</g>' +
+      '<g fill="#f0cf86" filter="url(#' + id + 'b)">' + aguja(47, 3.2, 0) + '</g>' +
+      '<g fill="#fffaf0">' + aguja(45, 1.5, 0) + '</g>' +
+      '<circle cx="50" cy="50" r="15" fill="url(#' + id + 'n)"/><circle cx="50" cy="50" r="2.8" fill="#fff"/></svg>';
+    return s;
+  }
+  function preparar() {
+    document.querySelectorAll('#menus .mg-foto').forEach(function (fig) {
+      if (fig.querySelector('.mg-astro')) return;
+      var img = fig.querySelector('img');
+      fig.appendChild(astro());
+      fig.style.setProperty('--dur', (2.8 + Math.random() * 1.8).toFixed(2) + 's');
+      fig.style.setProperty('--del', '-' + (Math.random() * 3).toFixed(2) + 's');
+      fig.tabIndex = 0;
+      fig.setAttribute('role', 'button');
+      fig.setAttribute('aria-label', 'Ver foto: ' + (img && img.alt || 'plato'));
+      // con el ratón se abre al pasar por encima (además del :hover del CSS) y se cierra al salir
+      fig.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { cerrarTodas(fig); fig.classList.add('abierta'); } });
+      fig.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') fig.classList.remove('abierta'); });
+    });
+  }
+  function cerrarTodas(salvo) {
+    document.querySelectorAll('#menus .mg-foto.abierta').forEach(function (x) { if (x !== salvo) x.classList.remove('abierta'); });
+  }
+  document.addEventListener('pointerdown', function (e) { ultimoPuntero = e.pointerType || 'mouse'; }, true);
+  document.addEventListener('click', function (e) {
+    var fig = e.target.closest && e.target.closest('#menus .mg-foto');
+    if (!fig) { if (!e.target.closest || !e.target.closest('.mix-visor')) cerrarTodas(); return; }
+    if (ultimoPuntero !== 'mouse' && !fig.classList.contains('abierta')) {   // primer toque: abre la estrella
+      e.preventDefault(); e.stopPropagation();
+      cerrarTodas(fig); fig.classList.add('abierta'); y0 = scrollY;
+    }
+    // si no, el clic sigue y el visor de mix.js amplía la foto
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var fig = e.target.closest && e.target.closest('#menus .mg-foto');
+    if (e.key === 'Escape') { cerrarTodas(); if (fig) fig.blur(); return; }
+    if (fig && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault(); ultimoPuntero = 'mouse';
+      var img = fig.querySelector('img'); if (img) img.click();
+    }
+  });
+  addEventListener('scroll', function () { if (Math.abs(scrollY - y0) > 80) { y0 = scrollY; cerrarTodas(); } }, { passive: true });
+  function arrancar() { setTimeout(preparar, 80); }
+  document.addEventListener('DOMContentLoaded', function () {
+    arrancar();
+    document.querySelectorAll('[data-degustacion]').forEach(function (caja) { new MutationObserver(arrancar).observe(caja, { childList: true }); });
+  });
+  if (document.readyState !== 'loading') arrancar();
+})();
+
+// ===== 2026-12-16 · Constelación entre los pasos del menú de Navidad (ver el mismo bloque al final de mix.css).
+// Rectas de centro a centro (I→VI), rama III–V y cola tras el VI, estrellitas menores, máscara para no
+// cruzar el texto, dibujo progresivo al bajar y tramos iluminados al abrir una foto.
+(function () {
+  var NS = 'http://www.w3.org/2000/svg', quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pedida = false, vistos = {}, io = null;
+  function f(n) { return Math.round(n * 10) / 10; }
+  function azar(s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  function pedir() { if (!pedida) { pedida = true; requestAnimationFrame(dibujar); } }
+  function dibujar() {
+    pedida = false;
+    var cont = document.querySelector('#menus .mg-pasos');
+    if (!cont) return;
+    var svg = cont.querySelector('.mg-cons');
+    if (!svg) {
+      svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'mg-cons'); svg.setAttribute('aria-hidden', 'true');
+      cont.appendChild(svg);
+      if (window.ResizeObserver) new ResizeObserver(pedir).observe(cont);
+      cont.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', pedir); });
+      new MutationObserver(function (ms) {
+        if (ms.some(function (m) { return m.target.classList && m.target.classList.contains('mg-foto'); })) iluminar();
+      }).observe(cont, { subtree: true, attributes: true, attributeFilter: ['class'] });
+      cont.addEventListener('pointerover', iluminar); cont.addEventListener('pointerout', function () { setTimeout(iluminar, 0); });
+      cont.addEventListener('focusin', iluminar); cont.addEventListener('focusout', function () { setTimeout(iluminar, 0); });
+    }
+    var base = cont.getBoundingClientRect(), W = cont.clientWidth, H = cont.clientHeight;
+    if (!W || !H) return;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var pasos = [].slice.call(cont.querySelectorAll('.mg-paso'));
+    var c = pasos.map(function (p) {
+      var im = p.querySelector('.mg-foto img'); if (!im) return null;
+      var r = im.getBoundingClientRect();
+      return { x: r.left - base.left + r.width / 2, y: r.top - base.top + r.height / 2, w: r.width };
+    });
+    if (c.some(function (x) { return !x; }) || c.length < 2) return;
+    // huecos del texto: la máscara tapa las líneas por detrás de los nombres y los platos
+    var tapa = '';
+    pasos.forEach(function (p) {
+      p.querySelectorAll('.mg-paso-t, .mg-platos').forEach(function (t) {
+        var r = t.getBoundingClientRect(), m = 10;
+        tapa += '<rect x="' + f(r.left - base.left - m) + '" y="' + f(r.top - base.top - m) + '" width="' + f(r.width + 2 * m) + '" height="' + f(r.height + 2 * m) + '" rx="8" fill="#000"/>';
+      });
+    });
+    // ---- 2026-12-16 (tarde) · Trazado de carta celeste clásica: rectas finas que paran justo antes de cada
+    // estrella, nodos de estrellas menores en las puntas de la figura (cola de dos estrellas tras el VI) y
+    // una rama III–V que cierra el cuerpo. Sin purpurina ni brillo: línea de atlas.
+    var n = c.length, ult = c[n - 1], rnd = azar(11);
+    var textos = [].map.call(cont.querySelectorAll('.mg-paso-t, .mg-platos'), function (t) { return t.getBoundingClientRect(); });
+    var nota = document.querySelector('#menus .mg-ilustrativas');   // la cola no pisa «Imágenes ilustrativas»
+    if (nota) { var rn = nota.getBoundingClientRect(); textos.push({ left: base.left + W / 2 - 160, right: base.left + W / 2 + 160, top: rn.top - 20, bottom: rn.bottom + 60 }); }
+    function libre(x, y, fila) {
+      var m = fila ? 6 : 12;
+      if (x < 6 || x > W - 6 || y < 6 || y > H + 120) return false;
+      if (c.some(function (p) { return Math.hypot(p.x - x, p.y - y) < p.w * (fila ? .6 : .8); })) return false;
+      return !textos.some(function (r) { var X = x + base.left, Y = y + base.top; return X > r.left - m && X < r.right + m && Y > r.top - m && Y < r.bottom + m; });
+    }
+    // nodos: las seis estrellas de los pasos y las estrellas menores de la figura
+    var nodos = c.map(function (p, i) { return { x: p.x, y: p.y, g: p.w * .17, k: i }; });
+    function nodo(x, y, k, mag) { if (!libre(x, y)) return -1; nodos.push({ x: x, y: y, g: 5, k: k, menor: mag }); return nodos.length - 1; }
+    var lado = ult.x > W / 2 ? -1 : 1;
+    var c1 = nodo(ult.x + lado * ult.w * .8, ult.y + ult.w * .45, n - 1, 2.1);
+    var c2 = c1 < 0 ? -1 : nodo(nodos[c1].x + lado * ult.w * .75, nodos[c1].y + ult.w * .08, n - 1, 1.5);
+    var tramos = [];
+    for (var i = 0; i + 1 < n; i++) tramos.push([i, i + 1, false]);
+    if (n >= 5) tramos.push([2, 4, true]);
+    if (c1 >= 0) tramos.push([n - 1, c1, true]);
+    if (c2 >= 0) tramos.push([c1, c2, true]);
+    var h = '<defs><mask id="consMascara" maskUnits="userSpaceOnUse" x="-50" y="-50" width="' + (W + 100) + '" height="' + (H + 200) + '">' +
+      '<rect x="-50" y="-50" width="' + (W + 100) + '" height="' + (H + 200) + '" fill="#fff"/>' + tapa + '</mask></defs><g mask="url(#consMascara)">';
+    function linea(ia, ib, rama) {
+      var a = nodos[ia], b = nodos[ib], dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      if (L < a.g + b.g + 24) return '';
+      var k = rama && ib < n ? ib : a.k;
+      return '<line class="cl' + (rama ? ' rama' : '') + '" pathLength="1" data-a="' + (ia < n ? ia : -1) + '" data-b="' + (ib < n ? ib : (a.k === n - 1 ? -1 : -1)) + '" data-k="' + k + '" ' +
+        'x1="' + f(a.x + ux * a.g) + '" y1="' + f(a.y + uy * a.g) + '" x2="' + f(b.x - ux * b.g) + '" y2="' + f(b.y - uy * b.g) + '"/>';
+    }
+    var movil = innerWidth <= 700, puntos = [];
+    if (!movil) {
+      tramos.forEach(function (t) { h += linea(t[0], t[1], t[2]); });
+    } else {
+      // móvil: sin líneas cortadas por el texto; la figura se sugiere con estrellitas en fila
+      tramos.forEach(function (t) {
+        var a = nodos[t[0]], b = nodos[t[1]], aw = c[t[0]] ? c[t[0]].w : 0, bw = c[t[1]] ? c[t[1]].w : 0,
+          L = Math.hypot(b.x - a.x, b.y - a.y), paso = t[2] ? 26 : 17;
+        for (var d = aw * .62 + 6; d < L - (bw * .62 + 6); d += paso) puntos.push({ x: a.x + (b.x - a.x) * d / L, y: a.y + (b.y - a.y) * d / L, k: a.k, rama: t[2] });
+      });
+    }
+    h += '</g>';
+    // estrellas menores: los nodos de la figura y unas pocas sueltas de campo, nunca sobre el texto
+    var menores = nodos.filter(function (p) { return p.menor; }).map(function (p, i) { return { x: p.x, y: p.y, r: p.menor, k: p.k, cruz: i === 0, nodo: true }; });
+    var base0 = menores.length;
+    for (var k = 0, intentos = 0; menores.length < base0 + 5 && intentos < 200; intentos++) {
+      var t = tramos[k % tramos.length], a = nodos[t[0]], b = nodos[t[1]], s = .3 + rnd() * .4;
+      var px = a.x + (b.x - a.x) * s, py = a.y + (b.y - a.y) * s, L = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      var ld = rnd() < .5 ? -1 : 1, dist = 26 + rnd() * 40;
+      px += ld * dist * -(b.y - a.y) / L; py += ld * dist * (b.x - a.x) / L;
+      if (libre(px, py)) { menores.push({ x: px, y: py, r: .7 + rnd() * .8, k: a.k }); k++; }
+      else if (intentos % 6 === 5) k++;
+    }
+    puntos.forEach(function (p) {
+      if (!libre(p.x, p.y, true)) return;
+      h += '<circle class="menor punto' + (p.rama ? ' rama' : '') + '" data-k="' + p.k + '" style="--t:' + f(3 + rnd() * 4) + 's;--r:-' + f(rnd() * 4) + 's" cx="' + f(p.x) + '" cy="' + f(p.y) + '" r="' + (p.rama ? 1.1 : 1.6) + '"/>';
+    });
+    menores.forEach(function (m) {
+      var st = 'style="--t:' + f(3 + rnd() * 4) + 's;--r:-' + f(rnd() * 4) + 's"', cls = 'menor' + (m.nodo ? ' nodo' : '');
+      h += '<circle class="' + cls + '" data-k="' + m.k + '" ' + st + ' cx="' + f(m.x) + '" cy="' + f(m.y) + '" r="' + f(m.r) + '"/>';
+      if (m.cruz) h += '<path class="' + cls + '" data-k="' + m.k + '" ' + st + ' d="M' + f(m.x) + ' ' + f(m.y - 5) + 'L' + f(m.x + .5) + ' ' + f(m.y) + 'L' + f(m.x) + ' ' + f(m.y + 5) + 'L' + f(m.x - .5) + ' ' + f(m.y) + 'ZM' + f(m.x - 5) + ' ' + f(m.y) + 'L' + f(m.x) + ' ' + f(m.y - .5) + 'L' + f(m.x + 5) + ' ' + f(m.y) + 'L' + f(m.x) + ' ' + f(m.y + .5) + 'Z"/>';
+    });
+    svg.innerHTML = h;
+    // dibujo progresivo: cada tramo se traza cuando su estrella de salida entra en pantalla
+    if (io) io.disconnect();
+    function trazar(i) {
+      vistos[i] = true;
+      svg.querySelectorAll('[data-k="' + i + '"]').forEach(function (el, j) {
+        el.style.setProperty('--d', (el.classList.contains('cl') && !el.classList.contains('rama') ? 0 : .9 + j * .1) + 's');
+        el.classList.add('trazado');
+      });
+    }
+    if (quieto || !window.IntersectionObserver) { pasos.forEach(function (p, i) { trazar(i); }); }
+    else {
+      Object.keys(vistos).forEach(function (i) { svg.querySelectorAll('[data-k="' + i + '"]').forEach(function (el) { el.classList.add('trazado'); el.style.setProperty('--d', '0s'); }); });
+      io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { var i = pasos.indexOf(e.target); if (i >= 0 && !vistos[i]) trazar(i); } });
+      }, { threshold: .35 });
+      pasos.forEach(function (p) { io.observe(p); });
+    }
+    iluminar();
+  }
+  // al abrir una foto se iluminan los tramos que tocan su estrella, y un destello los recorre una vez
+  var antes = '';
+  function iluminar() {
+    var cont = document.querySelector('#menus .mg-pasos'), svg = cont && cont.querySelector('.mg-cons');
+    if (!svg) return;
+    var pasos = [].slice.call(cont.querySelectorAll('.mg-paso')), abiertos = [];
+    pasos.forEach(function (p, i) { var fg = p.querySelector('.mg-foto'); if (fg && (fg.matches('.abierta, :hover, :focus-visible'))) abiertos.push(i); });
+    var clave = abiertos.join(',');
+    svg.querySelectorAll('.cl').forEach(function (l) {
+      var on = abiertos.indexOf(+l.getAttribute('data-a')) >= 0 || abiertos.indexOf(+l.getAttribute('data-b')) >= 0;
+      l.classList.toggle('vivo', on);
+    });
+    if (clave === antes) return;
+    antes = clave;
+    svg.querySelectorAll('.destello').forEach(function (d) { d.remove(); });
+    if (quieto) return;
+    svg.querySelectorAll('.cl.vivo').forEach(function (l) {
+      var a = abiertos.indexOf(+l.getAttribute('data-a')) >= 0, x1 = +l.getAttribute(a ? 'x1' : 'x2'), y1 = +l.getAttribute(a ? 'y1' : 'y2'),
+        x2 = +l.getAttribute(a ? 'x2' : 'x1'), y2 = +l.getAttribute(a ? 'y2' : 'y1');
+      var d = document.createElementNS(NS, 'circle'); d.setAttribute('class', 'destello'); d.setAttribute('r', '2');
+      d.setAttribute('cx', x1); d.setAttribute('cy', y1); svg.appendChild(d);
+      if (d.animate) d.animate([{ cx: x1, cy: y1, opacity: 0 }, { opacity: 1, offset: .15 }, { cx: x2, cy: y2, opacity: 0 }], { duration: 700, easing: 'ease-in-out', fill: 'forwards' })
+        .onfinish = function () { d.remove(); };
+      else d.remove();
+    });
+  }
+  function arrancar() { setTimeout(pedir, 150); }
+  document.addEventListener('DOMContentLoaded', function () {
+    arrancar();
+    document.querySelectorAll('[data-degustacion]').forEach(function (caja) { new MutationObserver(arrancar).observe(caja, { childList: true }); });
+  });
+  addEventListener('load', pedir);
+  addEventListener('resize', pedir);
+  if (document.readyState !== 'loading') arrancar();
 })();

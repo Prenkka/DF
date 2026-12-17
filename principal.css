@@ -1,0 +1,176 @@
+/* ===== 2026-12-16 · Página principal con aire de casa de lujo (solo index.html; ver principal.js) =====
+   · Sin el degradado de negro a crema: tras el pueblo la página sigue en la noche de la casa
+     (negro que se funde muy despacio con la pizarra #14171a), con dorados. Sin colores nuevos.
+   · Entre apartados, una raya dorada fina con una estrellita de cuatro puntas (como en el menú).
+   · «Nuestra esencia»: foto grande del comedor con marco dorado fino, columnas 1,618 : 1.
+   · Platos destacados como una carta impresa: nombre, línea de puntos y precio; sin cajas ni etiquetas.
+   · Galería: pase de fotos grande en proporción 1,618 : 1 con fundido lento y zoom suave.
+   · Contacto en la misma noche, datos en dorado y mapa enmarcado con una línea fina.
+   Medidas del SISTEMA ÁUREO (--t-*, --e-*) de estilo.css; letra DejaVu Serif. */
+:root { --pz: var(--pizarra); --oro-pp: var(--oro); }   /* 2026-12-16: los colores oficiales de estilo.css */
+
+/* ---- fondo continuo: adiós al degradado a crema ---- */
+#menus + #lugar, #lugar { background: linear-gradient(180deg, #000 0, #000 var(--e4), var(--pz) 61.8%) !important; background-size: auto !important; box-shadow: none; color: var(--crema); }
+#destacados, #galeria, #contacto { background: var(--pz) !important; color: var(--crema); }
+#menus + #lugar .lugar-in, #lugar .lugar-in { padding-top: calc(var(--e4) * 1.618) !important; padding-bottom: calc(var(--e4) * 1.618); }
+
+/* separador: raya dorada — estrellita — raya dorada */
+#menus + #lugar::before, #lugar::before, #destacados::before, #galeria::before, #contacto::before {
+  content: ""; position: absolute; left: 50%; top: var(--e3) !important; width: min(17rem, 61.8vw); height: var(--e2);
+  transform: translateX(-50%); pointer-events: none; opacity: .9;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23f0cf86' d='M10 1Q10 10 19 10Q10 10 10 19Q10 10 1 10Q10 10 10 1Z'/%3E%3C/svg%3E") center / var(--e1) var(--e1) no-repeat,
+    linear-gradient(90deg, transparent, rgba(240, 207, 134, .7)) left center / calc(50% - var(--e2)) 1px no-repeat,
+    linear-gradient(90deg, rgba(240, 207, 134, .7), transparent) right center / calc(50% - var(--e2)) 1px no-repeat;
+  filter: drop-shadow(0 0 4px rgba(255, 214, 130, .45)); }
+#destacados, #galeria, #contacto { position: relative; }
+#destacados > .seccion-in, #galeria > .seccion-in, #contacto > .seccion-in { padding-top: calc(var(--e4) * 1.618); }
+
+/* títulos y textos sobre la noche */
+#lugar .sobretitulo, #destacados .sobretitulo, #galeria .sobretitulo, #contacto .sobretitulo { color: var(--oro-pp); }
+#lugar h2, #destacados h2, #galeria h2, #contacto h2 { color: var(--crema); font-weight: 400; }
+#lugar .sobretitulo + h2::after, #destacados h2::after { background: linear-gradient(90deg, var(--oro-pp), rgba(240, 207, 134, 0)); }
+#destacados h2::after { background: linear-gradient(90deg, rgba(240, 207, 134, 0), var(--oro-pp), rgba(240, 207, 134, 0)); }
+#lugar .lugar-texto { color: rgba(242, 230, 208, .8); }
+#lugar .pilares { color: var(--miel); font-size: var(--t-m); gap: var(--e0) var(--e3); }
+#lugar .pilares li::before { content: "\2726"; color: var(--oro-pp); font-size: .618em; vertical-align: .2em; margin-right: var(--e0); text-shadow: 0 0 8px rgba(255, 214, 130, .6); }
+
+/* ---- «Nuestra esencia»: foto grande ---- */
+#lugar .lugar-arte.con-foto { aspect-ratio: 1.618 / 1; background-size: cover !important; background-position: center !important; background-color: #000;
+  box-shadow: 0 var(--e3) var(--e4) calc(var(--e3) * -1) rgba(0, 0, 0, .9); }
+#lugar .lugar-arte.con-foto svg { display: none; }
+#lugar .lugar-arte.con-foto::after { inset: var(--e0); border-color: rgba(240, 207, 134, .5); }
+@media (min-width: 860px) {
+  #lugar .lugar-in { grid-template-columns: 1.618fr 1fr; gap: var(--e4); max-width: 72rem; }
+}
+
+/* ---- Platos destacados: carta impresa ---- */
+#destacados .platos-destacados { display: grid; grid-template-columns: 1fr !important; gap: 0; max-width: 42rem; margin: var(--e3) auto 0; }
+#destacados .platos-destacados .plato { display: block; border: 0; border-bottom: 1px solid rgba(240, 207, 134, .16); background: none; padding: var(--e2) 0; }
+#destacados .platos-destacados .plato:first-child { border-top: 1px solid rgba(240, 207, 134, .16); }
+#destacados .platos-destacados .plato-media, #destacados .platos-destacados .plato-etiquetas { display: none !important; }
+#destacados .platos-destacados .plato-linea { display: flex; align-items: baseline; justify-content: flex-start; gap: var(--e0); }
+#destacados .platos-destacados .plato-nombre { margin: 0; font-size: var(--t-l); font-weight: 400; color: var(--crema); letter-spacing: .02em; }
+#destacados .platos-destacados .plato-puntos { display: block !important; flex: 1; min-width: var(--e3); border-bottom: 1px dotted rgba(240, 207, 134, .5); transform: translateY(-.3em); }
+#destacados .platos-destacados .plato-precio { color: var(--oro-pp); font-size: var(--t-l); white-space: nowrap; }
+#destacados .platos-destacados .plato-desc { margin: var(--e-1) 0 0; font-style: italic; font-size: var(--t-s); letter-spacing: .02em; color: rgba(242, 230, 208, .62); }
+#destacados .ver-carta { margin-top: var(--e3); text-align: center; }
+#destacados .ver-carta .boton { background: transparent; color: var(--oro-pp); border: 1px solid rgba(240, 207, 134, .6); box-shadow: none;
+  letter-spacing: .236em; transition: background .4s ease, color .4s ease; }
+#destacados .ver-carta .boton:hover { background: var(--oro-pp); color: var(--pz); }
+#destacados > .seccion-in { padding-bottom: var(--e4); }
+
+/* ---- Galería: pase de fotos ---- */
+#galeria .gp-oculta { display: none !important; }
+#galeria .sobretitulo { text-align: center; }
+.gp { width: min(100%, 68rem); margin: var(--e3) auto 0; }
+.gp-marco { position: relative; aspect-ratio: 1.618 / 1; overflow: hidden; background: #000; box-shadow: 0 var(--e3) var(--e4) calc(var(--e3) * -1) rgba(0, 0, 0, .9); }
+.gp-marco::after { content: ""; position: absolute; inset: var(--e0); border: 1px solid rgba(240, 207, 134, .45); pointer-events: none; z-index: 2; }
+.gp-foto { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.8s ease; }
+.gp-foto img { display: block; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; transform: scale(1); }
+.gp-foto.activa { opacity: 1; z-index: 1; }
+.gp-foto.activa img { animation: gpZoom 9s ease-out both; }
+@keyframes gpZoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+.gp-flecha { position: absolute; z-index: 3; top: 50%; width: var(--e4); height: var(--e4); margin-top: calc(var(--e4) / -2); border: 0; background: none; cursor: pointer; opacity: .75; transition: opacity .3s ease; }
+.gp-flecha::before { content: ""; position: absolute; left: 50%; top: 50%; width: var(--e1); height: var(--e1); border: solid var(--oro-pp); border-width: 1px 1px 0 0;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, .9)); }
+.gp-prev { left: var(--e1); } .gp-prev::before { transform: translate(-30%, -50%) rotate(-135deg); }
+.gp-next { right: var(--e1); } .gp-next::before { transform: translate(-70%, -50%) rotate(45deg); }
+.gp-flecha:hover, .gp-flecha:focus-visible { opacity: 1; }
+.gp-puntos { display: flex; justify-content: center; gap: var(--e1); margin-top: var(--e2); }
+.gp-punto { width: 7px; height: 7px; padding: 0; border: 1px solid rgba(240, 207, 134, .7); background: transparent; transform: rotate(45deg); cursor: pointer; transition: background .4s ease; }
+.gp-punto.activo { background: var(--oro-pp); box-shadow: 0 0 8px rgba(255, 214, 130, .7); }
+#galeria > .seccion-in { padding-bottom: calc(var(--e4) * 1.618); }
+@media (max-width: 699px) { .gp-marco { aspect-ratio: 1 / 1.236; } .gp-flecha { width: var(--e3); height: var(--e3); margin-top: calc(var(--e3) / -2); } }
+@media (prefers-reduced-motion: reduce) { .gp-foto { transition: none; } .gp-foto.activa img { animation: none; } }
+
+/* ---- Contacto en la noche ---- */
+#contacto .contacto-in { padding-bottom: var(--e3); }
+#contacto p, #contacto .horas dt, #contacto .horas dd { color: rgba(242, 230, 208, .82); }
+#contacto a { color: var(--oro-pp); text-decoration-color: rgba(240, 207, 134, .4); }
+#contacto a:hover { text-decoration-color: var(--oro-pp); }
+#contacto .horas > * { border-color: rgba(240, 207, 134, .18) !important; }
+#contacto .minimapa iframe { border: 1px solid rgba(240, 207, 134, .45); border-radius: 0; filter: grayscale(.55) sepia(.2) brightness(.92) contrast(1.02); }
+#contacto .minimapa figcaption { color: rgba(242, 230, 208, .62); }
+
+/* ajustes tras la revisión en pantalla */
+.gp-foto { aspect-ratio: auto !important; width: 100%; height: 100%; background: #000; }
+#menus + #lugar .lugar-in, #lugar .lugar-in { padding-top: calc(var(--e4) * 2.618) !important; }
+#lugar, #destacados, #galeria, #contacto { border: 0 !important; box-shadow: none !important; }
+/* sin rendijas claras entre apartados (el fondo crema del body asomaba en el borde de un píxel) */
+body { background-color: var(--pz); }
+#menus + #lugar, #lugar { background-color: var(--pz) !important; }
+
+/* ===== 2026-12-16 · Petición del cliente: fuera de la zona de Navidad, la portada lleva el MISMO
+   fondo que el resto de páginas (papel y crema alternos, texto tinta, acentos dorados/erizo).
+   Se conservan la raya con estrellita, la foto de «Nuestra esencia», la carta impresa y el pase
+   de fotos; solo cambian fondos y colores de texto. El pie sigue en pizarra con sus estrellas. ===== */
+body { background-color: var(--papel); }
+#menus + #lugar, #lugar { background: var(--papel) !important; background-color: var(--papel) !important; color: var(--tinta); }
+#destacados { background: var(--crema) !important; color: var(--tinta); }
+#galeria { background: var(--papel) !important; color: var(--tinta); }
+#contacto { background: var(--crema) !important; color: var(--tinta); }
+#destacados > .luces-navidad { display: none; }
+#lugar .sobretitulo, #destacados .sobretitulo, #galeria .sobretitulo, #contacto .sobretitulo { color: var(--erizo); }
+#lugar h2, #destacados h2, #galeria h2, #contacto h2 { color: var(--tinta); }
+#lugar .sobretitulo + h2::after, #destacados h2::after { background: var(--erizo); }
+#lugar .lugar-texto { color: var(--suave); }
+#lugar .pilares { color: var(--castana); }
+#lugar .pilares li::before { color: var(--erizo); text-shadow: none; }
+#lugar .lugar-arte.con-foto { box-shadow: 0 var(--e2) var(--e3) calc(var(--e2) * -1) rgba(47, 32, 22, .35); }
+#destacados .platos-destacados .plato { border-bottom-color: var(--linea); }
+#destacados .platos-destacados .plato:first-child { border-top-color: var(--linea); }
+#destacados .platos-destacados .plato-nombre { color: var(--tinta); }
+#destacados .platos-destacados .plato-puntos { border-bottom-color: var(--erizo); }
+#destacados .platos-destacados .plato-precio { color: var(--castana); }
+#destacados .platos-destacados .plato-desc { color: var(--suave); }
+#destacados .ver-carta .boton { color: var(--castana); border-color: var(--erizo); }
+#destacados .ver-carta .boton:hover { background: var(--erizo); color: var(--papel); }
+.gp-marco { box-shadow: 0 var(--e2) var(--e3) calc(var(--e2) * -1) rgba(47, 32, 22, .35); }
+.gp-punto { border-color: var(--erizo); }
+.gp-punto.activo { background: var(--erizo); box-shadow: none; }
+#contacto p, #contacto .horas dt, #contacto .horas dd { color: var(--tinta); }
+#contacto .horas dd { color: var(--castana); }
+#contacto a { color: var(--castana); text-decoration-color: rgba(122, 82, 48, .4); }
+#contacto a:hover { text-decoration-color: var(--castana); }
+#contacto .horas > * { border-color: var(--linea) !important; }
+#contacto .minimapa iframe { border-color: var(--linea); filter: none; }
+#contacto .minimapa figcaption { color: var(--suave); }
+
+/* ===== 2026-12-16 · Apartado «Inicio» (antes «Nuestra esencia»): ubicación, el pueblo, los
+   peregrinos y la naturaleza, con un botón a la carta. Textos en datos.js › inicio.
+   Solo colores de la casa (papel, tinta, suave, castaña, erizo) y medidas del SISTEMA ÁUREO. ===== */
+
+/* (el botón .boton-carta está en estilo.css: lo usan también Reservas) */
+/* los cuatro temas (16-dic, 2.ª versión, el cliente lo veía escueto): filas alternas foto 1,618 : texto 1,
+   cada una con su hueco de foto (images/inicio/<tema>.jpg); al final, franja de 3 fotos del pueblo. */
+#lugar .lugar-in { padding-bottom: var(--e4) !important; }
+.inicio-temas { margin: 0 auto; padding: 0 var(--e2) calc(var(--e4) * 1.618); max-width: 72rem; display: grid; gap: calc(var(--e4) * 1.618); }
+.it-fila { display: grid; grid-template-columns: 1fr; gap: var(--e3); align-items: center; }
+.it-foto { position: relative; margin: 0; aspect-ratio: 1.618 / 1; overflow: hidden; background: linear-gradient(160deg, #ece1c8, #ddd0b3);
+  box-shadow: 0 var(--e2) var(--e3) calc(var(--e2) * -1) rgba(47, 32, 22, .35); }
+.it-foto::after { content: ""; position: absolute; inset: var(--e0); border: 1px solid rgba(185, 130, 47, .5); pointer-events: none; z-index: 2; }
+.it-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.it-hueco { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-1);
+  color: var(--castana); text-align: center; padding: var(--e2); }
+.it-hueco > span { font: italic 400 var(--t-m) var(--serif); letter-spacing: .02em; }
+.it-hueco small { font-size: var(--t-s); color: var(--suave); letter-spacing: .04em; }
+.it-hueco-ico { width: var(--e4); height: var(--e4); margin-bottom: var(--e0); fill: none; stroke: var(--erizo); stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; opacity: .618; }
+.it-texto { max-width: 34rem; }
+.it-ico { display: block; width: var(--e3); height: var(--e3); margin-bottom: var(--e1); fill: none; stroke: var(--erizo);
+  stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.it-num { margin: 0 0 var(--e-1); font: 400 var(--t-s) var(--serif); letter-spacing: .382em; color: var(--erizo); }
+.it-texto h3 { margin: 0 0 var(--e1); font: 400 var(--t-2xl) var(--serif); color: var(--tinta); letter-spacing: .01em; line-height: 1.236; }
+.it-texto h3::after { content: ""; display: block; width: var(--raya); height: 1px; margin-top: var(--e1); background: var(--erizo); }
+.it-texto p:not(.it-num) { margin: 0 0 var(--e1); font-size: var(--t-m); line-height: var(--interlinea); color: var(--suave); }
+.it-texto .it-enlace a { color: var(--castana); text-underline-offset: 3px; text-decoration-color: rgba(122, 82, 48, .4); }
+.it-franja { text-align: center; }
+.it-franja-fotos { display: grid; grid-template-columns: 1fr; gap: var(--e2); margin-top: var(--e2); }
+.it-franja .it-foto { aspect-ratio: 1 / 1.236; }
+@media (min-width: 700px) { .it-franja-fotos { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 860px) {
+  .it-fila { grid-template-columns: 1.618fr 1fr; gap: var(--e4); }
+  .it-fila.it-inversa { grid-template-columns: 1fr 1.618fr; }
+  .it-fila.it-inversa .it-foto { order: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .boton-carta, .boton-carta .bc-marco, .boton-carta .bc-texto::before, .boton-carta .bc-texto::after { transition: none; } }

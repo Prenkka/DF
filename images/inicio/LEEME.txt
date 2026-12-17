@@ -1,0 +1,15 @@
+FOTOS DEL APARTADO «INICIO» DE LA PORTADA
+Pon aquí las fotos con estos nombres exactos (en .jpg) y aparecerán solas en su hueco:
+
+  ubicacion.jpg   -> Dónde estamos (fachada, entrada, calle...)
+  pueblo.jpg      -> El pueblo (Calle Real, casas de piedra, santuario...)
+  peregrinos.jpg  -> Los peregrinos (Puente de los Peregrinos, Camino...)
+  naturaleza.jpg  -> La naturaleza (castaños, río Meruelo, montañas...)
+
+  paisaje-1.jpg, paisaje-2.jpg, paisaje-3.jpg -> franja «Molinaseca en imágenes»
+
+Medidas recomendadas:
+  - las cuatro primeras, horizontales 1,618 : 1 (por ejemplo 1600 x 989 px)
+  - las tres de paisaje, verticales 1 : 1,236 (por ejemplo 1000 x 1236 px)
+Si la foto no tiene esa proporción no pasa nada: se recorta sola por el centro.
+Usa fotos propias o con permiso.

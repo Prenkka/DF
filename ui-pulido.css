@@ -1,0 +1,131 @@
+/* ===== 2026-12-16 · PULIDO UI (UI Designer) =====
+   Capa aditiva, enlazada al final de cada página. Solo variables existentes
+   (escala áurea --e*, --t-*, paleta castaña/nuez/papel/erizo/miel/pizarra).
+   Para deshacer: quitar el <link> a ui-pulido.css de cada página. */
+
+/* 1 · Espacios: el fundido del hero va abajo, sin franja ni borde arriba */
+section.hero.hero-espacios::after, section.hero.hero-espacios.con-foto::after { inset: auto 0 0 0 !important; border: 0 !important; box-shadow: none !important; outline: 0 !important; }
+
+/* 2 · Inicio: sin rutas de archivo ni marcos vacíos; si falta la foto, solo texto */
+.it-hueco small { display: none; }
+/* (las fotos son lazy: ui-pulido.js marca .it-sin-foto cuando el archivo no existe) */
+.it-foto.it-sin-foto { display: none; }
+.it-franja:not(:has(.it-foto:not(.it-sin-foto))) { display: none; }
+.it-fila:has(.it-sin-foto) { grid-template-columns: 1fr; max-width: 38.2rem; margin-inline: auto; }
+
+/* 4 · Índices fijos bajo la cabecera; en móvil, una sola fila deslizable */
+.zonas-nav, .ge-indice-caja { position: sticky; top: var(--alto-cab, calc(var(--e4) + var(--e2) + var(--e-1))); z-index: 20; }
+html:has(.zonas-nav, .ge-indice-caja) { scroll-padding-top: calc(var(--alto-cab, 6.236rem) + var(--e4)); }
+@media (max-width: 699px) {
+  .ge-indice, .zonas-nav .seccion-in { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: var(--e2);
+    padding: var(--e0) var(--e1); scroll-snap-type: x proximity; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--e1), #000 calc(100% - var(--e3)), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 var(--e1), #000 calc(100% - var(--e3)), transparent 100%); }
+  .ge-indice::-webkit-scrollbar, .zonas-nav .seccion-in::-webkit-scrollbar { display: none; }
+  .ge-indice a, .zonas-nav a { flex: none; scroll-snap-align: start; font-size: var(--t-s); padding: var(--e0) 0; }
+}
+
+/* 5 · Foco de teclado común (no pisa los focos propios de cada componente) */
+:where(a, button, summary, [tabindex]):focus-visible { outline: 1px solid var(--erizo); outline-offset: var(--e-1); }
+:where(.cabecera, .pie, .ge-oscuro, .menus, .ev-cta, .hero) :where(a, button):focus-visible { outline-color: var(--miel); }
+
+/* 6 · Espacios: botones de zona de la misma familia que .boton-carta */
+.zona .boton { font-size: var(--t-s); padding: var(--e1) var(--e3); border-color: var(--erizo); color: var(--castana); transition: background .618s ease, color .618s ease; }
+.zona .boton-lleno { background: var(--castana); border-color: var(--castana); color: var(--papel); }
+.zona .boton:hover, .zona .boton:focus-visible { background: var(--castana); color: var(--papel); }
+.zona .boton-lleno:hover, .zona .boton-lleno:focus-visible { background: var(--nuez); border-color: var(--nuez); }
+
+/* 8 · Zonas táctiles cómodas */
+.idioma { min-width: var(--e3); min-height: var(--e3); }
+.hamb { width: var(--e3); height: var(--e3); }
+.pie-iconos a { min-height: var(--e3); }  /* los círculos de redes (.pie-redes) se quedan como estaban */
+
+
+/* 11 · Móvil: botón «Llamar» siempre a mano */
+.llamar-flotante { display: none; }
+@media (max-width: 699px) {
+  .llamar-flotante { display: inline-flex; position: fixed; right: var(--e1); bottom: var(--e1); z-index: 25; padding: var(--e0) var(--e2);
+    min-height: var(--e3); align-items: center; background: var(--pizarra); color: var(--miel); border: 1px solid var(--miel);
+    font: 400 var(--t-s) var(--serif); letter-spacing: .236em; text-transform: uppercase; text-decoration: none; }
+}
+
+/* 12 · Reservas: centrada y con «Llamar» como gesto principal */
+.res-sencilla .res-in { margin-inline: auto; }
+.res-llamar .boton-carta { background: var(--castana); color: var(--papel); border-color: var(--castana); }
+.res-llamar .boton-carta .bc-texto::before, .res-llamar .boton-carta .bc-texto::after { color: var(--miel); }
+.res-llamar .boton-carta:hover, .res-llamar .boton-carta:focus-visible { background: var(--nuez); }
+
+/* 16 · Interlineado del lema */
+.hero-lema { line-height: var(--interlinea); }
+
+/* 2026-12-16 · segunda tanda (aprobada) */
+/* «Eventos» en dorado solo en las páginas de eventos (activa o de su grupo) */
+.nav .nav-eventos:not(.nav-activa):not([aria-current="page"]) { color: inherit; }
+.nav .nav-grupo-activo > .nav-eventos.nav-eventos.nav-eventos { color: var(--miel); }
+/* Grandes eventos: la foto queda bajo el índice, sin la marca del dibujo */
+.hero-menus .hero-arte { display: none; }
+
+/* ===== 2026-12-16 · tercera tanda: web más dinámica (UI Designer) ===== */
+/* Visor de fotos: fundido, flechas redondas, pie de foto */
+.mix-visor:not([hidden]) { animation: uiVelo .618s ease both; }
+@keyframes uiVelo { from { opacity: 0; } }
+.mix-visor .ui-visor-ant, .mix-visor .ui-visor-sig { display: none; top: 50%; right: auto; transform: translateY(-50%);
+  width: var(--e3); height: var(--e3); border: 1px solid rgba(227, 192, 124, .45); border-radius: 50%; font-size: 0; transition: border-color .382s ease; }
+.mix-visor.ui-visor-varias .ui-visor-ant, .mix-visor.ui-visor-varias .ui-visor-sig { display: grid; place-items: center; }
+.mix-visor .ui-visor-ant { left: var(--e2); }
+.mix-visor .ui-visor-sig { left: auto; right: var(--e2); }
+.mix-visor .ui-visor-ant:hover, .mix-visor .ui-visor-sig:hover { border-color: var(--miel); }
+.mix-visor .ui-visor-ant::before, .mix-visor .ui-visor-sig::before { content: ""; width: var(--e0); height: var(--e0); border-left: 1px solid var(--miel); border-top: 1px solid var(--miel); }
+.mix-visor .ui-visor-ant::before { transform: translateX(25%) rotate(-45deg); }
+.mix-visor .ui-visor-sig::before { transform: translateX(-25%) rotate(135deg); }
+.ui-visor-pie { position: absolute; left: 0; right: 0; bottom: var(--e1); margin: 0; text-align: center; pointer-events: none;
+  color: var(--crema); font: italic 400 var(--t-s) var(--serif); letter-spacing: .06em; }
+@media (max-width: 699px) { .mix-visor .ui-visor-ant { left: var(--e0); } .mix-visor .ui-visor-sig { right: var(--e0); } }
+@media (prefers-reduced-motion: reduce) { .mix-visor:not([hidden]) { animation: none; } }
+
+/* Índices fijos: sección actual */
+.zonas-nav a { border-bottom: 1px solid transparent; transition: color .618s ease, border-color .618s ease; }
+.ge-indice a.ui-actual, .zonas-nav a.ui-actual { color: var(--castana); border-bottom-color: var(--erizo); }
+
+/* Aparición suave: al imprimir, todo visible */
+@media print { .mix-revela { opacity: 1 !important; transform: none !important; } }
+
+/* Cabecera que se compacta al bajar (escritorio, subpáginas) */
+@media (min-width: 860px) {
+  body.fusion .cabecera .marca-logo img { transition: opacity .4s ease, height .618s ease; }
+  body.fusion .cabecera:not(.arriba) .marca-logo img { height: var(--e4); }
+}
+@media (prefers-reduced-motion: reduce) { body.fusion .cabecera .marca-logo img { transition: none; } }
+
+/* «Llamar» flotante: aparece tras el hero; no en Reservas; Reservas en una línea */
+@media (max-width: 699px) {
+  .llamar-flotante { transition: opacity .618s ease, transform .618s ease, visibility 0s linear 0s; }
+  .llamar-flotante.ui-oculto { opacity: 0; visibility: hidden; transform: translateY(var(--e0)); transition-delay: 0s, 0s, .618s; }
+  body:has(.res-sencilla) .llamar-flotante { display: none; }
+  .pie { padding-bottom: calc(var(--e4) + var(--e2)); }
+  .res-llamar .boton-carta { width: 100%; min-width: 0; padding-inline: var(--e1); letter-spacing: .146em; white-space: nowrap; }
+}
+
+/* Volver arriba */
+.ui-arriba { position: fixed; right: var(--e2); bottom: var(--e2); z-index: 24; width: var(--e3); height: var(--e3); padding: 0;
+  display: grid; place-items: center; border: 1px solid rgba(227, 192, 124, .45); border-radius: 50%; background: var(--pizarra);
+  color: var(--miel); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(var(--e0));
+  transition: opacity .618s ease, transform .618s ease, visibility 0s linear .618s, border-color .382s ease; }
+.ui-arriba span { width: var(--e0); height: var(--e0); border-left: 1px solid currentColor; border-top: 1px solid currentColor; transform: translateY(25%) rotate(45deg); }
+.ui-arriba.ui-arriba-ve { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.ui-arriba:hover, .ui-arriba:focus-visible { border-color: var(--miel); }
+@media (max-width: 699px) { .ui-arriba { right: var(--e1); bottom: calc(var(--e1) + var(--e3) + var(--e0)); } }
+
+/* Inicio sin fotos: rejilla 2×2 en escritorio (vuelve sola a filas cuando haya fotos) */
+@media (min-width: 860px) {
+  .inicio-temas:not(:has(.it-foto:not(.it-sin-foto))) { display: grid; align-items: start; grid-template-columns: 1fr 1fr; gap: var(--e4); max-width: 61.8rem; margin-inline: auto; }
+  .inicio-temas:not(:has(.it-foto:not(.it-sin-foto))) .it-fila { max-width: none; margin: 0; align-content: start; }
+  .inicio-temas .it-franja { grid-column: 1 / -1; }
+}
+
+/* Mismo ritmo en todos los hover */
+.boton, .nav a, .ge-indice a, .colab-hotel-web, .colab-hotel-logo, .pie-iconos a, .pie-direccion a, .pie-redes a { transition-duration: .382s; transition-timing-function: ease; }
+
+/* Separadores de zona sin «·» al principio de línea */
+.zona-partes li + li::before { content: none; }
+.zona-partes li:not(:last-child)::after { content: "·"; color: var(--erizo); margin: 0 var(--e0); }

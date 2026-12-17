@@ -295,7 +295,7 @@ body.fusion .cabecera.arriba::after { opacity: 1; }
 .menus .seccion-in { position: relative; z-index: 2; }
 .eclipse { --d: min(54rem, 150vw); position: absolute; left: 50%; top: 62%; width: var(--d); height: var(--d); transform: translate(-50%, -50%); z-index: 0; pointer-events: none; }
 .eclipse i { position: absolute; inset: 0; border-radius: 50%; display: block; }
-.ec-sol { background: radial-gradient(circle, #fff6dc 0 62%, #f1d28c 74%, #c9973f 100%); box-shadow: 0 0 40px 10px rgba(255, 226, 160, .55), 0 0 90px 24px rgba(227, 160, 70, .35); animation: ec-pulso 9s ease-in-out infinite; }
+.ec-sol { background: radial-gradient(circle, #fff6dc 0 62%, #f1d28c 74%, var(--erizo) 100%); box-shadow: 0 0 40px 10px rgba(255, 226, 160, .55), 0 0 90px 24px rgba(227, 160, 70, .35); animation: ec-pulso 9s ease-in-out infinite; }
 .ec-rayos { inset: -35%; background: repeating-conic-gradient(from 0deg, rgba(255, 226, 160, .0) 0 7deg, rgba(255, 226, 160, .13) 9deg, rgba(255, 226, 160, 0) 12deg); -webkit-mask: radial-gradient(circle, transparent 28%, #000 36%, transparent 68%); mask: radial-gradient(circle, transparent 28%, #000 36%, transparent 68%); filter: blur(3px); animation: ec-gira 120s linear infinite; }
 .ec-luna { background: radial-gradient(circle at 40% 38%, #1d140c, #0b0704 70%); transform: scale(.972) translate(1.4%, -.8%); animation: ec-luna 22s ease-in-out infinite; }
 @keyframes ec-luna { 0%, 100% { transform: scale(.972) translate(20%, -9%); } 50% { transform: scale(.972) translate(1.4%, -.8%); } }
@@ -1152,3 +1152,203 @@ body.fusion .cabecera.arriba .marca-logo img { opacity: 1; }
 
 /* Iconos incrustados en el CSS (data:) para que se vean también abriendo la web desde el disco (file://),
    donde Chrome bloquea las máscaras cargadas desde archivo. */
+
+/* ===== 2026-12-15 · Espacios: enlace del hotel integrado (sin subrayado) =====
+   Logo y texto forman una sola pieza: placa papel con filete fino, raya vertical dorada
+   entre logo y texto y una flecha que avanza al pasar el ratón. Medidas de la escala áurea. */
+.zona-enlace { text-align: center; }
+.zona-hotel { gap: 0; padding: var(--e0) var(--e2) var(--e0) var(--e1); background: var(--papel); border: 1px solid var(--linea); border-radius: 2px;
+  transition: border-color .6s ease, box-shadow .6s ease; }
+.zona-hotel img { height: var(--e3); width: auto; display: block; }
+.zona-hotel .zona-hotel-txt { border: 0; padding: 0 0 0 var(--e1); margin-left: var(--e1); border-left: 1px solid var(--erizo); line-height: var(--e3); color: var(--tinta); }
+.zona-hotel .zona-hotel-flecha { border: 0; padding: 0; margin-left: var(--e0); color: var(--erizo); font-size: var(--t-m); letter-spacing: 0; transition: transform .6s ease; }
+.zona-hotel:hover { border-color: var(--erizo); box-shadow: 0 .618rem 1.618rem -1rem rgba(20, 23, 26, .3); }
+.zona-hotel:hover .zona-hotel-txt { color: var(--tinta); }
+.zona-hotel:hover .zona-hotel-flecha { transform: translateX(var(--e-1)); }
+@media (max-width: 599px) { .zona-hotel { flex-wrap: nowrap; padding: var(--e0) var(--e1); text-align: left; } .zona-hotel img { height: var(--e2); } .zona-hotel .zona-hotel-txt { letter-spacing: .12em; line-height: 1.272; padding-left: var(--e0); margin-left: var(--e0); } }
+@media (prefers-reduced-motion: reduce) { .zona-hotel, .zona-hotel .zona-hotel-flecha { transition: none; } }
+
+/* 2026-12-16 · Logo del hotel más grande y limpio en su placa (recortado, sin fondo blanco:
+   images/colaboradores/no-mad-green-hotel-placa.png). Alto = --e3 · φ en ordenador. */
+.zona-hotel { padding: var(--e1) var(--e2); }
+.zona-hotel img { height: calc(var(--e3) * .618 * 2); width: auto; }
+.zona-hotel .zona-hotel-txt { margin-left: var(--e2); padding-left: var(--e2); line-height: var(--e3); }
+@media (max-width: 599px) {
+  .zona-hotel { flex-wrap: wrap; justify-content: center; padding: var(--e1); row-gap: var(--e0); }
+  .zona-hotel img { height: var(--e3); }
+  .zona-hotel .zona-hotel-txt { flex-basis: 100%; order: 3; margin: 0; padding: var(--e0) 0 0; border-left: 0; border-top: 1px solid var(--erizo); text-align: center; line-height: var(--interlinea); }
+  .zona-hotel .zona-hotel-flecha { display: none; }
+}
+
+/* ===== 2026-12-16 · Menús de eventos: de arriba abajo y el segundo «a elegir» bien visible =====
+   Entrantes, segundo y postre van uno debajo de otro, centrados, en una columna de lectura.
+   El segundo son dos tarjetas (pez / filete dibujados en línea dorada en vez de «Pescado» / «Carne»)
+   con una «o» en círculo entre ellas, para que se vea que se elige una de las dos. */
+.evm-menu .evm-cuerpo { grid-template-columns: 1fr; gap: var(--e3); max-width: calc(var(--e4) * 8); margin: 0 auto; text-align: center; }
+.evm-menu .evm-bloque h4 { display: flex; align-items: center; justify-content: center; gap: var(--e0); margin-bottom: var(--e1); }
+.evm-menu .evm-bloque h4::before, .evm-menu .evm-bloque h4::after { content: ""; width: var(--raya); height: 1px; background: var(--erizo); opacity: .618; }
+.evm-menu .evm-bloque li { padding: var(--e0) 0; line-height: var(--interlinea); }
+.evm-eleccion { display: grid; justify-items: stretch; }
+.evm-opcion { display: grid; grid-template-columns: var(--e4) 1fr; align-items: center; gap: var(--e1); text-align: left;
+  padding: var(--e1) var(--e2); background: var(--crema); border: 1px solid var(--linea); border-radius: 2px; transition: border-color .6s ease; }
+.evm-opcion:hover { border-color: var(--erizo); }
+.evm-opcion p { line-height: var(--interlinea); }
+.evm-icono { display: flex; justify-content: center; color: var(--erizo); }
+.evm-icono svg { width: var(--e4); height: auto; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.evm-icono svg .lleno { fill: currentColor; stroke: none; }
+.evm-menu .evm-o { position: relative; display: flex; justify-content: center; margin: calc(var(--e0) * -1) 0; z-index: 1; font-style: italic; }
+.evm-menu .evm-o::before, .evm-menu .evm-o::after { display: none; }
+.evm-o span { display: grid; place-items: center; width: var(--e3); height: var(--e3); border-radius: 50%; background: var(--papel); border: 1px solid var(--erizo); color: var(--erizo); font-size: var(--t-l); line-height: 1; }
+@media (max-width: 599px) {
+  .evm-opcion { grid-template-columns: var(--e3) 1fr; gap: var(--e0); padding: var(--e1); }
+  .evm-icono svg { width: var(--e3); }
+}
+@media (prefers-reduced-motion: reduce) { .evm-opcion { transition: none; } }
+
+/* ===== 2026-12-16 · Alérgenos al pie de cada menú de eventos =====
+   Los mismos iconos de la carta, en dorado (erizo) sobre papel, con su nombre debajo. */
+.evm-alergenos { --ico-bg: var(--papel); max-width: calc(var(--e4) * 8); margin: var(--e3) auto 0; padding-top: var(--e2); border-top: 1px solid var(--linea); text-align: center; }
+.evm-alergenos h4 { display: flex; align-items: center; justify-content: center; gap: var(--e0); margin: 0 0 var(--e1); font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; font-weight: 600; color: var(--erizo); }
+.evm-alergenos h4::before, .evm-alergenos h4::after { content: ""; width: var(--raya); height: 1px; background: var(--erizo); opacity: .618; }
+.evm-alergenos ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e1) var(--e2); }
+.evm-alergenos li { display: grid; justify-items: center; gap: var(--e-1); width: var(--e4); }
+.evm-alergenos .alerg { width: var(--e3); height: var(--e3); color: var(--erizo); background: transparent; border-color: var(--erizo); cursor: default; }
+.evm-alergenos .alerg::after { display: none; }
+.evm-alerg-n { font-size: var(--t-s); color: var(--suave); line-height: 1.272; }
+.evm-alerg-aviso { margin: var(--e1) 0 0; font-size: var(--t-s); font-style: italic; color: var(--suave); }
+@media (max-width: 599px) { .evm-alergenos ul { gap: var(--e0) var(--e1); } }
+.evm-alergenos { max-width: none; }
+.evm-alergenos ul { gap: var(--e1); }
+
+/* ===== 2026-12-16 · Menús de eventos: desplegable del segundo, pestaña infantil y colaboradores a dos columnas ===== */
+/* «Cómo servimos el segundo»: desplegable fino bajo las dos opciones. */
+.evm-desplegable { margin-top: var(--e2); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); text-align: left; }
+.evm-desplegable summary { display: flex; align-items: center; justify-content: center; gap: var(--e0); padding: var(--e0) 0; cursor: pointer; list-style: none;
+  font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; font-weight: 600; color: var(--suave); transition: color .6s ease; }
+.evm-desplegable summary::-webkit-details-marker { display: none; }
+.evm-desplegable summary:hover, .evm-desplegable[open] summary { color: var(--erizo); }
+.evm-desplegable summary:focus-visible { outline: 1px solid var(--erizo); outline-offset: 2px; }
+.evm-flecha { width: var(--e0); height: var(--e0); border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-25%) rotate(45deg); transition: transform .6s ease; }
+.evm-desplegable[open] .evm-flecha { transform: translateY(25%) rotate(-135deg); }
+.evm-desplegable ol { margin: 0; padding: 0 0 var(--e1) var(--e2); line-height: var(--interlinea); color: var(--suave); }
+.evm-desplegable li + li { margin-top: var(--e-1); }
+.evm-desplegable li::marker { color: var(--erizo); }
+.evm-desplegable[open] ol { animation: evmEntra .6s ease both; }
+/* Pestaña «Infantil»: separada por un filete y con una estrellita, en cursiva. */
+.evm-tab-ninos { position: relative; margin-left: var(--e1); }
+.evm-tab-ninos::before { content: ""; position: absolute; left: calc(var(--e1) * -.5); top: 25%; bottom: 25%; width: 1px; background: var(--linea); }
+.evm-tab-ninos .evm-tab-nombre { font-style: italic; }
+.evm-tab-ninos .evm-tab-nombre::before { content: "✦ "; color: var(--erizo); }
+.evm-menu-ninos { border-top-style: dashed; }
+.evm-ninos-etq { display: block; margin-bottom: var(--e-1); font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; font-weight: 600; font-style: italic; color: var(--erizo); }
+.evm-ninos-etq::before { content: "✦ "; }
+.evm-menu-ninos .evm-nota { margin: var(--e1) 0 0; font-style: italic; color: var(--suave); }
+@media (max-width: 599px) {
+  .evm-tab-ninos { margin-left: 0; }
+  .evm-tab-ninos::before { left: 0; }
+}
+/* Colaboradores: dos columnas, cada tarjeta con el logo arriba y el texto debajo. */
+#colaboradores .ev-intro-in { max-width: calc(var(--e4) * 14); }
+#colaboradores .lugar-texto { max-width: 46rem; margin-left: auto; margin-right: auto; }
+.colab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e2); margin-top: var(--e3); align-items: stretch; }
+.colab-grid .colab-hotel { max-width: none; margin: 0; grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: var(--e2); align-items: start; text-align: center; padding: var(--e2); }
+.colab-grid .colab-hotel-logo { max-width: calc(var(--e4) * 3.618); width: 100%; margin: 0 auto; height: calc(var(--e4) * 2); display: flex; align-items: center; justify-content: center; }
+.colab-grid .colab-hotel-logo img { max-height: 100%; width: auto; max-width: 100%; }
+@media (max-width: 799px) { .colab-grid { grid-template-columns: 1fr; } }
+.evm-extras[hidden] { display: none; }
+
+/* ===== 2026-12-16 · Eventos: «Bodega» con el logo debajo, y hueco de foto en los cuatro tipos de evento ===== */
+.vino-casa-corta { flex-direction: column; gap: var(--e0); }
+.vino-casa-corta a { border-bottom: 0; padding: 0; }
+.tipo-con-foto { padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+.tipo-foto img, .tipo-foto .tipo-hueco { display: block; width: 100%; aspect-ratio: 1.618 / 1; object-fit: cover; }
+.tipo-foto .tipo-hueco { display: grid; place-items: center; font-size: var(--t-s); }
+.tipo-texto { padding: var(--e2) var(--e2) var(--e2); }
+
+/* Página de Menús: cabecera con la foto de los menús (misma pieza que la de Espacios). */
+.hero-menus .hero-espacios-foto { object-position: 50% 61.8%; }
+section.hero.hero-menus::after { inset: auto 0 0 0; border: 0; }
+/* 2026-12-16 · Logo de Encima Wines más grande y nítido bajo «Bodega» (versión recortada y sin transparencia: encima-wines-nitido.png). */
+.vino-casa-corta img { height: var(--e4); }
+@media (max-width: 599px) { .vino-casa-corta img { height: var(--e3); } }
+
+/* ===== 2026-12-16 · Menús: sello DF de fondo y cabecera más limpia =====
+   1) Monograma DF (logo-negro.png) muy tenue en el centro de cada tarjeta de menú, a φ⁻¹ del ancho
+      útil, por encima del contenido pero sin estorbar (pointer-events: none; multiply).
+   2) Cabecera de Menús: foto horizontal nítida (filosofia-mesa-jardin.jpg, 1320 px; la anterior era
+      vertical de 792 px y se veía borrosa), sin el fundido marrón de abajo y con el velo pizarra
+      sólo a la izquierda para leer el texto. */
+.evm-menu { position: relative; }
+.evm-menu::after { content: ""; position: absolute; left: 50%; top: 50%; z-index: 2; pointer-events: none;
+  width: 61.8%; aspect-ratio: 375 / 360; max-height: 85.4%; transform: translate(-50%, -50%);
+  background: url("images/logo-negro.png") center / contain no-repeat; opacity: .045; mix-blend-mode: multiply; }
+.hero-menus .hero-espacios-foto { object-position: 61.8% 61.8%; }
+section.hero.hero-menus::after { background: none; height: 0; }
+.hero-menus::before { background: linear-gradient(90deg, rgba(20, 23, 26, .618) 0%, rgba(20, 23, 26, .382) 38.2%, rgba(20, 23, 26, 0) 61.8%); }
+@media (max-width: 699px) {
+  .hero-menus .hero-espacios-foto { object-position: 61.8% 50%; }
+  .evm-menu::after { width: 85.4%; }
+  .hero-menus::before { background: linear-gradient(180deg, rgba(20, 23, 26, .236) 0%, rgba(20, 23, 26, .5) 50%, rgba(20, 23, 26, .236) 100%); }
+}
+
+/* ===== 2026-12-16 · Estrellitas resplandecientes en el pie de todas las páginas (pie-estrellas.js).
+   Mismo efecto que el pie de la portada; las luces quedan detrás del texto. ===== */
+.pie.pie-estrellas { position: relative; isolation: isolate; }
+.pie.pie-estrellas > .luces-navidad { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
+
+
+/* ===== 2026-12-16 · Botón corporativo «.boton-carta» (Inicio → carta, Reservas → llamar) y
+   página Reservas sencilla con los datos de contacto. Colores de la casa y escala áurea. ===== */
+/* botón a la carta: doble marco fino (como el de la foto), estrellitas de cuatro puntas a los lados */
+.inicio-carta { margin: var(--e3) 0 0; }
+.boton-carta { position: relative; display: inline-flex; align-items: center; justify-content: center;
+  min-width: calc(var(--e4) * 3.618); padding: var(--e1) var(--e3); border: 1px solid var(--erizo);
+  font: 400 var(--t-s) var(--serif); letter-spacing: .236em; text-transform: uppercase; text-decoration: none;
+  color: var(--castana); background: transparent; transition: background .618s ease, color .618s ease; }
+.boton-carta .bc-marco { position: absolute; inset: var(--e-1); border: 1px solid rgba(185, 130, 47, .45); pointer-events: none;
+  transition: border-color .618s ease; }
+.boton-carta .bc-texto { display: inline-flex; align-items: center; gap: var(--e1); }
+.boton-carta .bc-texto::before, .boton-carta .bc-texto::after { content: ""; width: var(--e0); height: var(--e0); flex: none; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1Q10 10 19 10Q10 10 10 19Q10 10 1 10Q10 10 10 1Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1Q10 10 19 10Q10 10 10 19Q10 10 1 10Q10 10 10 1Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.boton-carta .bc-texto::before, .boton-carta .bc-texto::after { color: var(--erizo); transition: color .618s ease; }
+.boton-carta:hover, .boton-carta:focus-visible { background: var(--erizo); color: var(--papel); }
+.boton-carta:hover .bc-marco, .boton-carta:focus-visible .bc-marco { border-color: rgba(248, 238, 220, .618); }
+.boton-carta:hover .bc-texto::before, .boton-carta:hover .bc-texto::after,
+.boton-carta:focus-visible .bc-texto::before, .boton-carta:focus-visible .bc-texto::after { color: var(--papel); }
+
+.ico-lugar { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21.5S5.5 14.6 5.5 9.5a6.5 6.5 0 0 1 13 0c0 5.1-6.5 12-6.5 12Z'/%3E%3Ccircle cx='12' cy='9.5' r='2.4'/%3E%3C/svg%3E"); }
+.res-sencilla .res-in { max-width: 61.8rem; }
+.res-sencilla .res-intro { max-width: 38.2rem; }
+.res-llamar { margin: 0 0 var(--e4); }
+.res-datos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: var(--e3); }
+.res-datos li { padding-top: var(--e2); border-top: 1px solid var(--linea); }
+.res-datos .ico { width: var(--t-xl); height: var(--t-xl); color: var(--erizo); margin-bottom: var(--e0); }
+.res-datos h3, .res-horario h3 { margin: 0 0 var(--e0); font: 400 var(--t-l) var(--serif); color: var(--tinta); letter-spacing: .02em; }
+.res-datos p { margin: 0 0 var(--e-1); font-size: var(--t-m); line-height: var(--interlinea); color: var(--suave); }
+.res-datos a, .res-horario a { color: var(--castana); text-underline-offset: 3px; text-decoration-color: rgba(122, 82, 48, .4); }
+.res-datos li:has(a[data-link="tel2"][hidden]) p:has(a[data-link="tel2"]) { display: none; }
+.res-horario { margin-top: var(--e4); padding-top: var(--e2); border-top: 1px solid var(--linea); }
+.res-horario .horas { max-width: 38.2rem; }
+@media (min-width: 700px) { .res-datos { grid-template-columns: 1fr 1fr; gap: var(--e3) var(--e4); } }
+
+/* ===== 2026-12-16 · REVISIÓN DE MARCA (Brand Guardian) =====
+   Logotipo: «DF» y debajo solo «EVENTOS» (.marca-evento). En los textos, la marca de eventos se
+   escribe «De Floriana Eventos»; el restaurante, «De Floriana».
+   Colores oficiales, sin añadir otros:
+   · Oscuro: pizarra #14171a (cabecera, pie, portada y carta); bosque y nuez para la madera.
+     Las zonas de Navidad pueden ir en negro puro.
+   · Dorado: uno solo, miel #e3c07c, con su variante clara --oro #f0cf86 (sobre oscuro), su brillo
+     --oro-claro #fff1cc y su variante oscura erizo #b9822f (líneas y adornos, no texto sobre claro).
+   · Texto pequeño sobre crema o papel: castaña #7a5230 (contraste AA ≥ 4,5:1).
+   · Letra: DejaVu Serif en todo; ningún texto por debajo de --t-s. ===== */
+:root { --pizarra: #14171a; --oro: #f0cf86; --oro-claro: #fff1cc; }
+
+/* Contraste: el ocre (erizo) sobre crema o papel se leía a 2,7–2,9:1; en castaña pasa de 4,5:1. */
+html body :is(.sobretitulo.oscuro, .it-num, .colab-hotel-etq, .evm-importe, .evm-bloque h4, .evm-alergenos h4, .evm-o span,
+  .zona-hotel-flecha, .zonas-nav a span, .ge-precio, .ge-pr, .ge-h3pr, .ge-texto h3),
+html body :is(#lugar, #galeria, #destacados, #contacto) .sobretitulo { color: var(--castana); }
+
+/* Tamaño mínimo: nada por debajo de --t-s (.786rem). */
+.cat-meta, .etiqueta-rec, .ge-menu dt, .ge-menu-pr span { font-size: var(--t-s); }
