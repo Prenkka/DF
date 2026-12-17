@@ -188,3 +188,69 @@
   .cn-circulos { --d: 6.854rem; --g: var(--e0); }
   .cn-circulo:hover { transform: none; }
 }
+
+/* ===== 2026-12-17 · Órbita: círculos concéntricos alrededor de un sello DF en 3D =====
+   --S tamaño de la escena, --d círculo de apartado, --L sello del centro, --R radio del anillo.
+   La escena tiene perspectiva y se inclina con el puntero (carta-nueva.js › inclinar); el sello
+   va más «cerca» (translateZ) que los círculos, y estos más que los anillos de fondo. */
+.cn-orbita { --S: 38.2rem; --d: 8.5rem; --L: 11.09rem; --R: calc((var(--S) - var(--d)) / 2);
+  position: relative; width: var(--S); max-width: 100%; aspect-ratio: 1; margin: 0 auto; perspective: 1100px; touch-action: pan-y; }
+.cn-escena { --rx: 0deg; --ry: 0deg; position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: rotateX(calc(10deg + var(--rx))) rotateY(var(--ry)); transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+
+/* Anillos concéntricos de fondo */
+.cn-anillo { position: absolute; left: 50%; top: 50%; border-radius: 50%; translate: -50% -50%; pointer-events: none;
+  border: 1px solid rgba(185, 130, 47, .38); }
+.cn-anillo-1 { width: calc(var(--L) * 1.382); height: calc(var(--L) * 1.382); border-color: rgba(185, 130, 47, .5); }
+.cn-anillo-2 { width: calc(var(--R) * 2); height: calc(var(--R) * 2); border-style: dashed; animation: cnGira 120s linear infinite; }
+.cn-anillo-3 { width: calc(var(--R) * 2 + var(--d) * .618); height: calc(var(--R) * 2 + var(--d) * .618); border-color: rgba(185, 130, 47, .2); }
+@keyframes cnGira { to { rotate: 360deg; } }
+
+/* Sello DF en relieve */
+.cn-sello { position: absolute; left: 50%; top: 50%; width: var(--L); height: var(--L); margin: calc(var(--L) / -2) 0 0 calc(var(--L) / -2);
+  border-radius: 50%; transform: translateZ(70px); display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(circle at 35% 28%, #3a2a1c, var(--bosque) 62%, #120c07);
+  box-shadow: 0 0 0 3px var(--papel), 0 0 0 4px var(--erizo), 0 0 0 9px rgba(185, 130, 47, .12),
+    inset 0 2px 3px rgba(255, 231, 180, .18), inset 0 -6px 14px rgba(0, 0, 0, .55), 0 26px 40px -14px rgba(32, 23, 15, .7);
+  animation: cnFlota 6.18s ease-in-out infinite; }
+@keyframes cnFlota { 50% { transform: translateZ(84px) translateY(-4px); } }
+.cn-sello::after { content: ""; position: absolute; inset: 7%; border-radius: 50%; border: 1px solid rgba(240, 207, 134, .38); }
+.cn-sello-df { display: flex; flex-direction: column; align-items: center; color: var(--oro); line-height: .9;
+  font: 400 calc(var(--L) * .36)/.92 var(--serif); }
+.cn-sello-d, .cn-sello-f { display: block;
+  background: linear-gradient(180deg, var(--oro-claro) 0%, var(--oro) 42%, var(--erizo) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 #8a5e22) drop-shadow(0 2px 0 #6b471a) drop-shadow(0 3px 0 #4e3313) drop-shadow(0 8px 8px rgba(0, 0, 0, .55)); }
+.cn-sello-raya { display: block; width: calc(var(--L) * .52); height: 2px; margin: calc(var(--L) * .03) 0;
+  background: linear-gradient(90deg, transparent, var(--oro) 20%, var(--oro-claro) 50%, var(--oro) 80%, transparent);
+  box-shadow: 0 1px 0 #6b471a, 0 3px 6px rgba(0, 0, 0, .5); }
+.cn-sello-brillo { position: absolute; inset: -40%; background: linear-gradient(115deg, transparent 42%, rgba(255, 241, 204, .22) 50%, transparent 58%);
+  animation: cnBrillo 6.18s ease-in-out infinite; pointer-events: none; }
+@keyframes cnBrillo { 0%, 60% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
+
+/* Círculos en anillo (empiezan arriba y siguen las agujas del reloj) */
+.cn-pos { position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+  transform: rotate(var(--a)) translateY(calc(var(--R) * -1)) rotate(calc(var(--a) * -1)) translateZ(36px); transform-style: preserve-3d; }
+.cn-orbita .cn-circulo { --d: inherit; width: 100%; height: 100%; }
+.cn-orbita .cn-circulo:hover { transform: translateZ(18px) scale(1.04); }
+.cn-orbita .cn-circulo.activa { transform: translateZ(24px) scale(1.06); }
+.cn-circulos-caja { padding-bottom: var(--e1); }
+
+@media (max-width: 699px) {
+  .cn-orbita { --S: min(94vw, 24rem); --d: 5.854rem; --L: 6.854rem; }
+  .cn-orbita .cn-circulo { padding: var(--e-1); gap: 0; }
+  .cn-orbita .cn-circulo-nombre { font-size: var(--t-s); line-height: 1.236; }
+  .cn-orbita .cn-circulo-n, .cn-orbita .cn-circulo-mas { display: none; }
+  .cn-sello { box-shadow: 0 0 0 2px var(--papel), 0 0 0 3px var(--erizo), inset 0 -4px 10px rgba(0, 0, 0, .55), 0 16px 26px -10px rgba(32, 23, 15, .7); }
+  .cn-orbita .cn-circulo:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cn-escena { transition: none; }
+  .cn-sello, .cn-sello-brillo, .cn-anillo-2 { animation: none; }
+}
+/* (ajuste) Aire bajo «Elige un apartado» para el círculo de arriba, y en el móvil la órbita algo más
+   pequeña y menos profunda para que no roce los bordes de la pantalla. */
+.cn-orbita { margin-top: var(--e3); }
+@media (max-width: 699px) {
+  .cn-orbita { --S: min(84vw, 22rem); margin-top: var(--e2); perspective: 1400px; }
+  .cn-pos { transform: rotate(var(--a)) translateY(calc(var(--R) * -1)) rotate(calc(var(--a) * -1)) translateZ(18px); }
+}

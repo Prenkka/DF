@@ -112,6 +112,20 @@
     n.style.setProperty('--c', c[0]); n.style.setProperty('--ct', c[1]); n.style.setProperty('--ca', c[2]);
   }
 
+  // Efecto 3D: la escena se inclina hacia el puntero (máx. ~12°) y vuelve suave a su sitio al salir.
+  function inclinar(orbita, escena) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let pedido = 0, rx = 0, ry = 0;
+    const poner = () => { pedido = 0; escena.style.setProperty('--rx', rx.toFixed(2) + 'deg'); escena.style.setProperty('--ry', ry.toFixed(2) + 'deg'); };
+    orbita.addEventListener('pointermove', (e) => {
+      const r = orbita.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      ry = x * 24; rx = -y * 24;
+      if (!pedido) pedido = requestAnimationFrame(poner);
+    });
+    orbita.addEventListener('pointerleave', () => { rx = 0; ry = 0; if (!pedido) pedido = requestAnimationFrame(poner); });
+  }
+
   function abrir(id, desplazar) {
     abierta = id; animar = true; pintar();
     if (desplazar) {
@@ -132,13 +146,21 @@
     // 1 · Círculos de apartados (la carta anterior)
     const cir = el('div', 'cn-circulos-caja');
     cir.appendChild(el('p', 'cn-elige', t.elige));
-    // Panal: filas que se alternan (4 y 3 en pantalla grande; 2, 3 y 2 en el móvil), siempre centradas.
-    const panal = el('div', 'cn-circulos');
-    const patron = matchMedia('(max-width: 699px)').matches ? [2, 3] : [4, 3];
-    let fila = null, enFila = 0, nFila = 0;
+    // 2026-12-17 · Órbita: los círculos giran en anillo, concéntricos a un logo DF en 3D en el centro.
+    // Anillos finos de fondo, el sello DF en relieve y la escena se inclina siguiendo el ratón o el dedo.
+    const orbita = el('div', 'cn-orbita');
+    const escena = el('div', 'cn-escena');
+    for (let r = 1; r <= 3; r++) { const a = el('span', 'cn-anillo cn-anillo-' + r); a.setAttribute('aria-hidden', 'true'); escena.appendChild(a); }
+    const sello = el('div', 'cn-sello'); sello.setAttribute('role', 'img'); sello.setAttribute('aria-label', 'De Floriana');
+    sello.innerHTML = '<span class="cn-sello-brillo" aria-hidden="true"></span><span class="cn-sello-df" aria-hidden="true">' +
+      '<span class="cn-sello-d">D</span><span class="cn-sello-raya"></span><span class="cn-sello-f">F</span></span>';
+    escena.appendChild(sello);
+    orbita.appendChild(escena);
+    const panal = escena;
     cats.forEach((c, k) => {
-      if (!fila || enFila >= patron[nFila % 2]) { fila = el('div', 'cn-fila'); panal.appendChild(fila); if (k) nFila++; enFila = 0; }
-      enFila++;
+      const fila = el('div', 'cn-pos');
+      fila.style.setProperty('--a', (k * 360 / cats.length) + 'deg');
+      panal.appendChild(fila);
       const n = PLATOS().filter((p) => p.categoria === c.id).length;
       const b = el('button', 'cn-circulo' + (c.id === abierta ? ' activa' : '')); b.type = 'button';
       colorDe(b, k);
@@ -148,7 +170,8 @@
       b.addEventListener('click', () => abrir(c.id, true));
       fila.appendChild(b);
     });
-    cir.appendChild(panal);
+    cir.appendChild(orbita);
+    inclinar(orbita, escena);
 
     // 2 · Barra fija con el apartado que se está viendo
     const nav = el('nav', 'cn-nav'); nav.setAttribute('aria-label', t.cats);
