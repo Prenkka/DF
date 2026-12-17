@@ -23,3 +23,5 @@
   .carta-celeste .cc-grado { font-size: 9px; }
   .carta-celeste .cc-rosa { opacity: .8; }
 }
+/* 2026-12-17 · el cliente prefiere sin marco ni rosas de los vientos: solo el planisferio */
+.carta-celeste .cc-marco, .carta-celeste .cc-marco2, .carta-celeste .cc-fili, .carta-celeste .cc-rosa { display: none; }
