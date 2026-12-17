@@ -45,7 +45,7 @@
   // alterar el contenido ni las visuales del menú, y se reinsertan si el
   // menú se vuelve a pintar (p. ej. al cambiar de idioma).
   var FOTOS_NAVIDAD = [
-    ['images/navidad/navidad-paso1-pizarra.jpg', 'Primer paso: los cuatro bocados en pequeñas raciones sobre pizarra natural'],
+    ['images/navidad/navidad-paso1-pizarra.jpg?v=real1', 'Primer paso: los cuatro bocados sobre tabla de madera y hoja de plátano'],
     ['images/navidad/navidad-paso2-ravioli.jpg', 'Raviolí de puerro y perrotxicos, crema de foie y trufa'],
     ['images/navidad/navidad-paso3-rodaballo.jpg', 'Rodaballo a la brasa en pil pil de carabineros'],
     ['images/navidad/navidad-paso4-sorbete.jpg', 'Sorbete de mojito de granada, rojo y medio líquido, en copa de champán de culo estrecho'],

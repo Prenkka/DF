@@ -1,0 +1,69 @@
+/* ===== 2026-12-17 · ENCANTO: guiños discretos de la página principal (solo index.html) =====
+   Solo colores de la casa y escala áurea. Nada se mueve si el usuario pide menos movimiento. */
+
+/* 1 · La raya dorada de los títulos se traza al aparecer el texto (ui-pulido.js pone .mix-revela/.visible) */
+.ij-texto.mix-revela .ij-titulo::after { width: 0; transition: width 1.618s cubic-bezier(.22, .8, .25, 1) .618s; }
+.ij-texto.mix-revela.visible .ij-titulo::after { width: var(--raya); }
+
+/* 2 · Concha que se dibuja a mano */
+.ij-concha.enc-traza path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.618s cubic-bezier(.22, .8, .25, 1); }
+.ij-concha.enc-trazada path { stroke-dashoffset: 0; }
+
+/* 3 · Ruta: el punto se dora y aparece la distancia (no toca .ij-aqui ni .ij-meta, que tienen lo suyo) */
+.ij-ruta li { outline: none; }
+.ij-ruta li:not(.ij-aqui):not(.ij-meta)::before { transition: background-color .618s ease; }
+.ij-ruta li:not(.ij-aqui):not(.ij-meta):is(:hover, :focus-visible)::before { background-color: var(--erizo); }
+.ij-ruta li:focus-visible { color: var(--castana); text-decoration: underline 1px var(--erizo); text-underline-offset: var(--e-1); }
+.enc-km { display: block; font-style: italic; text-transform: none; letter-spacing: .04em; color: var(--erizo); }
+@media (min-width: 700px) and (hover: hover) {
+  .enc-km { position: absolute; left: 0; right: 0; top: 100%; opacity: 0; transform: translateY(calc(var(--e-1) * -1));
+    transition: opacity .618s ease, transform .618s ease; pointer-events: none; }
+  .ij-ruta li:is(:hover, :focus-visible) .enc-km { opacity: 1; transform: none; }
+}
+@media (max-width: 699px) { .enc-km { display: inline; margin-left: var(--e0); font-size: var(--t-s); } }
+
+/* 4 · Sello de la credencial (easter egg) */
+.ij-aqui { cursor: default; -webkit-user-select: none; user-select: none; }
+.enc-sello { position: absolute; z-index: 4; right: 8%; bottom: 18%; width: calc(var(--e4) * 1.618 * 1.618); pointer-events: none;
+  color: var(--castana); opacity: .88; mix-blend-mode: multiply; transform: rotate(-8deg);
+  animation: encSella .618s cubic-bezier(.22, .8, .25, 1) both; transition: opacity 1.618s ease; }
+.enc-sello svg { display: block; width: 100%; height: auto; overflow: visible; }
+.enc-sello circle, .enc-sello g path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.enc-sello circle + circle { stroke-width: 1; stroke-dasharray: 2 3; }
+.enc-sello text { fill: currentColor; font: 400 8.6px var(--serif); letter-spacing: .12em; }
+.enc-sello .enc-fecha { font-style: italic; font-size: 6.4px; letter-spacing: .04em; }
+.enc-sello.enc-sello-va { opacity: 0; }
+@keyframes encSella { 0% { opacity: 0; transform: rotate(-8deg) scale(1.382); } 61.8% { opacity: .95; transform: rotate(-8deg) scale(.97); } 100% { opacity: .88; transform: rotate(-8deg) scale(1); } }
+.enc-solo-lector { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 5 · Horario: el día de hoy y el estado de la chimenea */
+#contacto .hora-fila.enc-hoy dt { color: var(--castana); }
+#contacto .hora-fila.enc-hoy dt::before { content: ""; display: inline-block; width: var(--e-1); height: var(--e-1); margin-right: var(--e0);
+  border-radius: 50%; background: var(--erizo); vertical-align: middle; }
+.enc-fuego { margin: var(--e1) 0 0; font: italic 400 var(--t-m) var(--serif); line-height: var(--interlinea); color: var(--suave); }
+.enc-fuego.enc-encendida { color: var(--castana); }
+.enc-fuego.enc-encendida::before { content: ""; display: inline-block; width: var(--e-1); height: var(--e-1); margin-right: var(--e0); border-radius: 50%;
+  vertical-align: middle; background: var(--erizo); box-shadow: 0 0 0 var(--e-1) rgba(185, 130, 47, .18); animation: encBrasa 3.236s ease-in-out infinite; }
+@keyframes encBrasa { 0%, 100% { box-shadow: 0 0 0 var(--e-1) rgba(185, 130, 47, .18); } 50% { box-shadow: 0 0 var(--e0) var(--e-1) rgba(227, 192, 124, .32); } }
+
+/* 6 · Luz sobre el Meruelo: un reflejo lento cruza la foto al pasar el ratón (::before libre; ::after es el marco) */
+@media (hover: hover) {
+  .ij-foto-grande::before, .ij-foto-camino::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(105deg, transparent 38.2%, rgba(248, 238, 220, .16) 50%, transparent 61.8%);
+    transform: translateX(-100%); }
+  .ij-foto-grande:hover::before, .ij-foto-camino:hover::before { transform: translateX(100%); transition: transform 2.618s cubic-bezier(.22, .8, .25, 1); }
+}
+
+/* 7 · Despedida del pie */
+.enc-adios { margin: var(--e2) 0 var(--e1); font: italic 400 var(--t-m) var(--serif); letter-spacing: .06em; color: var(--miel);
+  opacity: 0; transition: opacity 2.618s ease; }
+.enc-adios.enc-adios-ve { opacity: .9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ij-texto.mix-revela .ij-titulo::after { transition: none; width: var(--raya); }
+  .enc-sello { animation: none; transition: none; }
+  .enc-fuego.enc-encendida::before { animation: none; }
+  .ij-foto-grande::before, .ij-foto-camino::before { display: none; }
+  .enc-km, .enc-adios, .ij-ruta li::before { transition: none; }
+  .enc-adios { opacity: .9; }
+}
