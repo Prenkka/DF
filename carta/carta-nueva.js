@@ -112,6 +112,39 @@
     n.style.setProperty('--c', c[0]); n.style.setProperty('--ct', c[1]); n.style.setProperty('--ca', c[2]);
   }
 
+  // 2026-12-17 (2) · Un dibujo de línea para cada apartado, con el trazo fino de los dibujos de la web
+  // (pez y filete de eventos). Cada uno tiene su gesto al pasar el ratón o tocarlo (carta-nueva.css › Emblemas):
+  // compartir: los tenedores se acercan · ensaladas: las hojas se mecen · panes: la tapa de la burger sube ·
+  // arroces: sale vapor de la paella · clásicos: se levanta la campana · brasas: las llamas avivan · postres: la cereza bota.
+  const CAPAS_LOGO = 14;
+  const EMBLEMA = {
+    compartir: '<svg viewBox="0 0 64 64"><ellipse cx="32" cy="38" rx="20" ry="8"/><ellipse cx="32" cy="36.5" rx="13" ry="4.6" class="fino"/>' +
+      '<circle cx="27" cy="35.5" r="2.4"/><circle cx="34" cy="34.5" r="2.4"/><circle cx="37" cy="38" r="2.4"/><circle cx="29.5" cy="39" r="2"/>' +
+      '<g class="m-izq"><path d="M10 14v9c0 2.5 1.5 4 3.5 4s3.5-1.5 3.5-4v-9M13.5 14v9M13.5 27v18"/></g>' +
+      '<g class="m-der"><path d="M50.5 45V27M50.5 27c-3.5 0-4.5-4.5-4.5-7.5S47.5 13 50.5 13s4.5 3.5 4.5 6.5-1 7.5-4.5 7.5"/></g></svg>',
+    ensaladas: '<svg viewBox="0 0 64 64"><path d="M10 34h44c0 11-9.5 18-22 18S10 45 10 34Z"/><path d="M24 52h16" class="fino"/>' +
+      '<g class="m-hoja h1"><path d="M22 34c-6-4-7-11-3-16 5 3 7 10 3 16Z"/><path d="M22 34c-2-5-2.5-9-3-16" class="fino"/></g>' +
+      '<g class="m-hoja h2"><path d="M32 34c-3-7-1-15 4-19 3 5 2 13-4 19Z"/><path d="M32 34c1-6 2.5-12 4-19" class="fino"/></g>' +
+      '<g class="m-hoja h3"><path d="M41 34c1-6 6-10 12-10-1 6-6 10-12 10Z"/></g><circle cx="27" cy="31" r="2.6" class="m-tomate"/></svg>',
+    panes: '<svg viewBox="0 0 64 64"><g class="m-tapa"><path d="M14 30c0-9 8-14 18-14s18 5 18 14Z"/><path d="M24 22l1 1M32 20l1 1M40 22l1 1" class="fino"/></g>' +
+      '<path d="M13 34c4 3 8-2 12 1s8-2 12 1 8-2 12-1"/><path d="M14 38.5h36" class="fino"/><rect x="14" y="41" width="36" height="5" rx="2.5"/>' +
+      '<path d="M15 49h34c0 3-2 5-5 5H20c-3 0-5-2-5-5Z"/></svg>',
+    arroces: '<svg viewBox="0 0 64 64"><path d="M4 40h8M52 40h8"/><path d="M12 38c0 6 9 10 20 10s20-4 20-10"/><ellipse cx="32" cy="38" rx="20" ry="6"/>' +
+      '<path d="M22 37l3-1M30 39l3-1M39 36.5l3 1M26 40.5l2 .5M37 40l2-.5" class="fino"/><circle cx="34" cy="36" r="1.6" class="lleno"/>' +
+      '<g class="m-vapor"><path d="M24 28c-3-3 3-5 0-9s3-5 0-8"/><path d="M32 27c-3-3 3-5 0-9s3-5 0-8"/><path d="M40 28c-3-3 3-5 0-9s3-5 0-8"/></g></svg>',
+    clasicos: '<svg viewBox="0 0 64 64"><path d="M8 46h48"/><path d="M12 50h40" class="fino"/>' +
+      '<g class="m-campana"><path d="M12 44c0-11 9-19 20-19s20 8 20 19Z"/><path d="M32 25v-3M29 22h6"/><path d="M19 38c1-5 4-8 8-9.5" class="fino"/></g>' +
+      '<g class="m-dentro"><ellipse cx="32" cy="43" rx="9" ry="2.6" class="fino"/></g></svg>',
+    brasas: '<svg viewBox="0 0 64 64"><path d="M10 44h44M10 50h44" /><path d="M16 44v6M26 44v6M38 44v6M48 44v6" class="fino"/>' +
+      '<g class="m-llama l1"><path d="M22 42c-5-3-5-9-1-13 0 3 2 4 3 4 0-5 2-8 5-10-1 5 4 8 4 13 0 3-2 5-4 6"/></g>' +
+      '<g class="m-llama l2"><path d="M36 42c-3-2-3-6 0-9 0 2 1.5 3 2.5 3 0-3 1.5-5 3.5-6-.5 3 3 5 3 8.5 0 2-1.5 3-3 3.5"/></g>' +
+      '<circle cx="18" cy="20" r="1" class="lleno m-chispa c1"/><circle cx="44" cy="16" r="1" class="lleno m-chispa c2"/></svg>',
+    postres: '<svg viewBox="0 0 64 64"><path d="M10 50h44"/><path d="M16 50V34l32-8v24"/><path d="M16 34l32-8M16 41l32-7" class="fino"/>' +
+      '<path d="M16 34c3 3 6-1 9 1.5s6-1.5 9 0 6-2 9 0 4-3 5-4" class="fino"/>' +
+      '<g class="m-cereza"><circle cx="34" cy="20" r="4"/><path d="M34 16c1-4 4-6 8-7" class="fino"/></g></svg>',
+    _: '<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="16"/><path d="M32 22v24M20 34h24" class="fino"/></svg>',
+  };
+
   // Efecto 3D: la escena se inclina hacia el puntero (máx. ~12°) y vuelve suave a su sitio al salir.
   function inclinar(orbita, escena) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -151,9 +184,15 @@
     const orbita = el('div', 'cn-orbita');
     const escena = el('div', 'cn-escena');
     for (let r = 1; r <= 3; r++) { const a = el('span', 'cn-anillo cn-anillo-' + r); a.setAttribute('aria-hidden', 'true'); escena.appendChild(a); }
-    const sello = el('div', 'cn-sello'); sello.setAttribute('role', 'img'); sello.setAttribute('aria-label', 'De Floriana');
-    sello.innerHTML = '<span class="cn-sello-brillo" aria-hidden="true"></span><span class="cn-sello-df" aria-hidden="true">' +
-      '<span class="cn-sello-d">D</span><span class="cn-sello-raya"></span><span class="cn-sello-f">F</span></span>';
+    // 2026-12-17 (2) · Logo DF de verdad en 3D y sin fondo: la misma letra repetida en capas a distinta
+    // profundidad (translateZ), las de detrás más oscuras, la de delante en oro. Gira despacio y con el ratón.
+    const sello = el('div', 'cn-sello cn-logo3d'); sello.setAttribute('role', 'img'); sello.setAttribute('aria-label', 'De Floriana');
+    let capas = '';
+    for (let i = CAPAS_LOGO - 1; i >= 0; i--) {
+      capas += '<span class="cn-capa' + (i === 0 ? ' cn-capa-frente' : '') + '" style="--i:' + i + '" aria-hidden="true">' +
+        '<span class="cn-sello-d">D</span><span class="cn-sello-raya"></span><span class="cn-sello-f">F</span></span>';
+    }
+    sello.innerHTML = '<span class="cn-logo-giro">' + capas + '</span><span class="cn-logo-sombra" aria-hidden="true"></span>';
     escena.appendChild(sello);
     orbita.appendChild(escena);
     const panal = escena;
@@ -166,7 +205,11 @@
       colorDe(b, k);
       b.setAttribute('aria-pressed', c.id === abierta ? 'true' : 'false');
       b.setAttribute('aria-label', t.ver + ' ' + T(c.nombre) + ' (' + t.platos(n) + ')');
-      b.append(el('span', 'cn-circulo-nombre', T(c.nombre)), el('span', 'cn-circulo-n', t.platos(n)), el('span', 'cn-circulo-mas', c.id === abierta ? '—' : '+'));
+      b.classList.add('cn-emb-' + c.id);
+      const emb = el('span', 'cn-emblema'); emb.setAttribute('aria-hidden', 'true'); emb.innerHTML = EMBLEMA[c.id] || EMBLEMA._;
+      b.append(emb, el('span', 'cn-circulo-nombre', T(c.nombre)), el('span', 'cn-circulo-n', t.platos(n)));
+      // Al tocar en el móvil también se anima (en escritorio basta con pasar el ratón)
+      b.addEventListener('pointerdown', () => { b.classList.remove('juega'); void b.offsetWidth; b.classList.add('juega'); });
       b.addEventListener('click', () => abrir(c.id, true));
       fila.appendChild(b);
     });

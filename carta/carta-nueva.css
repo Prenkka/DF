@@ -254,3 +254,96 @@
   .cn-orbita { --S: min(84vw, 22rem); margin-top: var(--e2); perspective: 1400px; }
   .cn-pos { transform: rotate(var(--a)) translateY(calc(var(--R) * -1)) rotate(calc(var(--a) * -1)) translateZ(18px); }
 }
+
+/* ===== 2026-12-17 (2) · Logo DF en 3D sin fondo y un emblema interactivo por apartado =====
+   Logo: 14 capas de la misma letra (carta-nueva.js › CAPAS_LOGO) separadas 1,5px en profundidad;
+   la de delante en oro, las de detrás de erizo a castaña, así al girar se ve el canto de la letra. */
+.cn-sello.cn-logo3d { background: none; box-shadow: none; overflow: visible; border-radius: 0; transform-style: preserve-3d;
+  transform: translateZ(60px); animation: none; }
+.cn-sello.cn-logo3d::after { content: none; }
+.cn-logo-giro { position: relative; display: grid; place-items: center; width: 100%; height: 100%; transform-style: preserve-3d;
+  animation: cnLogoGira 9.7s ease-in-out infinite; }
+@keyframes cnLogoGira { 0%, 100% { transform: rotateY(-22deg) rotateX(4deg) translateY(0); } 50% { transform: rotateY(22deg) rotateX(-3deg) translateY(-6px); } }
+.cn-capa { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font: 400 calc(var(--L) * .46)/.9 var(--serif); transform: translateZ(calc(var(--i) * -1.5px));
+  color: color-mix(in srgb, var(--erizo) calc(100% - var(--i) * 6%), var(--nuez)); backface-visibility: visible; }
+.cn-capa .cn-sello-d, .cn-capa .cn-sello-f { display: block; background: none; filter: none; color: inherit; }
+.cn-capa .cn-sello-raya { display: block; width: calc(var(--L) * .66); height: 3px; margin: calc(var(--L) * .035) 0; background: currentColor; box-shadow: none; }
+.cn-capa-frente .cn-sello-d, .cn-capa-frente .cn-sello-f {
+  background: linear-gradient(170deg, var(--oro-claro) 0%, var(--oro) 38%, var(--erizo) 78%, #8a5e22 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cn-capa-frente .cn-sello-raya { background: linear-gradient(90deg, var(--erizo), var(--oro-claro) 50%, var(--erizo)); }
+.cn-capa:last-of-type { filter: drop-shadow(0 0 6px rgba(240, 207, 134, .35)); }
+/* Sombra suave en el «suelo», que respira con el giro */
+.cn-logo-sombra { position: absolute; left: 50%; bottom: -8%; width: 70%; height: 12%; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(43, 29, 18, .35), transparent); transform: translateZ(-40px); animation: cnSombra 9.7s ease-in-out infinite; }
+@keyframes cnSombra { 50% { opacity: .55; scale: .86; } }
+
+/* Emblemas: trazo fino del color de letra del círculo; se dibujan al cargar */
+.cn-orbita .cn-circulo { gap: 2px; padding: var(--e0); }
+.cn-emblema { display: block; width: 46%; aspect-ratio: 1; margin-top: calc(var(--e-1) * -1); }
+.cn-emblema svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; }
+.cn-emblema .fino { stroke-width: 1.1; opacity: .75; }
+.cn-emblema .lleno { fill: currentColor; stroke: none; }
+.cn-emblema svg * { transform-box: fill-box; transition: transform .618s cubic-bezier(.34, 1.4, .5, 1), opacity .618s; }
+.cn-emblema path, .cn-emblema ellipse, .cn-emblema circle:not(.lleno), .cn-emblema rect {
+  stroke-dasharray: 220; stroke-dashoffset: 220; animation: cnTrazo 1.6s cubic-bezier(.4, 0, .2, 1) forwards; }
+.cn-pos:nth-child(5) .cn-emblema * { animation-delay: .1s; } .cn-pos:nth-child(6) .cn-emblema * { animation-delay: .2s; }
+.cn-pos:nth-child(7) .cn-emblema * { animation-delay: .3s; } .cn-pos:nth-child(8) .cn-emblema * { animation-delay: .4s; }
+.cn-pos:nth-child(9) .cn-emblema * { animation-delay: .5s; } .cn-pos:nth-child(10) .cn-emblema * { animation-delay: .6s; }
+.cn-pos:nth-child(11) .cn-emblema * { animation-delay: .7s; }
+@keyframes cnTrazo { to { stroke-dashoffset: 0; } }
+.cn-orbita .cn-circulo-nombre { font-size: var(--t-s); line-height: 1.236; max-width: 88%; }
+.cn-orbita .cn-circulo-n { font-size: var(--t-s); letter-spacing: .146em; }
+.cn-orbita .cn-circulo-mas { display: none; }
+
+/* Gestos (ratón encima, foco con teclado, toque en el móvil o apartado abierto) */
+.cn-circulo:is(:hover, :focus-visible, .juega) .m-izq { transform: translate(5px, 4px) rotate(14deg); }
+.cn-circulo:is(:hover, :focus-visible, .juega) .m-der { transform: translate(-5px, 4px) rotate(-14deg); }
+.cn-circulo:is(:hover, :focus-visible, .juega) .m-hoja { animation: cnMece 1.2s ease-in-out infinite alternate; }
+.cn-circulo:is(:hover, :focus-visible, .juega) .h2 { animation-delay: -.4s; } .cn-circulo:is(:hover, :focus-visible, .juega) .h3 { animation-delay: -.8s; }
+@keyframes cnMece { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.m-hoja { transform-origin: 50% 100%; }
+.cn-circulo:is(:hover, :focus-visible, .juega) .m-tomate { transform: translateY(-3px); }
+.cn-circulo:is(:hover, :focus-visible, .juega) .m-tapa { transform: translateY(-7px) rotate(-6deg); }
+.m-vapor path { opacity: .25; }
+.cn-circulo:is(:hover, :focus-visible, .juega) .m-vapor path { animation: cnVapor 1.6s ease-out infinite; }
+.cn-circulo:is(:hover, :focus-visible, .juega) .m-vapor path:nth-child(2) { animation-delay: .35s; }
+.cn-circulo:is(:hover, :focus-visible, .juega) .m-vapor path:nth-child(3) { animation-delay: .7s; }
+@keyframes cnVapor { 0% { opacity: 0; transform: translateY(5px); stroke-dashoffset: 0; } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-7px); stroke-dashoffset: 0; } }
+.m-campana { transform-origin: 0% 100%; }
+.m-dentro { opacity: 0; }
+.cn-circulo:is(:hover, :focus-visible, .juega) .m-campana { transform: translate(-2px, -9px) rotate(-16deg); }
+.cn-circulo:is(:hover, :focus-visible, .juega) .m-dentro { opacity: 1; }
+.m-llama { transform-origin: 50% 100%; }
+.cn-circulo:is(:hover, :focus-visible, .juega) .m-llama { animation: cnLlama .5s ease-in-out infinite alternate; }
+.cn-circulo:is(:hover, :focus-visible, .juega) .l2 { animation-delay: -.25s; }
+@keyframes cnLlama { from { transform: scale(.92, .9) skewX(-4deg); } to { transform: scale(1.06, 1.16) skewX(4deg); } }
+.m-chispa { opacity: 0; }
+.cn-circulo:is(:hover, :focus-visible, .juega) .m-chispa { animation: cnChispa 1.2s ease-out infinite; }
+.cn-circulo:is(:hover, :focus-visible, .juega) .c2 { animation-delay: .6s; }
+@keyframes cnChispa { 0% { opacity: 0; transform: translateY(8px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }
+.cn-circulo:is(:hover, :focus-visible, .juega) .m-cereza { animation: cnBota .7s cubic-bezier(.3, 0, .3, 1) 2; }
+@keyframes cnBota { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-8px); } 70% { transform: translateY(1px); } }
+
+@media (max-width: 699px) {
+  .cn-orbita .cn-circulo { padding: var(--e-1); }
+  .cn-emblema { width: 50%; margin-top: 0; }
+  .cn-orbita .cn-circulo-nombre { font-size: var(--t-s); line-height: 1.146; }
+  .cn-orbita { --d: 6.472rem; }
+  .cn-orbita .cn-circulo-n { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cn-logo-giro, .cn-logo-sombra { animation: none; transform: rotateY(-16deg); }
+  .cn-emblema * { animation: none !important; stroke-dashoffset: 0 !important; transition: none; }
+}
+/* (ajuste) Círculos y emblemas algo mayores para que quepan nombre y dibujo; logo más profundo;
+   en el móvil el logo es más pequeño para que los círculos no lo tapen. */
+.cn-orbita { --S: 41.89rem; --d: 9.5rem; }
+.cn-emblema { width: 52%; }
+.cn-capa { transform: translateZ(calc(var(--i) * -2px)); }
+@media (max-width: 699px) {
+  .cn-orbita { --S: min(94vw, 24rem); --d: 6.472rem; --L: 5.236rem; margin-top: var(--e3); }
+  .cn-emblema { width: 46%; }
+}
