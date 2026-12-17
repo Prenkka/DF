@@ -178,6 +178,17 @@ document.querySelectorAll('.it-foto').forEach(function (fig) {
 (function () {
   if (!document.getElementById('intro')) return;
   var h = document.documentElement; h.classList.add('ui-con-intro');
-  function mira() { h.classList.toggle('ui-cab-llena', window.scrollY >= window.innerHeight * 0.8); }
+  /* 2026-12-17 (2): el punto es el final del menú de Navidad (donde empieza #lugar, bajo la tira del pueblo):
+     por encima, en la portada y en el menú de Navidad, el menú superior se oculta; al llegar a Inicio aparece.
+     En la portada de solo cielo (antes de «ir a la web») no aparece. */
+  var lugar = document.getElementById('lugar'), cab = document.querySelector('.cabecera');
+  function mira() {
+    var ok = false;
+    if (lugar && !h.classList.contains('solo-cielo') && lugar.getClientRects().length) {
+      ok = lugar.getBoundingClientRect().top <= (cab ? cab.offsetHeight : 0) + 2;
+    }
+    h.classList.toggle('ui-cab-llena', ok);
+  }
+  new MutationObserver(mira).observe(h, { attributes: true, attributeFilter: ['class'] });
   mira(); addEventListener('scroll', mira, { passive: true }); addEventListener('resize', mira);
 })();

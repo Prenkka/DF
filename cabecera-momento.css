@@ -104,3 +104,54 @@
 .cab-ahora { white-space: nowrap; }
 .cab-ahora i { flex: none; }
 @media (max-width: 699px) { .cab-ahora { font-size: .7rem; letter-spacing: .08em; padding: var(--e-1) var(--e0); } }
+
+/* ===== 2026-12-17 (2) · La cabecera se funde con lo de abajo: sin salto de brillo =====
+   La foto termina en papel (el color de la sección siguiente) y el texto descansa sobre ese papel, en tinta.
+   Sin la etiqueta «Ahora en Molinaseca». Junto a «Ver la carta», el enlace a Eventos. */
+.cab-ahora { display: none !important; }
+.cab-suelo { height: 72% !important; background: linear-gradient(0deg, var(--papel) 0, var(--papel) 18%, rgba(248, 238, 220, .9) 32%, rgba(248, 238, 220, .55) 46%, rgba(248, 238, 220, .18) 60%, rgba(248, 238, 220, 0) 72%) !important; }
+.cab-suelo::after { display: none !important; }
+#lugar .lugar-in > div.cab-tarjeta { bottom: var(--e3); color: var(--tinta); }
+#lugar .cab-tarjeta .sobretitulo { color: var(--erizo) !important; }
+#lugar .cab-tarjeta h2 { color: var(--tinta) !important; text-shadow: none; }
+#lugar .cab-tarjeta h2::after { background: var(--erizo) !important; }
+#lugar .cab-tarjeta .lugar-texto { color: var(--suave) !important; }
+#lugar .cab-tarjeta .boton-carta { color: var(--castana) !important; border-color: rgba(185, 130, 47, .7) !important; background: transparent !important; }
+#lugar .cab-tarjeta .boton-carta .bc-marco { border-color: rgba(185, 130, 47, .45) !important; }
+#lugar .cab-tarjeta .boton-carta:hover, #lugar .cab-tarjeta .boton-carta:focus-visible { background: var(--castana) !important; color: var(--papel) !important; }
+#lugar .cab-tarjeta .inicio-carta { display: flex; flex-wrap: wrap; gap: var(--e1) var(--e2); }
+#lugar .inicio-relato { margin-top: var(--e4); }
+/* créditos de las fotos del pueblo, discretos al final del apartado (la licencia los exige) */
+.ij-creditos { margin: 0; font: italic 400 var(--t-s) / 1.618 var(--serif); color: rgba(111, 88, 68, .7); text-align: center; }
+.ij-creditos a { color: inherit; text-decoration: none; }
+.ij-creditos a:hover, .ij-creditos a:focus-visible { text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 699px) {
+  #lugar .lugar-in > div.cab-tarjeta { background: linear-gradient(180deg, rgba(248, 238, 220, 0) 0, var(--papel) calc(var(--e4) * 1.618)) !important; }
+  .cab-suelo { height: 50% !important; background: linear-gradient(0deg, var(--papel) 0, rgba(248, 238, 220, .7) 30%, rgba(248, 238, 220, 0) 100%) !important; }
+}
+
+/* (3) El texto baja del todo a la zona de papel: la foto queda limpia y el título siempre se lee.
+   Escritorio: título a la izquierda, texto y botones a la derecha. */
+.cab-suelo { height: 46% !important; background: linear-gradient(0deg, var(--papel) 0, var(--papel) 6%, rgba(248, 238, 220, .78) 18%, rgba(248, 238, 220, .32) 30%, rgba(248, 238, 220, 0) 46%) !important; }
+#lugar .lugar-in > div.cab-tarjeta { position: relative !important; left: auto; right: auto; bottom: auto; max-width: 72rem;
+  margin: calc(var(--e4) * -1) auto 0 !important; padding: 0 var(--e3) !important;
+  display: grid; grid-template-columns: 1.618fr 1fr; grid-template-areas: "s s" "h t" "h b"; column-gap: var(--e4); align-items: start; }
+#lugar .cab-tarjeta .sobretitulo { grid-area: s; }
+#lugar .cab-tarjeta h2 { grid-area: h; margin-bottom: 0; }
+#lugar .cab-tarjeta .lugar-texto { grid-area: t; margin: var(--e0) 0 var(--e2) !important; }
+#lugar .cab-tarjeta .inicio-carta { grid-area: b; }
+@media (max-width: 859px) {
+  #lugar .lugar-in > div.cab-tarjeta { display: block; padding: 0 var(--e2) !important; margin-top: calc(var(--e3) * -1) !important; background: none !important; }
+  #lugar .cab-tarjeta h2 { margin-bottom: var(--e2); }
+}
+@media (max-width: 699px) { .cab-suelo { height: 40% !important; } }
+/* fundido más largo y suave hacia el papel (sobre todo de noche) */
+.cab-suelo { height: 61.8% !important; background: linear-gradient(0deg, var(--papel) 0, var(--papel) 4%, rgba(248, 238, 220, .86) 13%, rgba(248, 238, 220, .6) 24%, rgba(248, 238, 220, .32) 37%, rgba(248, 238, 220, .12) 50%, rgba(248, 238, 220, 0) 61.8%) !important; }
+.mom-noche .cab-suelo { background: linear-gradient(0deg, var(--papel) 0, var(--papel) 4%, rgba(248, 238, 220, .9) 12%, rgba(242, 230, 208, .66) 22%, rgba(185, 160, 130, .36) 36%, rgba(111, 88, 68, .14) 50%, rgba(20, 23, 26, 0) 61.8%) !important; }
+/* «Ver la carta» y «Eventos», uno al lado del otro */
+#lugar .lugar-in > div.cab-tarjeta { grid-template-columns: 1fr 1fr; }
+#lugar .cab-tarjeta .inicio-carta { flex-wrap: nowrap; gap: var(--e1); }
+#lugar .cab-tarjeta .boton-carta { min-width: 0; flex: 1 1 0; padding: var(--e1) var(--e1); letter-spacing: .146em; white-space: nowrap; }
+@media (max-width: 379px) { #lugar .cab-tarjeta .inicio-carta { flex-wrap: wrap; } }
+#lugar .lugar-in > div.cab-tarjeta { grid-template-columns: 1.236fr 1fr; }
+@media (max-width: 699px) { #lugar .cab-tarjeta .boton-carta .bc-texto::before, #lugar .cab-tarjeta .boton-carta .bc-texto::after { display: none; } #lugar .cab-tarjeta .boton-carta { letter-spacing: .118em; } }

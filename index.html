@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="ui-pulido.css?v=20261217k">
   <link rel="stylesheet" href="encanto.css?v=20261217a">
   <link rel="stylesheet" href="cabecera-encanto.css?v=20261217inv">
-  <link rel="stylesheet" href="cabecera-momento.css?v=20261217d">
+  <link rel="stylesheet" href="cabecera-momento.css?v=20261217i">
   <link rel="stylesheet" href="paso1-constelacion.css?v=20261217a">
 </head>
 <body>
@@ -104,7 +104,7 @@
           <p class="sobretitulo" data-bind="inicio.sobre"></p>
           <h2 data-bind="inicio.titulo"></h2>
           <p class="lugar-texto" data-bind="inicio.texto"></p>
-          <p class="inicio-carta"><a href="carta/" class="boton-carta"><span class="bc-marco" aria-hidden="true"></span><span class="bc-texto" data-ui="verCarta"></span></a></p>
+          <p class="inicio-carta"><a href="carta/" class="boton-carta"><span class="bc-marco" aria-hidden="true"></span><span class="bc-texto" data-ui="verCarta"></span></a><a href="eventos/" class="boton-carta boton-eventos"><span class="bc-marco" aria-hidden="true"></span><span class="bc-texto" data-bind="eventos.nombre"></span></a></p>
         </div>
       </div>
       <!-- 2026-12-17 · Inicio rediseñado: «Joya del Camino» y «Justo en el Camino». Textos en datos.js › inicio.joya / inicio.camino.
@@ -114,11 +114,9 @@
           <div class="ij-fotos">
             <figure class="ij-foto ij-foto-grande">
               <img src="images/inicio/molinaseca-puente-iglesia.jpg" alt="Molinaseca: el puente medieval sobre el río Meruelo y la iglesia de San Nicolás" width="2000" height="1324" loading="lazy">
-              <figcaption class="ij-credito">Foto: <a href="https://commons.wikimedia.org/wiki/File:Molinaseca_01_Meruelo_by-dpc.jpg" target="_blank" rel="noopener">David Perez</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption>
             </figure>
             <figure class="ij-foto ij-foto-peque">
               <img src="images/inicio/molinaseca-calle-real.jpg" alt="La Calle Real de Molinaseca, de piedra y madera" width="2000" height="1458" loading="lazy">
-              <figcaption class="ij-credito">Foto: <a href="https://commons.wikimedia.org/wiki/File:Molinaseca_(Le%C3%B3n)_Spain_(51084484153).jpg" target="_blank" rel="noopener">Gabriel Fdez.</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></figcaption>
             </figure>
           </div>
           <div class="ij-texto">
@@ -136,7 +134,6 @@
         <article class="ij-camino">
           <figure class="ij-foto ij-foto-camino">
             <img src="images/inicio/molinaseca-puente-peregrinos.jpg" alt="El Puente de los Peregrinos de Molinaseca reflejado en el río Meruelo" width="2000" height="1333" loading="lazy">
-            <figcaption class="ij-credito">Foto: <a href="https://commons.wikimedia.org/wiki/File:Molinaseca_2018004.jpg" target="_blank" rel="noopener">Anual</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption>
           </figure>
           <div class="ij-texto">
             <svg class="ij-concha" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42 6 22C6 12 14 6 24 6s18 6 18 16L24 42Z"/><path d="M24 42V7"/><path d="M24 42 13 9"/><path d="M24 42 35 9"/><path d="M24 42 7.5 15"/><path d="M24 42 40.5 15"/><path d="M19 42h10l-2 3h-6Z"/></svg>
@@ -170,6 +167,7 @@
           </article>
         </div>
 
+        <p class="ij-creditos">Fotos de Molinaseca vía Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Molinaseca_01_Meruelo_by-dpc.jpg" target="_blank" rel="noopener">David Perez</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Molinaseca_(Le%C3%B3n)_Spain_(51084484153).jpg" target="_blank" rel="noopener">Gabriel Fdez.</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Molinaseca_2018004.jpg" target="_blank" rel="noopener">Anual</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>)</p>
       <!-- Versión anterior de los cuatro temas (2026-12-16), guardada por si se quiere volver:
         <article class="it-fila">
           <figure class="it-foto">
@@ -309,7 +307,7 @@
   <script src="mix.js?v=20261217p1"></script>
   <script src="principal.js?v=20261216b"></script>
   <script src="navidad-web.js?v=20261216marca"></script>
-  <script src="ui-pulido.js?v=20261217k"></script>
+  <script src="ui-pulido.js?v=20261217l"></script>
   <script src="encanto.js?v=20261217a"></script>
   <script src="cabecera-encanto.js?v=20261217inv"></script>
   <script src="cabecera-momento.js?v=20261217a"></script>
