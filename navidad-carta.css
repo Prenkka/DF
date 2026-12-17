@@ -1,0 +1,25 @@
+/* ===== 2026-12-17 · MENÚ DE NAVIDAD COMO CARTA CELESTE ANTIGUA (lógica en navidad-carta.js) =====
+   Estilo de un planisferio grabado en oro: doble filete, filigrana en las esquinas, rosas de los vientos,
+   círculos y meridianos con grados. Solo decoración de fondo: no cambia la estructura ni el orden del menú.
+   Para quitarlo: borra sus dos líneas en index.html. */
+.carta-celeste { position: absolute; left: 0; right: 0; top: 0; height: 100vh; z-index: 0; pointer-events: none;
+  will-change: transform; opacity: 0; transition: opacity 2.618s ease; }
+.carta-celeste.visible { opacity: 1; }
+.carta-celeste svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.carta-celeste .cc-l { fill: none; stroke: var(--oro, #f0cf86); vector-effect: non-scaling-stroke; }
+.carta-celeste .cc-marco { stroke-width: 1; opacity: .55; }
+.carta-celeste .cc-marco2 { stroke-width: .6; opacity: .32; }
+.carta-celeste .cc-anillo { stroke-width: .9; opacity: .4; }
+.carta-celeste .cc-circ { stroke-width: .6; opacity: .17; }
+.carta-celeste .cc-merid { stroke-width: .5; opacity: .14; }
+.carta-celeste .cc-tick { stroke-width: .6; opacity: .38; }
+.carta-celeste .cc-grado { fill: var(--oro, #f0cf86); opacity: .42; font: italic 400 11px/1 var(--serif); letter-spacing: .06em; }
+.carta-celeste .cc-rosa .cc-l { stroke-width: .8; opacity: .55; }
+.carta-celeste .cc-rosa .cc-p { fill: var(--oro, #f0cf86); opacity: .5; }
+.carta-celeste .cc-rosa .cc-p2 { fill: rgba(240, 207, 134, .16); stroke: var(--oro, #f0cf86); stroke-width: .6; opacity: .6; }
+.carta-celeste .cc-fili { stroke-width: .8; opacity: .5; }
+.carta-celeste .cc-giro { transform-box: view-box; }
+@media (max-width: 699px) {
+  .carta-celeste .cc-grado { font-size: 9px; }
+  .carta-celeste .cc-rosa { opacity: .8; }
+}
