@@ -1,0 +1,45 @@
+/* ===== 2026-12-18 · LUCES DEL HOTEL DE NOCHE en la cabecera de Inicio (lógica en noche-hotel.js) =====
+   Ventanas encendidas con luz cálida (solo colores de la casa: papel, miel, erizo), halo, reflejo en el
+   césped y, en Navidad, guirnalda bajo el toldo. Se ven del todo de noche, a medias al atardecer y al
+   amanecer, y nada de día. Transiciones lentas, como las del resto de la cabecera. */
+.cab-noche { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 4.236s ease;
+  transform-origin: 61.8% 45%; animation: cabKen 34s ease-in-out 2.618s infinite alternate; }
+.cab-pausa .cab-noche { animation-play-state: paused; }
+/* (principal.css esconde los svg de .lugar-arte con foto: este sí se ve) */
+#lugar .lugar-arte .cab-noche svg { position: absolute; display: block !important; overflow: visible; }
+
+/* cristales: «color-dodge» deja oscuros los marcos y enciende el vidrio */
+.nh-capa-cristal { mix-blend-mode: color-dodge; }
+.nh-capa-halo { mix-blend-mode: screen; }
+.nh-cristal polygon { opacity: .7; transition: opacity 2.618s ease; }
+.nh-cristal .nh-b { opacity: .58; }
+.nh-halo polygon { fill: #e3c07c; opacity: .34; transition: opacity 2.618s ease; }
+.nh-halo .nh-b { opacity: .26; }
+.nh-cristal polygon.nh-off { opacity: .06; }
+.nh-halo polygon.nh-off { opacity: 0; }
+.nh-suelo polygon { fill: #e3c07c; opacity: .16; }
+
+/* guirnalda de bombillas (solo en Navidad) */
+.nh-guirnalda { display: none; }
+.con-pueblo .nh-guirnalda { display: inline; }
+.nh-cable { fill: none; stroke: #2f2016; stroke-width: 1; opacity: .7; }
+.nh-guirnalda circle { fill: #f8eedc; filter: drop-shadow(0 0 3px #e3c07c) drop-shadow(0 0 7px rgba(227, 192, 124, .8));
+  animation: nhBombilla 4.236s ease-in-out var(--bd, 0s) infinite; }
+.nh-guirnalda circle:nth-of-type(3n) { fill: #e3c07c; }
+@keyframes nhBombilla { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+
+/* el encendido al hacerse de noche: primero el comedor, luego las habitaciones, una a una */
+.mom-noche .nh-cristal polygon, .mom-noche .nh-halo polygon { transition-delay: var(--nd, 0s); }
+
+/* cuánto se ve en cada momento del día */
+.mom-noche .cab-noche { opacity: 1; }
+.mom-atardecer .cab-noche { opacity: .3; }
+.mom-amanecer .cab-noche { opacity: .32; }
+.mom-atardecer .nh-guirnalda, .mom-amanecer .nh-guirnalda { opacity: .8; }
+/* de noche los focos redondos antiguos quedan como un brillo leve: la luz ya la dan los cristales */
+.mom-noche .cab-ventana { opacity: .38 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cab-noche, .nh-guirnalda circle { animation: none; }
+  .cab-noche, .nh-cristal polygon, .nh-halo polygon { transition: none; }
+}
