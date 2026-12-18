@@ -402,3 +402,53 @@
 .cn-orbita .cn-medallon.activa .cn-emblema { color: var(--ct); }
 /* (ajuste) El relieve del logo es proporcional a su tamaño (en el móvil quedaba demasiado grueso). */
 .cn-capa { transform: translate(calc(var(--i) * var(--L) * .0022), calc(var(--i) * var(--L) * .0034)); }
+
+/* ===== 2026-12-18 (2) · Sin anillos de fondo (a petición): quedan solo los medallones y el logo ===== */
+.cn-anillo { display: none; }
+.cn-circulos-caja { background: none; }
+
+/* ===== 2026-12-18 (3) · Fondo artístico: grabado de castaños en oro tenue =====
+   Sin círculos: tras los medallones, un grabado fino en línea de erizo sobre el papel, de la misma
+   familia que el pueblo dibujado de la cabecera. Dos ramas de castaño (hojas dentadas, erizos abiertos
+   y castañas) entran por los lados y abajo corren los montes del Bierzo con castaños y casitas con humo.
+   Contraste muy bajo para que los medallones sigan mandando. Lo dibuja carta-nueva.js › grabadoFondo.
+   La capa ocupa todo el ancho de la página (no solo la caja de 68rem). */
+.cn { overflow-x: clip; }
+.cn-circulos-caja { position: relative; isolation: isolate; }
+.cn-circulos-caja > .cn-elige, .cn-circulos-caja > .cn-orbita { position: relative; z-index: 1; }
+.cn-grabado { position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); z-index: 0; pointer-events: none;
+  color: var(--erizo); }
+.cn-gr { position: absolute; display: block; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.cn-gr * { vector-effect: non-scaling-stroke; }
+.cn-gr-izq { left: 0; top: var(--e1); width: clamp(15rem, 31vw, 34rem); opacity: .5; }
+.cn-gr-der { right: 0; bottom: var(--e4); width: clamp(15rem, 31vw, 34rem); opacity: .5; }
+.cn-gr-valle { left: 0; bottom: 0; width: 100%; height: var(--e4); opacity: .42; }
+.cn-gr-tallo { stroke-width: 1.4; }
+.cn-gr-hoja { stroke-width: .9; fill: var(--miel); fill-opacity: .14; }
+.cn-gr-nervio { stroke-width: .5; opacity: .75; }
+.cn-gr-valva { stroke-width: .9; }
+.cn-gr-pua { stroke-width: .45; }
+.cn-gr-castana { stroke-width: .9; fill: var(--castana); fill-opacity: .1; }
+.cn-gr-astro { stroke: none; fill: currentColor; opacity: .7; }
+.cn-gr-monte { stroke-width: .8; }
+.cn-gr-monte2 { stroke-width: .5; opacity: .6; }
+.cn-gr-arbol { stroke-width: .7; }
+.cn-gr-humo { stroke-width: .5; opacity: .7; }
+/* Movimiento apenas perceptible: las ramas se mecen un grado, muy despacio */
+.cn-gr-rama { transform-box: view-box; animation: cnMece 21s ease-in-out infinite alternate; }
+.cn-gr-izq .cn-gr-rama { transform-origin: 0 14%; }
+.cn-gr-der .cn-gr-rama { transform-origin: 100% 90%; animation-delay: -8s; }
+@keyframes cnMece { from { transform: rotate(-.6deg); } to { transform: rotate(.8deg); } }
+@media (max-width: 699px) {
+  .cn-gr-izq { top: 0; width: 11.09rem; left: calc(var(--e0) * -1); opacity: .42; }
+  .cn-gr-der { bottom: var(--e1); width: 11.09rem; right: calc(var(--e0) * -1); opacity: .42; }
+  .cn-gr-valle { height: var(--e3); }
+}
+@media (prefers-reduced-motion: reduce) { .cn-gr-rama { animation: none; } }
+/* (ajuste, revisión de marca) El grabado se desvanece detrás de los medallones, ramas más estrechas y más tenue en el móvil. */
+.cn-grabado { -webkit-mask-image: radial-gradient(ellipse 30rem 58% at 50% 48%, transparent 62%, #000 88%); mask-image: radial-gradient(ellipse 30rem 58% at 50% 48%, transparent 62%, #000 88%); }
+.cn-gr-izq, .cn-gr-der { width: clamp(13rem, 26vw, 28rem); }
+@media (max-width: 699px) {
+  .cn-gr-izq, .cn-gr-der { opacity: .26; }
+  .cn-gr-valle { opacity: .3; }
+}

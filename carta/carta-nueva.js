@@ -167,6 +167,133 @@
     }
   }
 
+  // 2026-12-18 (3) · Fondo artístico tras los medallones: un grabado de castaños en línea de oro muy
+  // tenue sobre el papel, de la misma familia que el pueblo dibujado de la cabecera. Dos ramas de
+  // castaño (hojas dentadas con sus nervios, erizos abiertos y castañas) entran por los lados y, abajo,
+  // la línea de los montes del Bierzo con castaños y casitas con humo. Se dibuja una vez y se reutiliza.
+  let GRABADO = null;
+  function grabadoFondo() {
+    if (!GRABADO) {
+      let s = 7; // azar con semilla: siempre el mismo dibujo
+      const az = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+      const f = (n) => n.toFixed(1);
+      // Hoja de castaño: lanceolada, dentada como sierra y con nervios rectos que acaban en cada diente.
+      const hoja = (x, y, a, L, W, cur) => {
+        const n = 13, ar = [], ab = [], ner = [];
+        W *= .66; // hoja larga y estrecha, como la del castaño
+        const pt = (t, lado, extra) => {
+          const w = W * Math.pow(Math.sin(Math.PI * Math.min(t, 1)), .8) + extra;
+          return [t * L, lado * w + cur * L * t * t];
+        };
+        for (let k = 0; k <= n; k++) {
+          const t = k / n, tm = (k + .7) / n;
+          [[ar, -1], [ab, 1]].forEach(([lst, lado]) => {
+            lst.push(pt(t, lado, 0));
+            if (k < n && k > 0) lst.push(pt(tm, lado, W * .26 * Math.sin(Math.PI * tm)));
+          });
+          if (k > 0 && k < n) {
+            const m = pt(t - .05, 0, 0), d1 = pt(tm, -1, W * .1 * Math.sin(Math.PI * tm)), d2 = pt(tm, 1, W * .1 * Math.sin(Math.PI * tm));
+            ner.push('M' + f(m[0]) + ' ' + f(m[1]) + 'L' + f(d1[0]) + ' ' + f(d1[1]) + 'M' + f(m[0]) + ' ' + f(m[1]) + 'L' + f(d2[0]) + ' ' + f(d2[1]));
+          }
+        }
+        const borde = 'M0 0' + ar.map((p) => 'L' + f(p[0]) + ' ' + f(p[1])).join('') + ab.reverse().map((p) => 'L' + f(p[0]) + ' ' + f(p[1])).join('') + 'Z';
+        let medio = 'M' + f(-L * .12) + ' 0';
+        for (let k = 1; k <= 8; k++) { const p = pt(k / 8, 0, 0); medio += 'L' + f(p[0]) + ' ' + f(p[1]); }
+        return '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(a) + ')"><path class="cn-gr-hoja" d="' + borde + '"/>' +
+          '<path class="cn-gr-nervio" d="' + medio + ner.join('') + '"/></g>';
+      };
+      // Erizo abierto: la cáscara redonda partida en tres valvas, púas finas alrededor y dos castañas dentro.
+      const erizo = (x, y, r, a) => {
+        let p = '';
+        for (let k = 0; k < 72; k++) {
+          const t = k / 72 * Math.PI * 2;
+          const r1 = r * (1 + az() * .06), r2 = r * (1.34 + az() * .3), d = (az() - .5) * .3;
+          p += 'M' + f(Math.cos(t) * r1) + ' ' + f(Math.sin(t) * r1) + 'L' + f(Math.cos(t + d) * r2) + ' ' + f(Math.sin(t + d) * r2);
+        }
+        // tres valvas: arcos con una pequeña abertura entre ellos
+        let v = '';
+        [-.5, 1.6, 3.7].forEach((t0) => {
+          const t1 = t0 + 1.82;
+          v += 'M' + f(Math.cos(t0) * r) + ' ' + f(Math.sin(t0) * r) + 'A' + r + ' ' + r + ' 0 0 1 ' + f(Math.cos(t1) * r) + ' ' + f(Math.sin(t1) * r) +
+            'Q' + f(Math.cos(t1 + .14) * r * .55) + ' ' + f(Math.sin(t1 + .14) * r * .55) + ' 0 0';
+        });
+        const cast = (cx, cy, e, g) => '<g transform="translate(' + f(cx) + ' ' + f(cy) + ') rotate(' + g + ') scale(' + f(e) + ')">' +
+          '<path class="cn-gr-castana" d="M0 -14C9 -14 15 -4 14 5 13 11 8 14 0 14 -8 14 -13 11 -14 5 -15 -4 -9 -14 0 -14Z"/>' +
+          '<path class="cn-gr-nervio" d="M-9 8C-3 5 3 5 9 8M-1 -14L0 -17"/></g>';
+        return '<g transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + a + ')">' +
+          '<path class="cn-gr-pua" d="' + p + '"/><path class="cn-gr-valva" d="' + v + '"/>' +
+          cast(-r * .3, -r * .05, r / 30, -16) + cast(r * .32, r * .02, r / 32, 18) + '</g>';
+      };
+      // Rama de castaño: un tallo curvo (Bézier) del que salen ramitas; al final de cada una, un manojo
+      // de hojas y, a veces, un erizo colgado de su rabillo. Todo arranca del propio tallo.
+      const bz = (P, t) => [0, 1].map((i) => (1 - t) ** 3 * P[0][i] + 3 * (1 - t) ** 2 * t * P[1][i] + 3 * (1 - t) * t * t * P[2][i] + t ** 3 * P[3][i]);
+      const rama = (P, ramitas) => {
+        let d = 'M' + P[0].join(' ') + 'C' + P.slice(1).map((q) => q.join(' ')).join(' '), dib = '';
+        ramitas.forEach(({ t, dx, dy, hojas, er }) => {
+          const [x0, y0] = t >= 1 ? P[3] : bz(P, t), x1 = x0 + dx, y1 = y0 + dy;
+          if (t < 1) d += 'M' + f(x0) + ' ' + f(y0) + 'Q' + f(x0 + dx * .5 - dy * .18) + ' ' + f(y0 + dy * .5 + dx * .18) + ' ' + f(x1) + ' ' + f(y1);
+          hojas.forEach((h) => { dib += hoja(x1, y1, ...h); });
+          if (er) {
+            const [r, ang, lr] = er, ex = x1 + Math.cos(ang * Math.PI / 180) * lr, ey = y1 + Math.sin(ang * Math.PI / 180) * lr;
+            d += 'M' + f(x1) + ' ' + f(y1) + 'L' + f(ex) + ' ' + f(ey);
+            dib += erizo(ex + Math.cos(ang * Math.PI / 180) * r, ey + Math.sin(ang * Math.PI / 180) * r, r, ang + 90);
+          }
+        });
+        return '<path class="cn-gr-tallo" d="' + d + '"/>' + dib;
+      };
+      const estrella = (x, y, r) => '<path class="cn-gr-astro" d="M' + x + ' ' + (y - r) + 'Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + 'Q' + x + ' ' + y + ' ' + x + ' ' + (y + r) +
+        'Q' + x + ' ' + y + ' ' + (x - r) + ' ' + y + 'Q' + x + ' ' + y + ' ' + x + ' ' + (y - r) + 'Z"/>';
+      const izq = '<svg class="cn-gr cn-gr-izq" viewBox="0 0 600 520" aria-hidden="true" focusable="false"><g class="cn-gr-rama">' +
+        rama([[-20, 90], [170, 50], [330, 330], [540, 350]], [
+          { t: .2, dx: 46, dy: -22, hojas: [[-40, 110, 26, .06], [-2, 120, 26, -.05], [-80, 85, 20, .05]] },
+          { t: .36, dx: 30, dy: 70, hojas: [[70, 110, 26, -.06], [30, 90, 22, .05]], er: [30, 115, 26] },
+          { t: .55, dx: 70, dy: -40, hojas: [[-30, 115, 26, .06], [10, 105, 24, -.05], [50, 80, 19, .06]], er: [24, -60, 18] },
+          { t: .78, dx: 30, dy: 50, hojas: [[60, 95, 22, -.05], [20, 80, 19, .05]] },
+          { t: 1, dx: 0, dy: 0, hojas: [[-8, 100, 24, .05], [26, 85, 20, -.06], [-44, 70, 17, .05]] }]) +
+        '</g>' + estrella(470, 150, 7) + estrella(70, 330, 5) + estrella(560, 460, 4) + '</svg>';
+      const der = '<svg class="cn-gr cn-gr-der" viewBox="0 0 600 520" aria-hidden="true" focusable="false"><g class="cn-gr-rama">' +
+        rama([[620, 470], [450, 480], [330, 190], [130, 170]], [
+          { t: .18, dx: -40, dy: 40, hojas: [[150, 105, 24, -.05], [185, 115, 25, .05], [115, 80, 19, -.05]], er: [28, 95, 20] },
+          { t: .4, dx: -70, dy: 30, hojas: [[165, 110, 25, .06], [200, 95, 22, -.05], [125, 80, 18, .05]] },
+          { t: .6, dx: 20, dy: -60, hojas: [[-80, 100, 23, .05], [-120, 85, 20, -.06]], er: [22, -20, 16] },
+          { t: .8, dx: -30, dy: 50, hojas: [[110, 90, 21, -.05], [150, 80, 19, .05]] },
+          { t: 1, dx: 0, dy: 0, hojas: [[188, 95, 23, -.05], [155, 80, 19, .06], [222, 70, 17, -.05]] }]) +
+        '</g>' + estrella(140, 380, 6) + estrella(520, 110, 5) + estrella(40, 470, 4) + '</svg>';
+      // Abajo, los montes del Bierzo: dos líneas de sierra, castaños de copa redonda y casitas con humo.
+      let monte1 = 'M0 120', monte2 = 'M0 135';
+      for (let x = 0; x <= 1600; x += 40) {
+        monte1 += 'L' + x + ' ' + f(112 - 26 * Math.sin(x / 260) - 12 * Math.sin(x / 97 + 1));
+        monte2 += 'L' + x + ' ' + f(138 - 14 * Math.sin(x / 190 + 2) - 6 * Math.sin(x / 61));
+      }
+      const castano = (x, y, r) => {
+        // Copa redonda de festones (como los castaños de la cabecera) y tronco que se abre en dos ramas.
+        const cy = y - r * 1.55, n = 11;
+        let c = '';
+        for (let k = 0; k <= n; k++) {
+          const t = Math.PI * (.62 + k / n * 1.76), tm = Math.PI * (.62 + (k - .5) / n * 1.76);
+          const px = x + Math.cos(t) * r, py = cy + Math.sin(t) * r * .9;
+          c += k ? 'Q' + f(x + Math.cos(tm) * r * 1.3) + ' ' + f(cy + Math.sin(tm) * r * 1.17) + ' ' + f(px) + ' ' + f(py) : 'M' + f(px) + ' ' + f(py);
+        }
+        return '<path class="cn-gr-arbol" d="' + c + 'M' + f(x - r * .14) + ' ' + y + 'C' + f(x - r * .08) + ' ' + f(y - r * .4) + ' ' + f(x - r * .1) + ' ' + f(y - r * .6) + ' ' + f(x - r * .36) + ' ' + f(cy + r * .82) +
+          'M' + f(x + r * .14) + ' ' + y + 'C' + f(x + r * .08) + ' ' + f(y - r * .4) + ' ' + f(x + r * .1) + ' ' + f(y - r * .6) + ' ' + f(x + r * .36) + ' ' + f(cy + r * .82) +
+          'M' + f(x) + ' ' + f(y - r * .55) + 'L' + f(x) + ' ' + f(cy + r * .3) + '"/>';
+      };
+      const casa = (x, y, w) => '<path class="cn-gr-arbol" d="M' + x + ' ' + y + 'V' + (y - w * .6) + 'L' + (x + w / 2) + ' ' + (y - w) + 'L' + (x + w) + ' ' + (y - w * .6) + 'V' + y +
+        'M' + (x + w * .4) + ' ' + y + 'V' + (y - w * .3) + 'H' + (x + w * .6) + 'V' + y + 'M' + (x + w * .72) + ' ' + (y - w * .78) + 'V' + (y - w * 1.02) + 'H' + (x + w * .84) + 'V' + (y - w * .68) + '"/>' +
+        '<path class="cn-gr-humo" d="M' + (x + w * .78) + ' ' + (y - w * 1.1) + 'c-6 -8 8 -12 2 -22s8 -12 4 -22"/>';
+      const valle = '<svg class="cn-gr cn-gr-valle" viewBox="0 0 1600 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">' +
+        '<path class="cn-gr-monte" d="' + monte1 + '"/><path class="cn-gr-monte cn-gr-monte2" d="' + monte2 + '"/>' +
+        [[90, 128, 16], [130, 132, 11], [300, 140, 13], [520, 136, 15], [560, 138, 10], [1040, 140, 14], [1240, 132, 17], [1282, 136, 11], [1500, 130, 15], [1540, 134, 10]]
+          .map((a) => castano(...a)).join('') +
+        casa(205, 140, 22) + casa(236, 141, 16) + casa(1130, 140, 20) + casa(1385, 134, 18) +
+        '<path class="cn-gr-monte cn-gr-monte2" d="M0 152H1600"/></svg>';
+      GRABADO = izq + der + valle;
+    }
+    const g = el('div', 'cn-grabado'); g.setAttribute('aria-hidden', 'true');
+    g.innerHTML = GRABADO;
+    return g;
+  }
+
   function pintar() {
     if (!caja) return;
     const t = tx();
@@ -178,6 +305,7 @@
 
     // 1 · Círculos de apartados (la carta anterior)
     const cir = el('div', 'cn-circulos-caja');
+    cir.appendChild(grabadoFondo());
     cir.appendChild(el('p', 'cn-elige', t.elige));
     // 2026-12-17 · Órbita: los círculos giran en anillo, concéntricos a un logo DF en 3D en el centro.
     // Anillos finos de fondo, el sello DF en relieve y la escena se inclina siguiendo el ratón o el dedo.
