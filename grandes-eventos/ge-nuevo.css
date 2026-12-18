@@ -1,0 +1,232 @@
+/* ===== 2026-12-18 · GRANDES EVENTOS REESTRUCTURADO =====
+   Solo lo carga grandes-eventos/index.html. Sigue el SISTEMA ÁUREO COMÚN de estilo.css:
+   tamaños --t-*, espacios --e*, colores de la casa (crema, papel, tinta, suave, linea, miel, erizo, castana, pizarra).
+   Para volver a la página anterior: Floriana-copias\2026-12-18_1525_antes-grandes-eventos. */
+
+/* --- Esquema común de cada capítulo --- */
+.ge .seccion-cab { max-width: 44rem; margin-left: auto; margin-right: auto; }
+.gx-lead { max-width: 38rem; margin: var(--e2) auto 0; color: var(--suave); line-height: var(--interlinea); }
+.ge-oscuro .ge-lead { margin-top: var(--e2); }
+.gx-nota-centro { text-align: center; max-width: 38rem; margin: var(--e3) auto 0; color: var(--suave); }
+
+/* --- Tiras de fotos: una sola fila deslizable con flechas, igual en todos los capítulos --- */
+.gx-tira-caja { position: relative; max-width: 1160px; margin: 0 auto; padding: 0 var(--e2) var(--e4); }
+.ge-galeria.gx-tira { display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: var(--e0); padding: 0; margin: 0; max-width: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+.gx-tira::-webkit-scrollbar { display: none; }
+.gx-tira .ge-foto { flex: 0 0 calc((100% - 3 * var(--e0)) / 4); scroll-snap-align: start; }
+.gx-paso .gx-tira-caja { padding: var(--e3) 0 0; }
+.gx-flecha { position: absolute; top: calc(50% - var(--e4) / 2); width: var(--e3); height: var(--e3); padding: 0; border-radius: 50%;
+  display: grid; place-items: center; background: var(--pizarra); color: var(--crema); border: 1px solid var(--miel); cursor: pointer;
+  opacity: .9; transition: opacity .618s ease; z-index: 2; }
+.gx-paso .gx-flecha { top: calc(50% + var(--e3) / 2 - var(--e3) / 2); }
+.gx-flecha:hover { opacity: 1; }
+.gx-flecha[disabled] { opacity: 0; pointer-events: none; }
+.gx-flecha span { width: var(--e0); height: var(--e0); border-left: 1px solid currentColor; border-top: 1px solid currentColor; }
+.gx-flecha-izq { left: var(--e1); } .gx-flecha-izq span { transform: translateX(15%) rotate(-45deg); }
+.gx-flecha-der { right: var(--e1); } .gx-flecha-der span { transform: translateX(-15%) rotate(135deg); }
+.gx-paso .gx-flecha-izq { left: calc(-1 * var(--e0)); } .gx-paso .gx-flecha-der { right: calc(-1 * var(--e0)); }
+
+/* --- Bienvenida: el camino en 4 pasos --- */
+.gx-camino { list-style: none; max-width: 1160px; margin: 0 auto; padding: 0 var(--e2) var(--e3); display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--e1); counter-reset: none; }
+.gx-camino a { display: flex; flex-direction: column; gap: var(--e-1); height: 100%; box-sizing: border-box; padding: var(--e2); text-decoration: none; color: var(--tinta);
+  background: var(--papel); border: 1px solid var(--linea); border-top: 2px solid var(--erizo); transition: border-color .618s ease, background-color .618s ease; }
+.gx-camino a:hover, .gx-camino a:focus-visible { border-color: var(--erizo); background: var(--crema); }
+.gx-camino-n { font-size: var(--t-xl); color: var(--erizo); line-height: 1; }
+.gx-camino strong { font-weight: 400; font-size: var(--t-l); }
+.gx-camino a > span:last-child { font-size: var(--t-s); color: var(--castana); letter-spacing: .06em; }
+
+/* --- Pestañas (menús cerrados) y pasos (a medida) --- */
+.gx-pestanas, .gx-pasos { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--e0); margin: 0 auto var(--e3); }
+.gx-pestanas button, .gx-pasos button { font: inherit; cursor: pointer; background: none; transition: color .618s ease, border-color .618s ease, background-color .618s ease; }
+.gx-pestanas button { display: flex; flex-direction: column; align-items: center; gap: var(--e-1); min-width: 8.472rem; padding: var(--e1) var(--e2);
+  color: var(--crema); border: 1px solid rgba(227,192,124,.3); }
+.gx-pest-nom { font-size: var(--t-s); letter-spacing: .24em; text-transform: uppercase; }
+.gx-pest-pr { font-size: var(--t-xl); color: var(--miel); }
+.gx-pestanas button:hover { border-color: var(--miel); }
+.gx-pestanas button[aria-selected="true"] { border-color: var(--miel); background: rgba(227,192,124,.12); }
+.gx-pestanas button.gx-calc::after { content: "✦"; font-size: var(--t-s); color: var(--miel); }
+
+.gx-pasos { counter-reset: none; gap: 0; border-bottom: 1px solid var(--linea); justify-content: center; }
+.gx-pasos button { display: flex; align-items: center; gap: var(--e0); padding: var(--e1) var(--e2); color: var(--suave); border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  font-size: var(--t-s); letter-spacing: .2em; text-transform: uppercase; }
+.gx-pasos button:hover { color: var(--tinta); }
+.gx-pasos button[aria-selected="true"] { color: var(--tinta); border-bottom-color: var(--erizo); }
+.gx-paso-n { display: inline-grid; place-items: center; width: var(--e2); height: var(--e2); border-radius: 50%; border: 1px solid currentColor; letter-spacing: 0; font-size: var(--t-s); }
+.gx-pasos button.gx-hecho .gx-paso-n { background: var(--erizo); border-color: var(--erizo); color: var(--papel); font-size: 0; }
+.gx-pasos button.gx-hecho .gx-paso-n::before { content: "✓"; font-size: var(--t-s); }
+
+/* Sin JS se ve todo; con JS, una pestaña o un paso cada vez */
+.gx-js .gx-menus .ge-menu:not(.gx-activo), .gx-js .gx-paso:not(.gx-activo) { display: none; }
+.gx-js .gx-menus { grid-template-columns: 1fr; max-width: 42rem; }
+.gx-menus .ge-menu { display: flex; flex-direction: column; }
+.gx-elegir-menu { align-self: center; margin-top: var(--e2); cursor: pointer; }
+.gx-elegir-menu[aria-pressed="true"] { background: var(--miel); color: var(--nuez); }
+.gx-js .gx-activo { animation: gx-entra .618s ease both; }
+@keyframes gx-entra { from { opacity: 0; } to { opacity: 1; } }
+
+/* --- Un paso del menú a medida: mismo esquema siempre --- */
+.gx-paso { max-width: 60rem; margin: 0 auto; }
+.gx-paso-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--e2); padding-bottom: var(--e1); border-bottom: 1px solid var(--linea); }
+.gx-paso-cab .sobretitulo { margin-bottom: var(--e-1); }
+.gx-paso-cab h3 { margin: 0; font-size: var(--t-2xl); font-weight: 400; line-height: 1.236; color: var(--tinta); }
+.gx-paso-pr { margin: 0; font-size: var(--t-xl); color: var(--erizo); white-space: nowrap; }
+.gx-paso-pr.gx-opcional, .gx-tarjeta-pr.gx-opcional { font-size: var(--t-s); letter-spacing: .2em; text-transform: uppercase; color: var(--castana); }
+.gx-regla { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--e0); margin: var(--e1) 0 var(--e1); font-style: italic; color: var(--suave); }
+.gx-cuenta { font-style: normal; color: var(--castana); font-size: var(--t-s); letter-spacing: .12em; }
+.gx-cuenta.gx-lleno { color: var(--erizo); }
+.gx-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--e3); }
+.gx-dos h4, .gx-textos h4 { margin: var(--e1) 0 0; font-size: var(--t-s); letter-spacing: .28em; text-transform: uppercase; font-weight: 600; color: var(--castana); }
+
+/* Platos que se pueden elegir */
+.gx-elige li { padding: 0; }
+.gx-elige label { display: flex; align-items: baseline; gap: var(--e0); width: 100%; padding: var(--e0) var(--e-1); cursor: pointer; transition: background-color .618s ease; }
+.gx-elige label:hover { background: rgba(185,130,47,.08); }
+.gx-elige .ge-plato { flex: 1; }
+.gx-elige input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.gx-elige label::before { content: ""; flex: none; align-self: center; width: var(--e1); height: var(--e1); border: 1px solid var(--erizo); border-radius: 50%;
+  transition: background-color .618s ease, box-shadow .618s ease; }
+.gx-elige label:has(input[type="checkbox"])::before { border-radius: 2px; }
+.gx-elige label:has(input:checked)::before { background: var(--erizo); box-shadow: inset 0 0 0 3px var(--papel); }
+.gx-elige label:has(input:checked) { background: rgba(185,130,47,.1); }
+.gx-elige label:has(input:checked) .ge-plato { color: var(--tinta); }
+.gx-elige label:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+.gx-elige label:has(input:focus-visible) { outline: 2px solid var(--erizo); outline-offset: 2px; }
+
+/* Fichas (sorbetes, recena) */
+.gx-fichas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--e0); }
+.gx-fichas label { width: auto; padding: var(--e0) var(--e1); border: 1px solid var(--linea); background: var(--papel); }
+.ge-bloque:not(.ge-papel) .gx-fichas label { background: var(--crema); }
+.gx-fichas label:has(input:checked) { border-color: var(--erizo); }
+.gx-fichas-peq label { padding: var(--e-1) var(--e0); font-size: var(--t-s); }
+
+/* Interruptor «Añadir» */
+.gx-interruptor { display: inline-flex; align-items: center; gap: var(--e0); margin-top: var(--e1); cursor: pointer; font-size: var(--t-s); letter-spacing: .2em; text-transform: uppercase; color: var(--castana); }
+.gx-interruptor input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.gx-interruptor::before { content: ""; width: var(--e3); height: var(--e2); border-radius: var(--e1); border: 1px solid var(--erizo); box-sizing: border-box;
+  background: radial-gradient(circle at calc(var(--e2) / 2) 50%, var(--erizo) calc(var(--e0) - 1px), transparent var(--e0)); transition: background-position .618s ease, background-color .618s ease; background-position: 0 0; }
+.gx-interruptor:has(input:checked)::before { background-color: var(--erizo); background-image: radial-gradient(circle at calc(100% - var(--e2) / 2) 50%, var(--papel) calc(var(--e0) - 1px), transparent var(--e0)); }
+.gx-interruptor:has(input:checked) { color: var(--tinta); }
+.gx-interruptor:has(input:focus-visible)::before { outline: 2px solid var(--erizo); outline-offset: 2px; }
+.gx-interruptor:has(input:disabled) { cursor: default; }
+.gx-interruptor.gx-incluido span::after { content: attr(data-incl); margin-left: var(--e-1); }
+#bodega .gx-interruptor { display: flex; justify-content: center; }
+
+/* Contadores − n + */
+.gx-contador { display: flex; align-items: center; gap: var(--e0); margin-top: var(--e1); font-size: var(--t-s); color: var(--castana); letter-spacing: .06em; }
+.gx-contador > span { flex: 1; }
+.gx-contador button { width: var(--e2); height: var(--e2); padding: 0; border-radius: 50%; border: 1px solid var(--erizo); background: none; color: var(--tinta); cursor: pointer; font: inherit; line-height: 1; }
+.gx-contador button:hover { background: rgba(185,130,47,.12); }
+.gx-contador output { min-width: var(--e2); text-align: center; font-size: var(--t-m); color: var(--tinta); }
+
+/* Tarjetas (fiesta, para todos, servicios): mismas medidas */
+.gx-tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e2); }
+.gx-tarjetas-4 { grid-template-columns: repeat(4, 1fr); }
+.gx-tarjeta { display: flex; flex-direction: column; padding: var(--e2); background: var(--papel); border: 1px solid var(--linea); border-top: 2px solid var(--erizo); }
+.ge-papel .gx-tarjeta { background: var(--crema); }
+.gx-tarjeta h3 { margin: 0; font-size: var(--t-l); font-weight: 400; color: var(--tinta); line-height: 1.272; }
+.gx-tarjeta-pr { margin: var(--e-1) 0 var(--e1); font-size: var(--t-l); color: var(--erizo); }
+.gx-tarjeta > p:not(.gx-tarjeta-pr) { margin: 0 0 var(--e0); color: var(--suave); line-height: var(--interlinea); }
+.gx-tarjeta > .gx-interruptor, .gx-tarjeta > .gx-contador:first-of-type { margin-top: auto; padding-top: var(--e1); }
+.gx-tarjeta > .gx-interruptor + .gx-contador { margin-top: var(--e0); padding-top: 0; }
+.gx-tarjeta:has(input[name="barra"]:not(:checked)) [data-gx-contador="horas"],
+.gx-tarjeta:has(input[name="dj"]:not(:checked)) [data-gx-contador="djhoras"] { opacity: .5; }
+.gx-lista { margin: 0 0 var(--e0); padding-left: var(--e1); color: var(--suave); line-height: var(--interlinea); }
+.gx-textos { margin-top: var(--e3); }
+.gx-textos p { color: var(--suave); line-height: var(--interlinea); }
+
+/* --- Barra del presupuesto (abajo, fija) --- */
+body.gx-con-barra { padding-bottom: calc(var(--e4) + var(--e1)); }
+body.gx-con-barra .llamar-flotante { display: none !important; }
+body.gx-con-barra .ui-arriba { bottom: calc(var(--e4) + var(--e2)); }
+.gx-presu { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; color: var(--crema); background: var(--pizarra); border-top: 1px solid rgba(227,192,124,.45);
+  transform: translateY(100%); transition: transform .618s ease; font-size: var(--t-m); }
+.gx-presu.gx-ve { transform: none; }
+.gx-presu-barra { max-width: 1160px; margin: 0 auto; box-sizing: border-box; min-height: calc(var(--e4) + var(--e1)); display: flex; align-items: center; gap: var(--e2); padding: var(--e0) var(--e2); }
+.gx-presu-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gx-presu-eti { font-size: var(--t-s); letter-spacing: .24em; text-transform: uppercase; color: var(--miel); }
+.gx-presu-res { font-size: var(--t-s); color: rgba(242,230,208,.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gx-presu-total { font-size: var(--t-xl); color: var(--crema); white-space: nowrap; }
+.gx-presu-total small { font-size: var(--t-s); color: rgba(242,230,208,.6); margin-right: var(--e-1); }
+.gx-presu .boton { cursor: pointer; font-family: inherit; }
+.gx-presu-panel { max-height: 0; overflow: hidden; transition: max-height .618s ease; }
+.gx-presu.gx-abierto .gx-presu-panel { max-height: 61.8vh; overflow-y: auto; overscroll-behavior: contain; }
+.gx-presu-panel-in { max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: var(--e2) var(--e2) var(--e1); display: grid; grid-template-columns: 1fr 1.618fr; gap: var(--e3); }
+.gx-presu h3 { margin: 0 0 var(--e1); font-size: var(--t-s); letter-spacing: .28em; text-transform: uppercase; font-weight: 600; color: var(--miel); }
+.gx-presu .gx-contador { color: rgba(242,230,208,.8); }
+.gx-presu .gx-contador button { color: var(--crema); border-color: var(--miel); }
+.gx-presu .gx-contador output { color: var(--crema); }
+.gx-modo { display: flex; flex-wrap: wrap; gap: var(--e-1); margin-bottom: var(--e1); }
+.gx-modo button { font: inherit; font-size: var(--t-s); padding: var(--e-1) var(--e0); cursor: pointer; color: var(--crema); background: none; border: 1px solid rgba(227,192,124,.3); }
+.gx-modo button[aria-pressed="true"] { border-color: var(--miel); background: rgba(227,192,124,.14); color: var(--miel); }
+.gx-lineas { list-style: none; margin: 0; padding: 0; }
+.gx-lineas li { display: flex; justify-content: space-between; gap: var(--e1); padding: var(--e-1) 0; border-bottom: 1px dotted rgba(227,192,124,.22); font-size: var(--t-s); color: rgba(242,230,208,.88); }
+.gx-lineas li span:last-child { white-space: nowrap; color: var(--miel); }
+.gx-lineas li.gx-suma { border-bottom: 0; padding-top: var(--e0); font-size: var(--t-m); color: var(--crema); }
+.gx-falta { margin: var(--e1) 0 0; font-size: var(--t-s); font-style: italic; color: var(--miel); }
+.gx-falta a { color: inherit; }
+.gx-aviso { margin: var(--e1) 0 0; font-size: var(--t-s); font-style: italic; color: rgba(242,230,208,.6); line-height: var(--interlinea); }
+.gx-acciones { display: flex; flex-wrap: wrap; gap: var(--e0); margin-top: var(--e1); }
+.gx-acciones .boton { padding: var(--e0) var(--e1); }
+.gx-vaciar { font: inherit; font-size: var(--t-s); background: none; border: 0; color: rgba(242,230,208,.6); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: var(--e0); }
+.gx-sig-paso { display: flex; justify-content: space-between; gap: var(--e1); margin-top: var(--e2); }
+.gx-sig-paso button { font: inherit; font-size: var(--t-s); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; background: none; border: 1px solid var(--erizo); color: var(--tinta); padding: var(--e0) var(--e1); transition: background-color .618s ease; }
+.gx-sig-paso button:hover { background: rgba(185,130,47,.12); }
+.gx-sig-paso button:only-child { margin-left: auto; }
+
+/* --- Tableta --- */
+@media (max-width: 1023px) {
+  .gx-tira .ge-foto { flex-basis: calc((100% - 2 * var(--e0)) / 3); }
+  .gx-tarjetas, .gx-tarjetas-4 { grid-template-columns: repeat(2, 1fr); }
+  .gx-camino { grid-template-columns: repeat(2, 1fr); }
+}
+/* --- Móvil --- */
+@media (max-width: 699px) {
+  .gx-tira-caja { padding: 0 var(--e1) var(--e3); }
+  .gx-paso .gx-tira-caja { padding: var(--e2) 0 0; }
+  .gx-tira .ge-foto { flex-basis: 76.4%; }
+  .gx-flecha { display: none; }
+  .gx-camino { grid-template-columns: 1fr 1fr; gap: var(--e0); padding: 0 var(--e1) var(--e3); }
+  .gx-camino a { padding: var(--e1); }
+  .gx-camino strong { font-size: var(--t-m); }
+  .gx-pestanas { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .gx-pestanas button { min-width: 0; padding: var(--e0); }
+  .gx-pasos { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-left: calc(-1 * var(--e1)); margin-right: calc(-1 * var(--e1)); padding: 0 var(--e1); }
+  .gx-pasos::-webkit-scrollbar { display: none; }
+  .gx-pasos button { flex: none; padding: var(--e0) var(--e1); }
+  .gx-paso-cab { flex-direction: column; align-items: flex-start; gap: var(--e-1); }
+  .gx-paso-cab h3 { font-size: var(--t-xl); }
+  .gx-paso-pr { font-size: var(--t-l); }
+  .gx-dos { grid-template-columns: 1fr; }
+  .gx-tarjetas, .gx-tarjetas-4 { grid-template-columns: 1fr; gap: var(--e1); }
+  .gx-presu-barra { gap: var(--e0); padding: var(--e0) var(--e1); }
+  .gx-presu-total { font-size: var(--t-l); }
+  .gx-presu-panel-in { grid-template-columns: 1fr; gap: var(--e2); padding: var(--e1); }
+  .gx-presu .boton { padding: var(--e0) var(--e1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gx-js .gx-activo { animation: none; }
+  .gx-presu, .gx-presu-panel { transition: none; }
+  .ge-galeria.gx-tira { scroll-behavior: auto; }
+}
+@media print { .gx-presu { display: none; } .gx-js .gx-menus .ge-menu, .gx-js .gx-paso { display: block !important; } }
+
+/* Ajustes tras revisar capturas (2026-12-18) */
+.gx-pasos button { padding: var(--e1) var(--e1); letter-spacing: .14em; }
+@media (min-width: 1024px) { .gx-pasos { flex-wrap: nowrap; } }
+/* Fiesta: bebida y música (2 anchas) · dulces (3) · recena a todo lo ancho */
+.gx-tarjetas-fiesta { grid-template-columns: repeat(6, 1fr); }
+.gx-tarjetas-fiesta > :nth-child(1), .gx-tarjetas-fiesta > :nth-child(2) { grid-column: span 3; }
+.gx-tarjetas-fiesta > :nth-child(n+3) { grid-column: span 2; }
+.gx-tarjetas-fiesta > .gx-tarjeta-ancha { grid-column: 1 / -1; }
+.gx-tarjeta-ancha .gx-fichas { margin-top: var(--e0); }
+@media (max-width: 1023px) {
+  .gx-tarjetas-fiesta { grid-template-columns: repeat(2, 1fr); }
+  .gx-tarjetas-fiesta > :nth-child(n) { grid-column: auto; }
+  .gx-tarjetas-fiesta > .gx-tarjeta-ancha { grid-column: 1 / -1; }
+}
+@media (max-width: 699px) {
+  .gx-tarjetas-fiesta { grid-template-columns: 1fr; }
+  .gx-presu-eti { letter-spacing: .12em; white-space: nowrap; }
+}
+.gx-pasos button { white-space: nowrap; }

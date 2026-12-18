@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="../navidad-web.css?v=20261216d">
   <link rel="stylesheet" href="../mix.css?v=20261216sobria">
   <link rel="stylesheet" href="../ui-pulido.css?v=20261217k">
+  <link rel="stylesheet" href="ge-nuevo.css?v=20261218b">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -63,7 +64,11 @@
         <p class="hero-intro">Bodas y grandes celebraciones, a vuestra medida</p>
       </div>
     </section>
-    <div class="ge-indice-caja"><nav class="ge-indice" aria-label="Secciones de grandes eventos"><a href="#seleccion">Menús</a><a href="#cocktail">Cocktail</a><a href="#showcooking">Showcooking</a><a href="#entrantes">Entrantes</a><a href="#principales">Pescados y carnes</a><a href="#postres">Postres y bodega</a><a href="#barra-libre">Barra libre</a><a href="#barras">Dulces y coctelería</a><a href="#para-todos">Infantil y especiales</a><a href="#servicios">Servicios extra</a><a href="#suite">Alojamiento</a><a href="#condiciones">Condiciones</a></nav></div>
+    <!-- 2026-12-18 · REESTRUCTURA: 12 apartados sueltos pasan a 7 capítulos con el mismo esquema
+         (sobretítulo + título + entrada, contenido, tira de fotos). El menú a medida se elige por pasos
+         y el presupuesto orientativo se calcula solo (grandes-eventos/ge-nuevo.js + ge-nuevo.css).
+         Página anterior: Floriana-copias\2026-12-18_1525_antes-grandes-eventos -->
+    <div class="ge-indice-caja"><nav class="ge-indice" aria-label="Secciones de grandes eventos"><a href="#bienvenida">Bienvenida</a><a href="#seleccion">Menús</a><a href="#a-medida">A vuestra medida</a><a href="#fiesta">La fiesta</a><a href="#para-todos">Para todos</a><a href="#servicios">Servicios extra</a><a href="#suite">Alojamiento</a><a href="#condiciones">Condiciones</a></nav></div>
 
     <section id="bienvenida" class="ge-bloque">
       <div class="seccion-in ge-in">
@@ -75,7 +80,13 @@
 <p>Ponemos a vuestro servicio todo nuestro mimo por los detalles y nuestro compromiso, para que vuestra celebración sea perfecta y solo tengáis que preocuparos de disfrutar con vuestros invitados y seres queridos. Estaremos encantados de recibiros, mostraros nuestras instalaciones y atender cada una de vuestras peticiones para que vuestro día sea tal y como siempre soñasteis.</p>
 <p class="ge-firma">Jose de la Riva · Director de Eventos</p></div>
       </div>
-      <div class="ge-galeria" data-n="17">
+      <ol class="gx-camino" aria-label="Cómo usar esta página">
+        <li><a href="#seleccion"><span class="gx-camino-n">1</span><strong>Elegid un menú</strong><span>Cuatro propuestas cerradas</span></a></li>
+        <li><a href="#a-medida"><span class="gx-camino-n">2</span><strong>O creadlo a medida</strong><span>Plato a plato, paso a paso</span></a></li>
+        <li><a href="#fiesta"><span class="gx-camino-n">3</span><strong>Añadid la fiesta</strong><span>Barra libre, música y detalles</span></a></li>
+        <li><a href="#gx-presupuesto" data-gx-abrir><span class="gx-camino-n">4</span><strong>Ved el presupuesto</strong><span>Se calcula solo, abajo</span></a></li>
+      </ol>
+      <div class="gx-tira-caja"><div class="ge-galeria gx-tira">
         <figure class="ge-foto"><img src="../images/grandes-eventos/lugar-01.jpg" alt="Bodas en De Floriana (1)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/lugar-02.jpg" alt="Bodas en De Floriana (2)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/lugar-03.jpg" alt="Bodas en De Floriana (3)" width="486" height="300" loading="lazy" decoding="async"></figure>
@@ -93,43 +104,109 @@
         <figure class="ge-foto"><img src="../images/grandes-eventos/lugar-15.jpg" alt="Bodas en De Floriana (15)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/lugar-16.jpg" alt="Bodas en De Floriana (16)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/lugar-17.jpg" alt="Bodas en De Floriana (17)" width="486" height="300" loading="lazy" decoding="async"></figure>
-      </div>
+      </div></div>
     </section>
+
     <section id="seleccion" class="ge-bloque ge-oscuro">
       <div class="seccion-in">
         <div class="seccion-cab"><p class="sobretitulo">Para inspiraros</p><h2>Nuestra selección de menús</h2><p class="ge-lead">Cuatro propuestas cerradas como punto de partida. Todo lo demás de esta página se puede combinar para crear el vuestro.</p></div>
-        <div class="ge-menus"><article class="ge-menu"><header><h3>Menú NO-MAD</h3><p class="ge-menu-pr">150 €<span>IVA incl.</span></p></header>
+        <div class="gx-pestanas gx-pestanas-menu" role="tablist" aria-label="Menús cerrados">
+          <button type="button" role="tab" id="tab-nomad" aria-controls="menu-nomad" aria-selected="true"><span class="gx-pest-nom">NO-MAD</span><span class="gx-pest-pr">150 €</span></button>
+          <button type="button" role="tab" id="tab-floriana" aria-controls="menu-floriana" aria-selected="false"><span class="gx-pest-nom">Floriana</span><span class="gx-pest-pr">155 €</span></button>
+          <button type="button" role="tab" id="tab-gourmet" aria-controls="menu-gourmet" aria-selected="false"><span class="gx-pest-nom">Gourmet</span><span class="gx-pest-pr">160 €</span></button>
+          <button type="button" role="tab" id="tab-brutal" aria-controls="menu-brutal" aria-selected="false"><span class="gx-pest-nom">Brutal</span><span class="gx-pest-pr">190 €</span></button>
+        </div>
+        <div class="ge-menus gx-menus">
+<article class="ge-menu" id="menu-nomad" role="tabpanel" aria-labelledby="tab-nomad" data-gx-menu="Menú NO-MAD" data-pr="150" data-el="9" data-horas="3"><header><h3>Menú NO-MAD</h3><p class="ge-menu-pr">150 €<span>IVA incl.</span></p></header>
 <dl><dt>Cocktail</dt><dd>9 elementos de cocktail a escoger del listado + jamón ibérico al corte</dd><dt>Primero</dt><dd>Milhoja de mariscos, crema de bogavante y crujiente de spaguetti de mar<span class="ge-o">o</span>Crep de merluza y gambas con salsa de nécoras</dd><dt>Sorbete</dt><dd>Sorbete de mojito</dd><dt>Principal</dt><dd>Meloso de ternera albardado en pancetina con salsa yakiniku y trigueros salteados</dd><dt>Postre</dt><dd>Torrija en pan de brioche de leche de coco sobre natillas y helado de macadamia</dd></dl>
-<p class="ge-menu-inc">Barra libre durante 3 horas + decoración floral + sitting y menú recordatorio</p></article><article class="ge-menu"><header><h3>Menú Floriana</h3><p class="ge-menu-pr">155 €<span>IVA incl.</span></p></header>
+<p class="ge-menu-inc">Barra libre durante 3 horas + decoración floral + sitting y menú recordatorio</p>
+<button type="button" class="boton gx-elegir-menu">Calcular con este menú</button></article>
+<article class="ge-menu" id="menu-floriana" role="tabpanel" aria-labelledby="tab-floriana" data-gx-menu="Menú Floriana" data-pr="155" data-el="10" data-horas="3"><header><h3>Menú Floriana</h3><p class="ge-menu-pr">155 €<span>IVA incl.</span></p></header>
 <dl><dt>Cocktail</dt><dd>10 elementos de cocktail a escoger del listado + jamón ibérico al corte</dd><dt>Primero</dt><dd>Salpicón de frutos del mar, aguacate y vinagreta de erizo de mar<span class="ge-o">o</span>Raya a la gallega sobre arroz venere con chipironcitos y alioli de codium</dd><dt>Sorbete</dt><dd>Sorbete de manzana verde al Jack Daniels</dd><dt>Principal</dt><dd>Cordero lechal a baja temperatura con cuscús al curry, lima y hierbabuena</dd><dt>Postre</dt><dd>Crema de mascarpone y mousse de dulce de leche con crumble de galleta</dd></dl>
-<p class="ge-menu-inc">Barra libre durante 3 horas + decoración floral + sitting y menú recordatorio</p></article><article class="ge-menu"><header><h3>Menú Gourmet</h3><p class="ge-menu-pr">160 €<span>IVA incl.</span></p></header>
+<p class="ge-menu-inc">Barra libre durante 3 horas + decoración floral + sitting y menú recordatorio</p>
+<button type="button" class="boton gx-elegir-menu">Calcular con este menú</button></article>
+<article class="ge-menu" id="menu-gourmet" role="tabpanel" aria-labelledby="tab-gourmet" data-gx-menu="Menú Gourmet" data-pr="160" data-el="12" data-horas="5"><header><h3>Menú Gourmet</h3><p class="ge-menu-pr">160 €<span>IVA incl.</span></p></header>
 <dl><dt>Cocktail</dt><dd>12 elementos de cocktail a escoger del listado + jamón ibérico al corte</dd><dt>Primero</dt><dd>Gambón y vieira salteados sobre quiche de moluscos y gamba de cristal<span class="ge-o">o</span>Corvina sobre pastel de verduritas thai y salsa de chalota y teriyaki</dd><dt>Sorbete</dt><dd>Sorbete de lima y frutos rojos</dd><dt>Principal</dt><dd>Presa ibérica, patata torneada, crema de bonito al foie y chips de verduras</dd><dt>Postre</dt><dd>Semifrío de queso sobre sopita de naranja sanguina y esferas de mango</dd></dl>
-<p class="ge-menu-inc">Barra libre durante 5 horas + decoración floral + sitting y menú recordatorio</p></article><article class="ge-menu"><header><h3>Menú Brutal</h3><p class="ge-menu-pr">190 €<span>IVA incl.</span></p></header>
+<p class="ge-menu-inc">Barra libre durante 5 horas + decoración floral + sitting y menú recordatorio</p>
+<button type="button" class="boton gx-elegir-menu">Calcular con este menú</button></article>
+<article class="ge-menu" id="menu-brutal" role="tabpanel" aria-labelledby="tab-brutal" data-gx-menu="Menú Brutal" data-pr="190" data-el="12" data-horas="5" data-dj="1"><header><h3>Menú Brutal</h3><p class="ge-menu-pr">190 €<span>IVA incl.</span></p></header>
 <dl><dt>Cocktail</dt><dd>12 elementos de cocktail a escoger del listado + jamón ibérico al corte + buffet de quesos</dd><dt>Primero</dt><dd>Timbal de bogavante, aguacate y alga wakame con helado de tomate, aceite de oliva y albahaca<span class="ge-o">o</span>Timbal de pescado y marisco (rape, langostino, vieira, zamburiña) sobre pastel de patata, con aceite de gambas al ajillo</dd><dt>Sorbete</dt><dd>Sorbete de mojito</dd><dt>Principal</dt><dd>Solomillo de añojo premium sobre ligera de mostaza y patata panadera</dd><dt>Postre</dt><dd>Coulant de chocolate con helado de mandarina y coulis de frambuesa</dd></dl>
-<p class="ge-menu-inc">Barra libre durante 5 horas + DJ + decoración floral + sitting y menú recordatorio</p></article></div>
+<p class="ge-menu-inc">Barra libre durante 5 horas + DJ + decoración floral + sitting y menú recordatorio</p>
+<button type="button" class="boton gx-elegir-menu">Calcular con este menú</button></article>
+        </div>
         <p class="ge-nota-min">Los presupuestos se confeccionan como mínimo con aperitivo + entrante + sorbete + plato principal (pescado o carne) + postre + bodega + barra libre.</p>
       </div>
     </section>
-    <section id="cocktail" class="ge-bloque ge-papel">
-      <div class="seccion-in ge-in">
-        <div class="ge-cab"><p class="sobretitulo oscuro">Para empezar</p><h2>El cocktail · aperitivo</h2><p class="ge-precio">45 € / comensal</p></div>
-        <div class="ge-texto"><p class="ge-sub">Elección de 10 elementos.</p><h3>Aperitivos fríos</h3><ul class="ge-platos"><li><span class="ge-plato">Mini pizarras de selección de quesos</span></li><li><span class="ge-plato">Pan bao de rusa de gambas y chili crab</span></li><li><span class="ge-plato">Blini de salmón marinado, alcaparra frita y tártara</span></li><li><span class="ge-plato">Tapioca de tinta de calamar, mousse de pescados de roca y alioli de alga codium</span></li><li><span class="ge-plato">Coca de guacamole y pico de gallo con mayonesa de sriracha</span></li><li><span class="ge-plato">Bolita de sushi de aguacate y atún al aceite de sésamo</span></li><li><span class="ge-plato">Bombón de foie con cobertura de frutos rojos y vermut</span></li><li><span class="ge-plato">Ceviche de vieira con ají amarillo, maicitos y tobiko</span></li><li><span class="ge-plato">Botito de nuestra ensalada César con croûtons y aliño especiado</span></li><li><span class="ge-plato">Gazpacho de fresas con aire de Bloody Mary</span></li><li><span class="ge-plato">Salmorejo clásico con crujiente de ibérico</span></li></ul><h3>Aperitivos calientes</h3><ul class="ge-platos"><li><span class="ge-plato">Croquetas melosas de marisco</span></li><li><span class="ge-plato">Croquetas semilíquidas de cecina y pera</span></li><li><span class="ge-plato">Mini pizzetas caprese</span></li><li><span class="ge-plato">Chupa chups de pollo macerado, en panko y albardado en panceta ahumada</span></li><li><span class="ge-plato">Gambón en pasta filo sobre caramelo de naranja y Campari</span></li><li><span class="ge-plato">Zamburiñas a la plancha con aceite de chipotle</span></li><li><span class="ge-plato">Taco de cochinita pibil, guacamole y encurtidos</span></li><li><span class="ge-plato">Brocheta de pulpo con cremoso de cachelo y aceite de pimentón</span></li><li><span class="ge-plato">Blini de camembert fundido al aceite de trufa, kalamata y rúcula</span></li><li><span class="ge-plato">Botito de espuma de patata trufada sobre mixto de setas y crujiente de ibérico</span></li><li><span class="ge-plato">Risotto de boletus, verduras e Idiazábal</span></li></ul></div>
-      </div>
-      <div class="ge-galeria" data-n="6">
+
+    <section id="a-medida" class="ge-bloque ge-papel">
+      <div class="seccion-in">
+        <div class="seccion-cab"><p class="sobretitulo oscuro">A vuestra medida</p><h2>Cread vuestro menú</h2><p class="gx-lead">Paso a paso: elegid lo que más os guste en cada momento del banquete y el presupuesto orientativo se calcula solo.</p></div>
+        <nav class="gx-pasos" role="tablist" aria-label="Pasos del menú a medida">
+          <button type="button" role="tab" aria-controls="cocktail" aria-selected="true"><span class="gx-paso-n">1</span>Cocktail</button>
+          <button type="button" role="tab" aria-controls="showcooking" aria-selected="false"><span class="gx-paso-n">2</span>Showcooking</button>
+          <button type="button" role="tab" aria-controls="entrantes" aria-selected="false"><span class="gx-paso-n">3</span>Entrante</button>
+          <button type="button" role="tab" aria-controls="sorbetes" aria-selected="false"><span class="gx-paso-n">4</span>Sorbete</button>
+          <button type="button" role="tab" aria-controls="principales" aria-selected="false"><span class="gx-paso-n">5</span>Principal</button>
+          <button type="button" role="tab" aria-controls="postres" aria-selected="false"><span class="gx-paso-n">6</span>Postre</button>
+          <button type="button" role="tab" aria-controls="bodega" aria-selected="false"><span class="gx-paso-n">7</span>Bodega</button>
+        </nav>
+
+        <div class="gx-paso" id="cocktail" role="tabpanel" data-paso="cocktail">
+          <div class="gx-paso-cab"><div><p class="sobretitulo oscuro">Para empezar</p><h3>El cocktail · aperitivo</h3></div><p class="gx-paso-pr">45 € / comensal</p></div>
+          <p class="gx-regla"><span>Elección de 10 elementos.</span> <span class="gx-cuenta" data-gx-cuenta="cocktail"></span></p>
+          <div class="gx-dos">
+            <div><h4>Aperitivos fríos</h4><ul class="ge-platos gx-elige">
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Mini pizarras de selección de quesos</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Pan bao de rusa de gambas y chili crab</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Blini de salmón marinado, alcaparra frita y tártara</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Tapioca de tinta de calamar, mousse de pescados de roca y alioli de alga codium</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Coca de guacamole y pico de gallo con mayonesa de sriracha</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Bolita de sushi de aguacate y atún al aceite de sésamo</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Bombón de foie con cobertura de frutos rojos y vermut</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Ceviche de vieira con ají amarillo, maicitos y tobiko</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Botito de nuestra ensalada César con croûtons y aliño especiado</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Gazpacho de fresas con aire de Bloody Mary</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Salmorejo clásico con crujiente de ibérico</span></label></li>
+            </ul></div>
+            <div><h4>Aperitivos calientes</h4><ul class="ge-platos gx-elige">
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Croquetas melosas de marisco</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Croquetas semilíquidas de cecina y pera</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Mini pizzetas caprese</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Chupa chups de pollo macerado, en panko y albardado en panceta ahumada</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Gambón en pasta filo sobre caramelo de naranja y Campari</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Zamburiñas a la plancha con aceite de chipotle</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Taco de cochinita pibil, guacamole y encurtidos</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Brocheta de pulpo con cremoso de cachelo y aceite de pimentón</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Blini de camembert fundido al aceite de trufa, kalamata y rúcula</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Botito de espuma de patata trufada sobre mixto de setas y crujiente de ibérico</span></label></li>
+<li><label><input type="checkbox" name="cocktail" data-pr="45"><span class="ge-plato">Risotto de boletus, verduras e Idiazábal</span></label></li>
+            </ul></div>
+          </div>
+          <div class="gx-tira-caja"><div class="ge-galeria gx-tira">
         <figure class="ge-foto"><img src="../images/grandes-eventos/cocktail-01.jpg" alt="Cocktail de bienvenida (1)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/cocktail-02.jpg" alt="Cocktail de bienvenida (2)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/cocktail-03.jpg" alt="Cocktail de bienvenida (3)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/cocktail-04.jpg" alt="Cocktail de bienvenida (4)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/cocktail-05.jpg" alt="Cocktail de bienvenida (5)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/cocktail-06.jpg" alt="Cocktail de bienvenida (6)" width="486" height="300" loading="lazy" decoding="async"></figure>
-      </div>
-    </section>
-    <section id="showcooking" class="ge-bloque">
-      <div class="seccion-in ge-in">
-        <div class="ge-cab"><p class="sobretitulo oscuro">En directo</p><h2>Showcooking</h2></div>
-        <div class="ge-texto"><ul class="ge-platos"><li><span class="ge-plato">Buffet de quesos: 6 tipos de quesos diferentes, frutas, mermeladas y panes</span><span class="ge-pr">9 € / pax</span></li><li><span class="ge-plato">Pulpo a feira</span><span class="ge-pr">9 € / pax</span></li><li><span class="ge-plato">Arroces: del senyoret (marisco pelado) o arroz negro con alioli de codium</span><span class="ge-pr">6 € / pax</span></li><li><span class="ge-plato">Jamón ibérico al corte con cortador, acompañado de pan tostado, tomate y AOVE (calculamos una pieza por cada 100 comensales)</span><span class="ge-pr">550 € / pieza</span></li><li><span class="ge-plato">Jamón Joselito bellota</span><span class="ge-pr">1.200 €</span></li><li><span class="ge-plato">Jamón Beher bellota</span><span class="ge-pr">900 €</span></li><li><span class="ge-plato">Nuestra brasa al kamado: brochetas de secreto ibérico y verduras</span><span class="ge-pr">6 € / pax</span></li><li><span class="ge-plato">Anticuchos de carne y verduras</span><span class="ge-pr">6 € / pax</span></li><li><span class="ge-plato">Brocheta de solomillo ibérico macerado</span><span class="ge-pr">6 € / pax</span></li></ul></div>
-      </div>
-      <div class="ge-galeria" data-n="11">
+      </div></div>
+        </div>
+
+        <div class="gx-paso" id="showcooking" role="tabpanel" data-paso="showcooking">
+          <div class="gx-paso-cab"><div><p class="sobretitulo oscuro">En directo</p><h3>Showcooking</h3></div><p class="gx-paso-pr gx-opcional">Opcional</p></div>
+          <p class="gx-regla">Puestos en directo durante el cocktail. Marcad los que queráis.</p>
+          <ul class="ge-platos gx-elige">
+<li><label><input type="checkbox" name="show" data-pr="9" data-ud="pax"><span class="ge-plato">Buffet de quesos: 6 tipos de quesos diferentes, frutas, mermeladas y panes</span><span class="ge-pr">9 € / pax</span></label></li>
+<li><label><input type="checkbox" name="show" data-pr="9" data-ud="pax"><span class="ge-plato">Pulpo a feira</span><span class="ge-pr">9 € / pax</span></label></li>
+<li><label><input type="checkbox" name="show" data-pr="6" data-ud="pax"><span class="ge-plato">Arroces: del senyoret (marisco pelado) o arroz negro con alioli de codium</span><span class="ge-pr">6 € / pax</span></label></li>
+<li><label><input type="checkbox" name="show" data-pr="550" data-ud="pieza"><span class="ge-plato">Jamón ibérico al corte con cortador, acompañado de pan tostado, tomate y AOVE (calculamos una pieza por cada 100 comensales)</span><span class="ge-pr">550 € / pieza</span></label></li>
+<li><label><input type="checkbox" name="show" data-pr="1200" data-ud="pieza"><span class="ge-plato">Jamón Joselito bellota</span><span class="ge-pr">1.200 €</span></label></li>
+<li><label><input type="checkbox" name="show" data-pr="900" data-ud="pieza"><span class="ge-plato">Jamón Beher bellota</span><span class="ge-pr">900 €</span></label></li>
+<li><label><input type="checkbox" name="show" data-pr="6" data-ud="pax"><span class="ge-plato">Nuestra brasa al kamado: brochetas de secreto ibérico y verduras</span><span class="ge-pr">6 € / pax</span></label></li>
+<li><label><input type="checkbox" name="show" data-pr="6" data-ud="pax"><span class="ge-plato">Anticuchos de carne y verduras</span><span class="ge-pr">6 € / pax</span></label></li>
+<li><label><input type="checkbox" name="show" data-pr="6" data-ud="pax"><span class="ge-plato">Brocheta de solomillo ibérico macerado</span><span class="ge-pr">6 € / pax</span></label></li>
+          </ul>
+          <div class="gx-tira-caja"><div class="ge-galeria gx-tira">
         <figure class="ge-foto"><img src="../images/grandes-eventos/showcooking-01.jpg" alt="Showcooking (1)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/showcooking-02.jpg" alt="Showcooking (2)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/showcooking-03.jpg" alt="Showcooking (3)" width="486" height="300" loading="lazy" decoding="async"></figure>
@@ -141,28 +218,78 @@
         <figure class="ge-foto"><img src="../images/grandes-eventos/showcooking-09.jpg" alt="Showcooking (9)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/showcooking-10.jpg" alt="Showcooking (10)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/showcooking-11.jpg" alt="Showcooking (11)" width="486" height="300" loading="lazy" decoding="async"></figure>
-      </div>
-    </section>
-    <section id="entrantes" class="ge-bloque ge-papel">
-      <div class="seccion-in ge-in">
-        <div class="ge-cab"><p class="sobretitulo oscuro">A la mesa</p><h2>Entrantes</h2></div>
-        <div class="ge-texto"><ul class="ge-platos"><li><span class="ge-plato">Crema de nécoras, vieira y roquitas de lechuga de mar</span><span class="ge-pr">23 €</span></li><li><span class="ge-plato">Crema de boletus al oporto con foie y croûtons especiados</span><span class="ge-pr">23 €</span></li><li><span class="ge-plato">Coca de verduras asadas con foie fresco al PX</span><span class="ge-pr">28 €</span></li><li><span class="ge-plato">Causa de patata y pimientos, chipotle y pulpo</span><span class="ge-pr">23 €</span></li><li><span class="ge-plato">Caprese con pesto de pistachos, burrata, cherrys aliñados y lascas de magret de pato</span><span class="ge-pr">23 €</span></li><li><span class="ge-plato">Ensalada de frutos del mar con vinagreta de erizo y alga codium</span><span class="ge-pr">25 €</span></li><li><span class="ge-plato">Milhoja de mariscos, crema de bogavante y crujiente de spaguetti de mar</span><span class="ge-pr">25 €</span></li><li><span class="ge-plato">Canelón de gelatina de algas y plancton con salpicón de marisco y salsa ponzu</span><span class="ge-pr">25 €</span></li><li><span class="ge-plato">Timbal de bacalao gratinado con verduras, pimientos y crujiente de cecina</span><span class="ge-pr">32 €</span></li><li><span class="ge-plato">Vieira gratinada con holandesa de algas</span><span class="ge-pr">25 €</span></li><li><span class="ge-plato">Gambón y vieira salteados sobre quiche de moluscos y gamba de cristal</span><span class="ge-pr">32 €</span></li><li><span class="ge-plato">Arroz venere con chipirones, alioli de alga y tortillita de camarones</span><span class="ge-pr">28 €</span></li><li><span class="ge-plato">Canelón de pato y foie, crujiente de pan de pasas y salsa de frutos rojos</span><span class="ge-pr">32 €</span></li><li><span class="ge-plato">Timbal de pescado y marisco (rape, langostino, vieira, zamburiña) sobre pastel de patata, con aceite de gambas al ajillo</span><span class="ge-pr">48 €</span></li><li><span class="ge-plato">Timbal de bogavante, aguacate y alga wakame con helado de tomate, aceite de oliva y albahaca</span><span class="ge-pr">52 €</span></li></ul></div>
-      </div>
-      <div class="ge-galeria" data-n="6">
+      </div></div>
+        </div>
+
+        <div class="gx-paso" id="entrantes" role="tabpanel" data-paso="entrante">
+          <div class="gx-paso-cab"><div><p class="sobretitulo oscuro">A la mesa</p><h3>Entrantes</h3></div><p class="gx-paso-pr gx-opcional">Precio por persona</p></div>
+          <p class="gx-regla">Elegid uno.</p>
+          <ul class="ge-platos gx-elige">
+<li><label><input type="radio" name="entrante" data-pr="23"><span class="ge-plato">Crema de nécoras, vieira y roquitas de lechuga de mar</span><span class="ge-pr">23 €</span></label></li>
+<li><label><input type="radio" name="entrante" data-pr="23"><span class="ge-plato">Crema de boletus al oporto con foie y croûtons especiados</span><span class="ge-pr">23 €</span></label></li>
+<li><label><input type="radio" name="entrante" data-pr="28"><span class="ge-plato">Coca de verduras asadas con foie fresco al PX</span><span class="ge-pr">28 €</span></label></li>
+<li><label><input type="radio" name="entrante" data-pr="23"><span class="ge-plato">Causa de patata y pimientos, chipotle y pulpo</span><span class="ge-pr">23 €</span></label></li>
+<li><label><input type="radio" name="entrante" data-pr="23"><span class="ge-plato">Caprese con pesto de pistachos, burrata, cherrys aliñados y lascas de magret de pato</span><span class="ge-pr">23 €</span></label></li>
+<li><label><input type="radio" name="entrante" data-pr="25"><span class="ge-plato">Ensalada de frutos del mar con vinagreta de erizo y alga codium</span><span class="ge-pr">25 €</span></label></li>
+<li><label><input type="radio" name="entrante" data-pr="25"><span class="ge-plato">Milhoja de mariscos, crema de bogavante y crujiente de spaguetti de mar</span><span class="ge-pr">25 €</span></label></li>
+<li><label><input type="radio" name="entrante" data-pr="25"><span class="ge-plato">Canelón de gelatina de algas y plancton con salpicón de marisco y salsa ponzu</span><span class="ge-pr">25 €</span></label></li>
+<li><label><input type="radio" name="entrante" data-pr="32"><span class="ge-plato">Timbal de bacalao gratinado con verduras, pimientos y crujiente de cecina</span><span class="ge-pr">32 €</span></label></li>
+<li><label><input type="radio" name="entrante" data-pr="25"><span class="ge-plato">Vieira gratinada con holandesa de algas</span><span class="ge-pr">25 €</span></label></li>
+<li><label><input type="radio" name="entrante" data-pr="32"><span class="ge-plato">Gambón y vieira salteados sobre quiche de moluscos y gamba de cristal</span><span class="ge-pr">32 €</span></label></li>
+<li><label><input type="radio" name="entrante" data-pr="28"><span class="ge-plato">Arroz venere con chipirones, alioli de alga y tortillita de camarones</span><span class="ge-pr">28 €</span></label></li>
+<li><label><input type="radio" name="entrante" data-pr="32"><span class="ge-plato">Canelón de pato y foie, crujiente de pan de pasas y salsa de frutos rojos</span><span class="ge-pr">32 €</span></label></li>
+<li><label><input type="radio" name="entrante" data-pr="48"><span class="ge-plato">Timbal de pescado y marisco (rape, langostino, vieira, zamburiña) sobre pastel de patata, con aceite de gambas al ajillo</span><span class="ge-pr">48 €</span></label></li>
+<li><label><input type="radio" name="entrante" data-pr="52"><span class="ge-plato">Timbal de bogavante, aguacate y alga wakame con helado de tomate, aceite de oliva y albahaca</span><span class="ge-pr">52 €</span></label></li>
+          </ul>
+          <div class="gx-tira-caja"><div class="ge-galeria gx-tira">
         <figure class="ge-foto"><img src="../images/grandes-eventos/entrantes-01.jpg" alt="Entrantes (1)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/entrantes-02.jpg" alt="Entrantes (2)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/entrantes-03.jpg" alt="Entrantes (3)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/entrantes-04.jpg" alt="Entrantes (4)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/entrantes-05.jpg" alt="Entrantes (5)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/entrantes-06.jpg" alt="Entrantes (6)" width="486" height="300" loading="lazy" decoding="async"></figure>
-      </div>
-    </section>
-    <section id="principales" class="ge-bloque">
-      <div class="seccion-in ge-in">
-        <div class="ge-cab"><p class="sobretitulo oscuro">Plato principal</p><h2>Pescados y carnes</h2></div>
-        <div class="ge-texto"><h3>Pescados</h3><ul class="ge-platos"><li><span class="ge-plato">Corvina sobre pastel de verduritas thai y salsa de chalota y teriyaki</span><span class="ge-pr">28 €</span></li><li><span class="ge-plato">Bacalao en tempura de aceituna negra y tomate deshidratado con romesco y ajo negro</span><span class="ge-pr">28 €</span></li><li><span class="ge-plato">Raya a la gallega sobre arroz venere con chipironcitos y alioli de codium</span><span class="ge-pr">28 €</span></li><li><span class="ge-plato">San Pedro en tempura ligera sobre pastel de puerro, curry rojo y leche de coco</span><span class="ge-pr">25 €</span></li><li><span class="ge-plato">Merluza sobre pisto de chipirones y donostiarra</span><span class="ge-pr">30 €</span></li><li><span class="ge-plato">Rape sobre milhoja de verduras, crema de nécoras y crujiente de tinta de calamar</span><span class="ge-pr">40 €</span></li></ul><h3>Carnes</h3><ul class="ge-platos"><li><span class="ge-plato">Rabo de novillo deshuesado en pasta filo sobre cremoso de patata al scamorza</span><span class="ge-pr">32 €</span></li><li><span class="ge-plato">Bikini de carrillera ibérica con mole poblano y chips de verduras</span><span class="ge-pr">29 €</span></li><li><span class="ge-plato">Meloso de ternera albardado en pancetina con salsa yakiniku y trigueros salteados</span><span class="ge-pr">29 €</span></li><li><span class="ge-plato">Solomillo ibérico en panko, cremoso de Idiazábal y patatas provenzal</span><span class="ge-pr">32 €</span></li><li><span class="ge-plato">Carré de lechazo asado sobre milhoja de patata y pimiento</span><span class="ge-pr">35 €</span></li><li><span class="ge-plato">Presa ibérica, patata torneada, crema de bonito al foie y chips de verduras</span><span class="ge-pr">35 €</span></li><li><span class="ge-plato">Paletilla de lechazo con tostadillo de piñones y pastel de patata panadera a la miel y mostaza</span><span class="ge-pr">38 €</span></li><li><span class="ge-plato">Solomillo de añojo sobre ligera de mostaza y patata panadera</span><span class="ge-pr">40 €</span></li></ul></div>
-      </div>
-      <div class="ge-galeria" data-n="12">
+      </div></div>
+        </div>
+
+        <div class="gx-paso" id="sorbetes" role="tabpanel" data-paso="sorbete">
+          <div class="gx-paso-cab"><div><p class="sobretitulo oscuro">Entre plato y plato</p><h3>Sorbete</h3></div><p class="gx-paso-pr">7 € / pax</p></div>
+          <p class="gx-regla">Elegid uno.</p>
+          <ul class="gx-fichas gx-elige">
+<li><label><input type="radio" name="sorbete" data-pr="7"><span class="ge-plato">Mojito</span></label></li>
+<li><label><input type="radio" name="sorbete" data-pr="7"><span class="ge-plato">Manzana verde al Jack Daniels</span></label></li>
+<li><label><input type="radio" name="sorbete" data-pr="7"><span class="ge-plato">Piña colada</span></label></li>
+<li><label><input type="radio" name="sorbete" data-pr="7"><span class="ge-plato">Mandarina</span></label></li>
+<li><label><input type="radio" name="sorbete" data-pr="7"><span class="ge-plato">Limón al cava</span></label></li>
+<li><label><input type="radio" name="sorbete" data-pr="7"><span class="ge-plato">Lima y frutos rojos</span></label></li>
+<li><label><input type="radio" name="sorbete" data-pr="7"><span class="ge-plato">Valenciano (Cointreau y helado de vainilla)</span></label></li>
+<li><label><input type="radio" name="sorbete" data-pr="7"><span class="ge-plato">Cereza y amaretto</span></label></li>
+          </ul>
+        </div>
+
+        <div class="gx-paso" id="principales" role="tabpanel" data-paso="principal">
+          <div class="gx-paso-cab"><div><p class="sobretitulo oscuro">Plato principal</p><h3>Pescados y carnes</h3></div><p class="gx-paso-pr gx-opcional">Precio por persona</p></div>
+          <p class="gx-regla">Elegid uno, de pescado o de carne.</p>
+          <div class="gx-dos">
+            <div><h4>Pescados</h4><ul class="ge-platos gx-elige">
+<li><label><input type="radio" name="principal" data-pr="28"><span class="ge-plato">Corvina sobre pastel de verduritas thai y salsa de chalota y teriyaki</span><span class="ge-pr">28 €</span></label></li>
+<li><label><input type="radio" name="principal" data-pr="28"><span class="ge-plato">Bacalao en tempura de aceituna negra y tomate deshidratado con romesco y ajo negro</span><span class="ge-pr">28 €</span></label></li>
+<li><label><input type="radio" name="principal" data-pr="28"><span class="ge-plato">Raya a la gallega sobre arroz venere con chipironcitos y alioli de codium</span><span class="ge-pr">28 €</span></label></li>
+<li><label><input type="radio" name="principal" data-pr="25"><span class="ge-plato">San Pedro en tempura ligera sobre pastel de puerro, curry rojo y leche de coco</span><span class="ge-pr">25 €</span></label></li>
+<li><label><input type="radio" name="principal" data-pr="30"><span class="ge-plato">Merluza sobre pisto de chipirones y donostiarra</span><span class="ge-pr">30 €</span></label></li>
+<li><label><input type="radio" name="principal" data-pr="40"><span class="ge-plato">Rape sobre milhoja de verduras, crema de nécoras y crujiente de tinta de calamar</span><span class="ge-pr">40 €</span></label></li>
+            </ul></div>
+            <div><h4>Carnes</h4><ul class="ge-platos gx-elige">
+<li><label><input type="radio" name="principal" data-pr="32"><span class="ge-plato">Rabo de novillo deshuesado en pasta filo sobre cremoso de patata al scamorza</span><span class="ge-pr">32 €</span></label></li>
+<li><label><input type="radio" name="principal" data-pr="29"><span class="ge-plato">Bikini de carrillera ibérica con mole poblano y chips de verduras</span><span class="ge-pr">29 €</span></label></li>
+<li><label><input type="radio" name="principal" data-pr="29"><span class="ge-plato">Meloso de ternera albardado en pancetina con salsa yakiniku y trigueros salteados</span><span class="ge-pr">29 €</span></label></li>
+<li><label><input type="radio" name="principal" data-pr="32"><span class="ge-plato">Solomillo ibérico en panko, cremoso de Idiazábal y patatas provenzal</span><span class="ge-pr">32 €</span></label></li>
+<li><label><input type="radio" name="principal" data-pr="35"><span class="ge-plato">Carré de lechazo asado sobre milhoja de patata y pimiento</span><span class="ge-pr">35 €</span></label></li>
+<li><label><input type="radio" name="principal" data-pr="35"><span class="ge-plato">Presa ibérica, patata torneada, crema de bonito al foie y chips de verduras</span><span class="ge-pr">35 €</span></label></li>
+<li><label><input type="radio" name="principal" data-pr="38"><span class="ge-plato">Paletilla de lechazo con tostadillo de piñones y pastel de patata panadera a la miel y mostaza</span><span class="ge-pr">38 €</span></label></li>
+<li><label><input type="radio" name="principal" data-pr="40"><span class="ge-plato">Solomillo de añojo sobre ligera de mostaza y patata panadera</span><span class="ge-pr">40 €</span></label></li>
+            </ul></div>
+          </div>
+          <div class="gx-tira-caja"><div class="ge-galeria gx-tira">
         <figure class="ge-foto"><img src="../images/grandes-eventos/principales-01.jpg" alt="Pescados y carnes (1)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/principales-02.jpg" alt="Pescados y carnes (2)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/principales-03.jpg" alt="Pescados y carnes (3)" width="486" height="300" loading="lazy" decoding="async"></figure>
@@ -175,14 +302,21 @@
         <figure class="ge-foto"><img src="../images/grandes-eventos/principales-10.jpg" alt="Pescados y carnes (10)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/principales-11.jpg" alt="Pescados y carnes (11)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/principales-12.jpg" alt="Pescados y carnes (12)" width="486" height="300" loading="lazy" decoding="async"></figure>
-      </div>
-    </section>
-    <section id="postres" class="ge-bloque ge-papel">
-      <div class="seccion-in ge-in">
-        <div class="ge-cab"><p class="sobretitulo oscuro">El final dulce</p><h2>Sorbetes, postres y bodega</h2></div>
-        <div class="ge-texto"><h3>Sorbete <span class="ge-h3pr">7 € / pax</span></h3><p class="ge-lista-linea">Mojito · Manzana verde al Jack Daniels · Piña colada · Mandarina · Limón al cava · Lima y frutos rojos · Valenciano (Cointreau y helado de vainilla) · Cereza y amaretto</p><h3>Postres <span class="ge-h3pr">12 € / pax</span></h3><ul class="ge-platos"><li><span class="ge-plato">Coulant de chocolate con helado de mandarina y coulis de frambuesa</span></li><li><span class="ge-plato">Cremoso de castañas, bizcocho de chocolate y helado de crema de orujo</span></li><li><span class="ge-plato">Brownie de frutos secos con chocolate caliente y helado de mantecado</span></li><li><span class="ge-plato">Semifrío de queso sobre sopita de naranja sanguina y esferas de mango</span></li><li><span class="ge-plato">Bizcocho de cerveza negra y nata con helado de frutos rojos</span></li><li><span class="ge-plato">Torrija en pan de brioche de leche de coco sobre natillas y helado de macadamia</span></li></ul><h3>Bodega <span class="ge-h3pr">18 € / pax</span></h3><ul class="ge-platos"><li><span class="ge-plato">Vino tinto D.O. Bierzo, mencía crianza 12 meses «Para muestra un botón»</span></li><li><span class="ge-plato">Vino blanco D.O. Bierzo, godello «Cigüeña»</span></li><li><span class="ge-plato">Cava brut nature Alta Alella, chardonnay «Evolució»</span></li></ul><p class="vino-casa"><span>Vinos de la casa de la bodega</span><a href="https://www.encimawines.com/" target="_blank" rel="noopener" aria-label="Encima Wines (abre su web)"><img src="../images/colaboradores/encima-wines.png" alt="Encima Wines" width="605" height="164" loading="lazy"></a></p><p class="ge-nota">El precio de la bodega incluye todas las bebidas que se sirven durante el cocktail, el vino especificado y cualquier otra bebida de una barra convencional, excepto licores y destilados. Consultad nuestros suplementos para cualquier otro vino del mercado.</p></div>
-      </div>
-      <div class="ge-galeria" data-n="12">
+      </div></div>
+        </div>
+
+        <div class="gx-paso" id="postres" role="tabpanel" data-paso="postre">
+          <div class="gx-paso-cab"><div><p class="sobretitulo oscuro">El final dulce</p><h3>Postres</h3></div><p class="gx-paso-pr">12 € / pax</p></div>
+          <p class="gx-regla">Elegid uno.</p>
+          <ul class="ge-platos gx-elige">
+<li><label><input type="radio" name="postre" data-pr="12"><span class="ge-plato">Coulant de chocolate con helado de mandarina y coulis de frambuesa</span></label></li>
+<li><label><input type="radio" name="postre" data-pr="12"><span class="ge-plato">Cremoso de castañas, bizcocho de chocolate y helado de crema de orujo</span></label></li>
+<li><label><input type="radio" name="postre" data-pr="12"><span class="ge-plato">Brownie de frutos secos con chocolate caliente y helado de mantecado</span></label></li>
+<li><label><input type="radio" name="postre" data-pr="12"><span class="ge-plato">Semifrío de queso sobre sopita de naranja sanguina y esferas de mango</span></label></li>
+<li><label><input type="radio" name="postre" data-pr="12"><span class="ge-plato">Bizcocho de cerveza negra y nata con helado de frutos rojos</span></label></li>
+<li><label><input type="radio" name="postre" data-pr="12"><span class="ge-plato">Torrija en pan de brioche de leche de coco sobre natillas y helado de macadamia</span></label></li>
+          </ul>
+          <div class="gx-tira-caja"><div class="ge-galeria gx-tira">
         <figure class="ge-foto"><img src="../images/grandes-eventos/postres-01.jpg" alt="Sorbetes y postres (1)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/postres-02.jpg" alt="Sorbetes y postres (2)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/postres-03.jpg" alt="Sorbetes y postres (3)" width="486" height="300" loading="lazy" decoding="async"></figure>
@@ -195,58 +329,158 @@
         <figure class="ge-foto"><img src="../images/grandes-eventos/postres-10.jpg" alt="Sorbetes y postres (10)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/postres-11.jpg" alt="Sorbetes y postres (11)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/postres-12.jpg" alt="Sorbetes y postres (12)" width="486" height="300" loading="lazy" decoding="async"></figure>
+      </div></div>
+        </div>
+
+        <div class="gx-paso" id="bodega" role="tabpanel" data-paso="bodega">
+          <div class="gx-paso-cab"><div><p class="sobretitulo oscuro">Para brindar</p><h3>Bodega</h3></div><p class="gx-paso-pr">18 € / pax</p></div>
+          <ul class="ge-platos">
+<li><span class="ge-plato">Vino tinto D.O. Bierzo, mencía crianza 12 meses «Para muestra un botón»</span></li>
+<li><span class="ge-plato">Vino blanco D.O. Bierzo, godello «Cigüeña»</span></li>
+<li><span class="ge-plato">Cava brut nature Alta Alella, chardonnay «Evolució»</span></li>
+          </ul>
+          <p class="vino-casa"><span>Vinos de la casa de la bodega</span><a href="https://www.encimawines.com/" target="_blank" rel="noopener" aria-label="Encima Wines (abre su web)"><img src="../images/colaboradores/encima-wines.png" alt="Encima Wines" width="605" height="164" loading="lazy"></a></p>
+          <p class="ge-nota">El precio de la bodega incluye todas las bebidas que se sirven durante el cocktail, el vino especificado y cualquier otra bebida de una barra convencional, excepto licores y destilados. Consultad nuestros suplementos para cualquier otro vino del mercado.</p>
+          <label class="gx-interruptor"><input type="checkbox" name="bodega" data-pr="18"><span>Incluir la bodega</span></label>
+        </div>
       </div>
     </section>
-    <section id="barra-libre" class="ge-bloque">
-      <div class="seccion-in ge-in">
-        <div class="ge-cab"><p class="sobretitulo oscuro">Que siga la fiesta</p><h2>Barra libre, música y recena</h2></div>
-        <div class="ge-texto"><h3>Barra libre <span class="ge-h3pr">20 € / adulto</span></h3><p>Tres horas desde la apertura de la barra. Horas extra a 200 € por hora, independientemente de consumos e invitados restantes. Solo albergamos una celebración al día en nuestra zona de eventos, así que podemos ofrecérosla sin límite de horario y ampliarla sobre la marcha según vuestras preferencias y la respuesta de los invitados.</p><ul class="ge-platos"><li><span class="ge-plato">Animación musical con DJ durante tres horas</span><span class="ge-pr">300 €</span></li><li><span class="ge-plato">Honorarios del DJ a partir de la tercera hora de barra libre</span><span class="ge-pr">100 € / hora</span></li></ul><p class="ge-nota">El canon de la SGAE y AGEDI se calcula según el número de comensales y se factura aparte en la minuta total del evento.</p><h3>Recena <span class="ge-h3pr">15 € / pax</span></h3><p class="ge-sub">Mínimo 50 comensales. A escoger 3 elementos.</p><ul class="ge-platos"><li><span class="ge-plato">Mini burguer casera con queso ahumado y rúcula</span></li><li><span class="ge-plato">Mini perritos currywurst</span></li><li><span class="ge-plato">Tacos de cochinita pibil con guacamole y encurtidos</span></li><li><span class="ge-plato">Mini pizzetas artesanas</span></li><li><span class="ge-plato">Pulguitas de pan de cristal con embutidos</span></li><li><span class="ge-plato">Sándwich katsu sando de pollo</span></li><li><span class="ge-plato">Empanadas artesanas</span></li></ul></div>
+
+    <section id="fiesta" class="ge-bloque">
+      <div class="seccion-in">
+        <div class="seccion-cab"><p class="sobretitulo oscuro">Que siga la fiesta</p><h2>Barra libre, música y recena</h2><p class="gx-lead">Solo albergamos una celebración al día en nuestra zona de eventos, así que podemos ofrecérosla sin límite de horario y ampliarla sobre la marcha según vuestras preferencias y la respuesta de los invitados.</p></div>
+        <div class="gx-tarjetas gx-tarjetas-fiesta">
+          <article class="gx-tarjeta">
+            <h3>Barra libre</h3><p class="gx-tarjeta-pr">20 € / adulto</p>
+            <p>Tres horas desde la apertura de la barra. Horas extra a 200 € por hora, independientemente de consumos e invitados restantes.</p>
+            <label class="gx-interruptor"><input type="checkbox" name="barra" data-pr="20"><span>Añadir</span></label>
+            <div class="gx-contador" data-gx-contador="horas"><span>Horas extra</span><button type="button" data-paso="-1" aria-label="Una hora menos">−</button><output>0</output><button type="button" data-paso="1" aria-label="Una hora más">+</button></div>
+          </article>
+          <article class="gx-tarjeta">
+            <h3>DJ</h3><p class="gx-tarjeta-pr">300 €</p>
+            <p>Animación musical con DJ durante tres horas.</p>
+            <label class="gx-interruptor"><input type="checkbox" name="dj" data-pr="300"><span>Añadir</span></label>
+            <div class="gx-contador" data-gx-contador="djhoras"><span>Horas extra · 100 € / hora</span><button type="button" data-paso="-1" aria-label="Una hora menos">−</button><output>0</output><button type="button" data-paso="1" aria-label="Una hora más">+</button></div>
+          </article>
+          <article class="gx-tarjeta">
+            <h3>Barra de coctelería vista</h3><p class="gx-tarjeta-pr">9 € / adulto</p>
+            <p>Complementad el cocktail o la barra libre con una barra de coctelería vista con los cócteles que más os gusten: mojito, caipiriña, manhattan, daiquiri…</p>
+            <label class="gx-interruptor"><input type="checkbox" name="extra" data-pr="9" data-ud="pax" data-nombre="Barra de coctelería vista"><span>Añadir</span></label>
+          </article>
+          <article class="gx-tarjeta">
+            <h3>Candy bar de cupcakes y bombones</h3><p class="gx-tarjeta-pr">9 € / pax</p>
+            <p>Una llamativa selección de cupcakes, macarons, bombones y gominolas para acompañar la recena o la barra libre.</p>
+            <label class="gx-interruptor"><input type="checkbox" name="extra" data-pr="9" data-ud="pax" data-nombre="Candy bar de cupcakes y bombones"><span>Añadir</span></label>
+          </article>
+          <article class="gx-tarjeta">
+            <h3>Fuente de chocolate</h3><p class="gx-tarjeta-pr">9 € / pax</p>
+            <p>Fuente de chocolate con leche, blanco o negro, con frutas variadas, mini donuts y algodones de gominola. Para los amantes del chocolate.</p>
+            <label class="gx-interruptor"><input type="checkbox" name="extra" data-pr="9" data-ud="pax" data-nombre="Fuente de chocolate"><span>Añadir</span></label>
+          </article>
+          <article class="gx-tarjeta gx-tarjeta-ancha">
+            <h3>Recena</h3><p class="gx-tarjeta-pr">15 € / pax</p>
+            <p class="ge-sub">Mínimo 50 comensales. A escoger 3 elementos.</p>
+            <ul class="gx-fichas gx-fichas-peq gx-elige">
+<li><label><input type="checkbox" name="recena"><span class="ge-plato">Mini burguer casera con queso ahumado y rúcula</span></label></li>
+<li><label><input type="checkbox" name="recena"><span class="ge-plato">Mini perritos currywurst</span></label></li>
+<li><label><input type="checkbox" name="recena"><span class="ge-plato">Tacos de cochinita pibil con guacamole y encurtidos</span></label></li>
+<li><label><input type="checkbox" name="recena"><span class="ge-plato">Mini pizzetas artesanas</span></label></li>
+<li><label><input type="checkbox" name="recena"><span class="ge-plato">Pulguitas de pan de cristal con embutidos</span></label></li>
+<li><label><input type="checkbox" name="recena"><span class="ge-plato">Sándwich katsu sando de pollo</span></label></li>
+<li><label><input type="checkbox" name="recena"><span class="ge-plato">Empanadas artesanas</span></label></li>
+            </ul>
+          </article>
+        </div>
+        <p class="ge-nota gx-nota-centro">El canon de la SGAE y AGEDI se calcula según el número de comensales y se factura aparte en la minuta total del evento.</p>
       </div>
-      <div class="ge-galeria" data-n="4">
+      <div class="gx-tira-caja"><div class="ge-galeria gx-tira">
         <figure class="ge-foto"><img src="../images/grandes-eventos/fiesta-01.jpg" alt="Barra libre y fiesta (1)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/fiesta-02.jpg" alt="Barra libre y fiesta (2)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/fiesta-03.jpg" alt="Barra libre y fiesta (3)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/fiesta-04.jpg" alt="Barra libre y fiesta (4)" width="486" height="300" loading="lazy" decoding="async"></figure>
-      </div>
-    </section>
-    <section id="barras" class="ge-bloque ge-papel">
-      <div class="seccion-in ge-in">
-        <div class="ge-cab"><p class="sobretitulo oscuro">Detalles que se recuerdan</p><h2>Coctelería, candy bar y chocolate</h2></div>
-        <div class="ge-texto"><h3>Barra de coctelería vista <span class="ge-h3pr">9 € / adulto</span></h3><p>Complementad el cocktail o la barra libre con una barra de coctelería vista con los cócteles que más os gusten: mojito, caipiriña, manhattan, daiquiri…</p><h3>Candy bar de cupcakes y bombones <span class="ge-h3pr">9 € / pax</span></h3><p>Una llamativa selección de cupcakes, macarons, bombones y gominolas para acompañar la recena o la barra libre.</p><h3>Fuente de chocolate <span class="ge-h3pr">9 € / pax</span></h3><p>Fuente de chocolate con leche, blanco o negro, con frutas variadas, mini donuts y algodones de gominola. Para los amantes del chocolate.</p></div>
-      </div>
-      <div class="ge-galeria" data-n="6">
         <figure class="ge-foto"><img src="../images/grandes-eventos/barras-01.jpg" alt="Coctelería, candy bar y fuentes (1)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/barras-02.jpg" alt="Coctelería, candy bar y fuentes (2)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/barras-03.jpg" alt="Coctelería, candy bar y fuentes (3)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/barras-04.jpg" alt="Coctelería, candy bar y fuentes (4)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/barras-05.jpg" alt="Coctelería, candy bar y fuentes (5)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/barras-06.jpg" alt="Coctelería, candy bar y fuentes (6)" width="486" height="300" loading="lazy" decoding="async"></figure>
+      </div></div>
+    </section>
+
+    <section id="para-todos" class="ge-bloque ge-papel">
+      <div class="seccion-in">
+        <div class="seccion-cab"><p class="sobretitulo oscuro">Que nadie se quede fuera</p><h2>Niños, profesionales y menús especiales</h2></div>
+        <div class="gx-tarjetas">
+          <article class="gx-tarjeta">
+            <h3>Menú infantil</h3><p class="gx-tarjeta-pr">35 € / niño</p>
+            <p>Los menús infantiles los personalizamos al gusto de los padres. Como orientación, a escoger primero, segundo y postre:</p>
+            <ul class="gx-lista">
+<li>Degustación de fritos y embutidos (croquetinas, rabas, empanadillas, nuggets)</li>
+<li>Pasta con salsa boloñesa casera</li>
+<li>Pizzas artesanas</li>
+<li>Pollo en panko con salsas y patatinas</li>
+<li>Chuletillas de cordero con patatinas</li>
+<li>Medallones de solomillo con patatinas</li>
+            </ul>
+            <div class="gx-contador" data-gx-contador="ninos"><span>Niños</span><button type="button" data-paso="-1" aria-label="Un niño menos">−</button><output>0</output><button type="button" data-paso="1" aria-label="Un niño más">+</button></div>
+          </article>
+          <article class="gx-tarjeta">
+            <h3>Menús profesionales</h3><p class="gx-tarjeta-pr">35 €</p>
+            <p>Preparamos menús de trabajo y los coordinamos con los profesionales que estén con vosotros a lo largo del día: fotógrafos, decoradores, wedding planners, cuidadores… No trabajamos con exclusividades: no limitamos ninguna contratación por vuestra parte, pero si necesitáis alguna recomendación de profesionales locales, pedídnosla y os contaremos nuestra experiencia.</p>
+            <div class="gx-contador" data-gx-contador="prof"><span>Profesionales</span><button type="button" data-paso="-1" aria-label="Un profesional menos">−</button><output>0</output><button type="button" data-paso="1" aria-label="Un profesional más">+</button></div>
+          </article>
+          <article class="gx-tarjeta">
+            <h3>Peticiones especiales de menú</h3><p class="gx-tarjeta-pr gx-opcional">Sin coste añadido</p>
+            <p>Sabemos que hay invitados que necesitan personalizar su menú por alergias, intolerancias o porque han elegido limitar su alimentación: veganos, vegetarianos, ovolactovegetarianos… Con la suficiente antelación y coordinación con los novios, adaptamos todo lo posible del menú elegido y sustituimos lo que no sea viable, con la misma calidad y el mismo número de platos, tanto en el cocktail como en la mesa.</p>
+          </article>
+        </div>
       </div>
     </section>
-    <section id="para-todos" class="ge-bloque">
-      <div class="seccion-in ge-in">
-        <div class="ge-cab"><p class="sobretitulo oscuro">Que nadie se quede fuera</p><h2>Niños, profesionales y menús especiales</h2></div>
-        <div class="ge-texto"><h3>Menú infantil <span class="ge-h3pr">35 € / niño</span></h3><p>Los menús infantiles los personalizamos al gusto de los padres. Como orientación, a escoger primero, segundo y postre:</p><ul class="ge-platos"><li><span class="ge-plato">Degustación de fritos y embutidos (croquetinas, rabas, empanadillas, nuggets)</span></li><li><span class="ge-plato">Pasta con salsa boloñesa casera</span></li><li><span class="ge-plato">Pizzas artesanas</span></li><li><span class="ge-plato">Pollo en panko con salsas y patatinas</span></li><li><span class="ge-plato">Chuletillas de cordero con patatinas</span></li><li><span class="ge-plato">Medallones de solomillo con patatinas</span></li></ul><h3>Menús profesionales <span class="ge-h3pr">35 €</span></h3><p>Preparamos menús de trabajo y los coordinamos con los profesionales que estén con vosotros a lo largo del día: fotógrafos, decoradores, wedding planners, cuidadores… No trabajamos con exclusividades: no limitamos ninguna contratación por vuestra parte, pero si necesitáis alguna recomendación de profesionales locales, pedídnosla y os contaremos nuestra experiencia.</p><h3>Peticiones especiales de menú</h3><p>Sabemos que hay invitados que necesitan personalizar su menú por alergias, intolerancias o porque han elegido limitar su alimentación: veganos, vegetarianos, ovolactovegetarianos… Con la suficiente antelación y coordinación con los novios, adaptamos todo lo posible del menú elegido y sustituimos lo que no sea viable, con la misma calidad y el mismo número de platos, tanto en el cocktail como en la mesa.</p></div>
+
+    <section id="servicios" class="ge-bloque">
+      <div class="seccion-in">
+        <div class="seccion-cab"><p class="sobretitulo oscuro">Servicios extra</p><h2>Ceremonia, espacios y espectáculo</h2></div>
+        <div class="gx-tarjetas gx-tarjetas-4">
+          <article class="gx-tarjeta">
+            <h3>Ceremonia civil</h3><p class="gx-tarjeta-pr">300 €</p>
+            <p>Montaje de sillas a petición, mesa de ceremonia y sonorización</p>
+            <label class="gx-interruptor"><input type="checkbox" name="extra" data-pr="300" data-ud="fijo" data-nombre="Ceremonia civil"><span>Añadir</span></label>
+          </article>
+          <article class="gx-tarjeta">
+            <h3>Escenario</h3><p class="gx-tarjeta-pr">500 €</p>
+            <p>Si contratáis algún espectáculo que lo necesite, nos encargamos de colocarlo</p>
+            <label class="gx-interruptor"><input type="checkbox" name="extra" data-pr="500" data-ud="fijo" data-nombre="Escenario"><span>Añadir</span></label>
+          </article>
+          <article class="gx-tarjeta">
+            <h3>Proyecciones</h3><p class="gx-tarjeta-pr">180 €</p>
+            <p>Pantallas, cañones de 3.500 lúmenes y ordenador portátil, en la barra libre o en el salón de banquetes</p>
+            <label class="gx-interruptor"><input type="checkbox" name="extra" data-pr="180" data-ud="fijo" data-nombre="Proyecciones"><span>Añadir</span></label>
+          </article>
+          <article class="gx-tarjeta">
+            <h3>Karaoke</h3><p class="gx-tarjeta-pr">500 €</p>
+            <p>Doble pantalla con micros y cañones de 3.500 lúmenes en la barra libre, con más de 1.000 canciones</p>
+            <label class="gx-interruptor"><input type="checkbox" name="extra" data-pr="500" data-ud="fijo" data-nombre="Karaoke"><span>Añadir</span></label>
+          </article>
+        </div>
+        <div class="gx-dos gx-textos">
+          <div><h4>Distribución del cocktail y el banquete</h4><p>Vosotros decidís los espacios y los tiempos: os enseñamos todo nuestro mobiliario y la distribución de las mesas en la zona de cocktail y en la sala. Nuestras mesas redondas miden 1,80 y 2 m de diámetro y acomodan con total comodidad de 8 a 12 comensales.</p></div>
+          <div><h4>Carpa</h4><p>Si el tiempo hace inevitable colocar una carpa en la zona ajardinada, los gastos se asumen al cincuenta por ciento entre los novios y De Floriana Eventos.</p></div>
+        </div>
       </div>
-    </section>
-    <section id="servicios" class="ge-bloque ge-papel">
-      <div class="seccion-in ge-in">
-        <div class="ge-cab"><p class="sobretitulo oscuro">Servicios extra</p><h2>Ceremonia, espacios y espectáculo</h2></div>
-        <div class="ge-texto"><ul class="ge-platos"><li><span class="ge-plato"><strong>Ceremonia civil.</strong> Montaje de sillas a petición, mesa de ceremonia y sonorización</span><span class="ge-pr">300 €</span></li><li><span class="ge-plato"><strong>Escenario.</strong> Si contratáis algún espectáculo que lo necesite, nos encargamos de colocarlo</span><span class="ge-pr">500 €</span></li><li><span class="ge-plato"><strong>Proyecciones.</strong> Pantallas, cañones de 3.500 lúmenes y ordenador portátil, en la barra libre o en el salón de banquetes</span><span class="ge-pr">180 €</span></li><li><span class="ge-plato"><strong>Karaoke.</strong> Doble pantalla con micros y cañones de 3.500 lúmenes en la barra libre, con más de 1.000 canciones</span><span class="ge-pr">500 €</span></li></ul><h3>Distribución del cocktail y el banquete</h3><p>Vosotros decidís los espacios y los tiempos: os enseñamos todo nuestro mobiliario y la distribución de las mesas en la zona de cocktail y en la sala. Nuestras mesas redondas miden 1,80 y 2 m de diámetro y acomodan con total comodidad de 8 a 12 comensales.</p><h3>Carpa</h3><p>Si el tiempo hace inevitable colocar una carpa en la zona ajardinada, los gastos se asumen al cincuenta por ciento entre los novios y De Floriana Eventos.</p></div>
-      </div>
-      <div class="ge-galeria" data-n="4">
+      <div class="gx-tira-caja"><div class="ge-galeria gx-tira">
         <figure class="ge-foto"><img src="../images/grandes-eventos/ceremonia-01.jpg" alt="Ceremonia civil y decoración (1)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/ceremonia-02.jpg" alt="Ceremonia civil y decoración (2)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/ceremonia-03.jpg" alt="Ceremonia civil y decoración (3)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/ceremonia-04.jpg" alt="Ceremonia civil y decoración (4)" width="486" height="300" loading="lazy" decoding="async"></figure>
-      </div>
+      </div></div>
     </section>
-    <section id="suite" class="ge-bloque">
+
+    <section id="suite" class="ge-bloque ge-papel">
       <div class="seccion-in ge-in">
         <div class="ge-cab"><p class="sobretitulo oscuro">Vuestra noche</p><h2>Alojamiento y suite nupcial</h2></div>
         <div class="ge-texto"><p>D.F Eventos os invita a pasar la noche de bodas en la suite del <a href="https://no-mad-hotel.es/" target="_blank" rel="noopener">NO-MAD Green Hotel</a>, con el que compartimos instalaciones.</p><p>Para ofreceros total flexibilidad de horarios, sin limitaciones, es indispensable que todas las habitaciones estén ocupadas el día de la boda por vuestros invitados. Unificamos tarifas con esta promoción, sea cual sea el tipo de habitación:</p><ul class="ge-platos"><li><span class="ge-plato">Habitación doble en alojamiento y desayuno buffet para 2 personas</span><span class="ge-pr">90 € / hab.</span></li></ul><p class="ge-nota">Si el día del evento quedaran habitaciones a la venta, se incluirían en la factura del enlace. Los novios coordinan con la recepción del hotel, con la mayor antelación posible, quién se hace cargo de la distribución y el abono de las habitaciones.</p></div>
       </div>
-      <div class="ge-galeria" data-n="14">
+      <div class="gx-tira-caja"><div class="ge-galeria gx-tira">
         <figure class="ge-foto"><img src="../images/grandes-eventos/suite-01.jpg" alt="Suite nupcial y habitaciones (1)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/suite-02.jpg" alt="Suite nupcial y habitaciones (2)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/suite-03.jpg" alt="Suite nupcial y habitaciones (3)" width="486" height="300" loading="lazy" decoding="async"></figure>
@@ -261,9 +495,10 @@
         <figure class="ge-foto"><img src="../images/grandes-eventos/suite-12.jpg" alt="Suite nupcial y habitaciones (12)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/suite-13.jpg" alt="Suite nupcial y habitaciones (13)" width="486" height="300" loading="lazy" decoding="async"></figure>
         <figure class="ge-foto"><img src="../images/grandes-eventos/suite-14.jpg" alt="Suite nupcial y habitaciones (14)" width="486" height="300" loading="lazy" decoding="async"></figure>
-      </div>
+      </div></div>
     </section>
-    <section id="condiciones" class="ge-bloque ge-papel">
+
+    <section id="condiciones" class="ge-bloque">
       <div class="seccion-in ge-in">
         <div class="ge-cab"><p class="sobretitulo oscuro">Lo importante</p><h2>Condiciones generales</h2></div>
         <div class="ge-texto">
@@ -324,6 +559,8 @@
   <script src="../mix.js?v=20261216marca"></script>
   <script src="../pie-estrellas.js?v=1"></script>
   <script src="../ingles.js?v=20261216en"></script>
+  <script src="ge-ingles.js?v=20261218a"></script>
   <script src="../ui-pulido.js?v=20261217l"></script>
+  <script src="ge-nuevo.js?v=20261218b"></script>
 </body>
 </html>
