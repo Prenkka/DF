@@ -206,15 +206,29 @@
       b.setAttribute('aria-pressed', c.id === abierta ? 'true' : 'false');
       b.setAttribute('aria-label', t.ver + ' ' + T(c.nombre) + ' (' + t.platos(n) + ')');
       b.classList.add('cn-emb-' + c.id);
-      const emb = el('span', 'cn-emblema'); emb.setAttribute('aria-hidden', 'true'); emb.innerHTML = EMBLEMA[c.id] || EMBLEMA._;
-      b.append(emb, el('span', 'cn-circulo-nombre', T(c.nombre)), el('span', 'cn-circulo-n', t.platos(n)));
+      // 2026-12-18 · Medallón: doble filete dorado, el nombre escrito siguiendo el borde de arriba,
+      // los platos en el de abajo y el dibujo del apartado en el centro (como un sello o una vajilla fina).
+      b.classList.add('cn-medallon');
+      const nom = T(c.nombre).toUpperCase();
+      const fs = Math.min(7.4, 168 / (nom.length * .8)).toFixed(2);
+      const id = 'cn-arco-' + c.id + '-' + k;
+      const med = el('span', 'cn-med'); med.setAttribute('aria-hidden', 'true');
+      med.innerHTML = '<svg class="cn-med-aro" viewBox="0 0 100 100">' +
+        '<defs><path id="' + id + 'a" d="M 14.93 70.25 A 40.5 40.5 0 1 1 85.07 70.25"/><path id="' + id + 'b" d="M 13 50 A 37 37 0 0 0 87 50"/></defs>' +
+        '<circle cx="50" cy="50" r="48.6" class="cn-med-f1"/><circle cx="50" cy="50" r="46.6" class="cn-med-f2"/>' +
+        '<circle cx="50" cy="50" r="31" class="cn-med-f3"/><circle cx="50" cy="50" r="31" class="cn-med-banda"/>' +
+        '<g class="cn-med-letras"><text style="font-size:' + fs + 'px"><textPath href="#' + id + 'a" startOffset="50%" text-anchor="middle">' + nom + '</textPath></text>' +
+        '<text class="cn-med-n"><textPath href="#' + id + 'b" startOffset="50%" text-anchor="middle">✦  ' + t.platos(n).toUpperCase() + '  ✦</textPath></text></g>' +
+        '<path d="M 7 50 h 4 M 89 50 h 4" class="cn-med-f2"/></svg>' +
+        '<span class="cn-emblema">' + (EMBLEMA[c.id] || EMBLEMA._) + '</span>';
+      b.append(med);
       // Al tocar en el móvil también se anima (en escritorio basta con pasar el ratón)
       b.addEventListener('pointerdown', () => { b.classList.remove('juega'); void b.offsetWidth; b.classList.add('juega'); });
       b.addEventListener('click', () => abrir(c.id, true));
       fila.appendChild(b);
     });
     cir.appendChild(orbita);
-    inclinar(orbita, escena);
+    // 2026-12-18 · El logo y la órbita quedan quietos (sin inclinación con el ratón).
 
     // 2 · Barra fija con el apartado que se está viendo
     const nav = el('nav', 'cn-nav'); nav.setAttribute('aria-label', t.cats);

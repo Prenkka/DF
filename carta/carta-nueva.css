@@ -347,3 +347,58 @@
   .cn-orbita { --S: min(94vw, 24rem); --d: 6.472rem; --L: 5.236rem; margin-top: var(--e3); }
   .cn-emblema { width: 46%; }
 }
+
+/* ===== 2026-12-18 · Logo quieto y círculos como medallones =====
+   El logo DF deja de girar: relieve fijo, de frente (las capas se desplazan un poco hacia abajo
+   a la derecha, como una letra grabada en oro). La órbita no se inclina y los anillos no giran.
+   Cada círculo es un medallón claro, teñido apenas con el color de su apartado: doble filete
+   dorado, el nombre siguiendo el borde de arriba, los platos en el de abajo y el dibujo en el centro. */
+.cn-escena { transform: none !important; transition: none; }
+.cn-anillo-2 { animation: none; }
+.cn-sello.cn-logo3d { transform: none; }
+.cn-logo-giro { animation: none; transform: none; }
+.cn-capa { transform: translate(calc(var(--i) * .45px), calc(var(--i) * .7px)); }
+.cn-logo-sombra { animation: none; transform: none; bottom: -4%; opacity: .7; }
+.cn-pos { transform: rotate(var(--a)) translateY(calc(var(--R) * -1)) rotate(calc(var(--a) * -1)) !important; }
+
+.cn-orbita .cn-circulo.cn-medallon { padding: 0; border: 0; color: var(--ca);
+  background: radial-gradient(circle at 50% 38%, var(--papel) 0%, color-mix(in srgb, var(--c) 20%, var(--papel)) 78%, color-mix(in srgb, var(--c) 34%, var(--papel)) 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 var(--e0) var(--e2) calc(var(--e0) * -1) rgba(43, 29, 18, .28);
+  transition: transform .618s cubic-bezier(.2, .8, .2, 1), box-shadow .618s, background .618s, color .618s; }
+.cn-orbita .cn-circulo.cn-medallon::after { content: none; }
+.cn-med { position: absolute; inset: 0; display: grid; place-items: center; }
+.cn-med-aro { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; }
+.cn-med-f1 { stroke: var(--erizo); stroke-width: .9; }
+.cn-med-f2 { stroke: var(--erizo); stroke-width: .35; opacity: .8; }
+.cn-med-f3 { stroke: currentColor; stroke-width: .3; opacity: .35; stroke-dasharray: .8 1.6; }
+.cn-med-letras { transform-origin: 50px 50px; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.cn-med-letras text { fill: currentColor; font-family: var(--serif); letter-spacing: .14em; }
+.cn-med-letras .cn-med-n { font-size: 4.6px; letter-spacing: .28em; opacity: .8; }
+.cn-medallon .cn-emblema { width: 44%; margin: 0; }
+.cn-medallon .cn-emblema svg { stroke-width: 1.5; }
+.cn-orbita .cn-medallon:hover, .cn-orbita .cn-medallon:focus-visible { transform: translateY(-4px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 0 0 4px var(--papel), 0 0 0 5px var(--c), 0 var(--e1) var(--e3) calc(var(--e0) * -1) rgba(43, 29, 18, .35); }
+.cn-medallon:hover .cn-med-letras, .cn-medallon:focus-visible .cn-med-letras { transform: rotate(-6deg); }
+/* Apartado abierto: el medallón se llena de su color */
+.cn-orbita .cn-medallon.activa { transform: none; color: var(--ct);
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 80%, #fff), var(--c) 75%);
+  box-shadow: 0 0 0 4px var(--papel), 0 0 0 5px var(--erizo), 0 var(--e1) var(--e3) calc(var(--e0) * -1) rgba(43, 29, 18, .45); }
+.cn-medallon.activa .cn-med-f1, .cn-medallon.activa .cn-med-f2 { stroke: currentColor; opacity: .55; }
+
+@media (max-width: 699px) {
+  .cn-medallon .cn-emblema { width: 40%; }
+  .cn-orbita .cn-medallon:hover { transform: none; }
+}
+/* (ajuste) Más color en cada medallón y el nombre corre por un arco más largo (240°) para que los largos se lean. */
+.cn-orbita .cn-circulo.cn-medallon { background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--c) 10%, var(--papel)) 0%,
+  color-mix(in srgb, var(--c) 30%, var(--papel)) 70%, color-mix(in srgb, var(--c) 50%, var(--papel)) 100%); }
+.cn-med-f3 { opacity: .5; }
+/* (ajuste) Fondo de porcelana igual para todos (los tonos oscuros mezclados con papel quedaban grises);
+   el color de cada apartado va en el disco interior, que envuelve el dibujo. */
+.cn-orbita .cn-circulo.cn-medallon { background: radial-gradient(circle at 50% 35%, var(--papel) 0%, var(--crema) 72%, color-mix(in srgb, var(--linea) 70%, var(--crema)) 100%); }
+.cn-med-banda { fill: color-mix(in srgb, var(--c) 22%, transparent); stroke: var(--c); stroke-width: 1.2; }
+.cn-medallon .cn-emblema { color: var(--ca); }
+.cn-orbita .cn-medallon.activa .cn-med-banda { fill: color-mix(in srgb, var(--ct) 12%, transparent); stroke: var(--ct); stroke-opacity: .5; }
+.cn-orbita .cn-medallon.activa .cn-emblema { color: var(--ct); }
+/* (ajuste) El relieve del logo es proporcional a su tamaño (en el móvil quedaba demasiado grueso). */
+.cn-capa { transform: translate(calc(var(--i) * var(--L) * .0022), calc(var(--i) * var(--L) * .0034)); }
