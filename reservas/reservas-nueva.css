@@ -1,0 +1,111 @@
+/* ===== 2026-12-18 · REDISEÑO DE RESERVAS (solo se carga en reservas/index.html, después de ui-pulido.css) =====
+   Tres apartados: Contacto (Llamar + otras vías) · Horario (semana L–D) · Cómo llegar.
+   Marca: DejaVu Serif, colores de estilo.css (papel, crema, tinta, castaña, erizo, miel, linea) y escala áurea
+   (--t-*, --e-*, --interlinea, --raya). Nada de medidas sueltas salvo bordes de 1px.
+   Las reglas antiguas de .res-datos / .res-horario de estilo.css y ui-pulido.css se neutralizan aquí bajo .rs. ===== */
+
+/* ---------- Comunes ---------- */
+.rs { background: var(--papel); }
+.rs .sobretitulo.oscuro { color: var(--castana); }           /* texto pequeño sobre claro: castaña */
+.rs h2 { color: var(--tinta); }
+.rs-in-ancho { max-width: calc(100rem / var(--phi)); margin-inline: auto; }   /* 2026-12-18 · revisión de marca: 61,8rem sacado de --phi */
+
+/* ---------- 1 · Contacto: columna centrada, Llamar como gesto principal ---------- */
+.rs-contacto .rs-in { max-width: calc(100rem / var(--phi) / var(--phi)); margin-inline: auto; text-align: center; }
+.rs-contacto .sobretitulo + h2::after { margin-left: auto; margin-right: auto; }
+/* 2026-12-18 · revisión de marca: mix.css ponía 1,05rem y margen 1rem; aquí vuelve a la escala (--t-m, --e2/--e3) */
+.rs-contacto .res-intro { font-size: var(--t-m); line-height: var(--interlinea); margin: var(--e2) auto var(--e3); color: var(--suave); }
+.rs-contacto .res-llamar { margin: 0 0 var(--e4); }
+.rs-contacto .res-llamar .boton-carta { min-height: var(--e4); }
+
+.rs-vias-tit { margin: 0 0 var(--e0); font-size: var(--t-s); letter-spacing: .382em; text-transform: uppercase; color: var(--castana); }
+.rs .rs-vias { display: block; list-style: none; margin: 0; padding: 0; text-align: left; border-top: 1px solid var(--linea); }
+.rs .rs-vias li { padding: 0; border: 0; border-bottom: 1px solid var(--linea); }
+.rs-via { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--e1);
+  min-height: var(--e4); padding: var(--e0) var(--e-1); color: var(--tinta); text-decoration: none;
+  transition: background-color .618s ease; }
+.rs-via .ico { width: var(--t-xl); height: var(--t-xl); margin: 0; color: var(--erizo); }
+.rs-via-txt { display: flex; flex-direction: column; min-width: 0; line-height: var(--interlinea); }
+.rs-via-nombre { font-size: var(--t-s); letter-spacing: .236em; text-transform: uppercase; color: var(--castana); }
+.rs-via-dato { font-size: var(--t-m); color: var(--tinta); overflow-wrap: anywhere; }
+.rs-flecha { width: var(--e0); height: var(--e0); margin-right: var(--e-1); border-top: 1px solid var(--erizo); border-right: 1px solid var(--erizo);
+  transform: rotate(45deg); transition: transform .618s ease; }
+.rs-via:hover, .rs-via:focus-visible { background-color: var(--crema); }
+.rs-via:hover .rs-flecha, .rs-via:focus-visible .rs-flecha { transform: translateX(var(--e-1)) rotate(45deg); }
+.rs-via:focus-visible { outline: 1px solid var(--erizo); outline-offset: -1px; }
+.rs-via[hidden] { display: none; }
+.rs .rs-vias li:has(> .rs-via[hidden]) { display: none; }
+
+/* ---------- 2 · Horario: la semana como protagonista ---------- */
+.rs-horario-sec { background: var(--crema); }
+.rs-hoy-estado { margin: var(--e2) 0 var(--e3); font-size: var(--t-l); line-height: var(--interlinea); color: var(--tinta); }
+.rs-hoy-estado:empty { display: none; }
+.rs-hoy-estado strong { font-weight: 400; color: var(--castana); white-space: nowrap; }
+.rs .rs-horario { margin: 0; padding: 0; border: 0; }
+.rs-horario.rs-con-semana .horas { display: none; }        /* con la semana pintada, el resumen de datos.js sobra */
+.rs-horario:not(.rs-con-semana) .horas { margin-top: var(--e2); }
+
+.rs-semana { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--linea); }
+.rs-dia { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); align-items: baseline; gap: var(--e-1) var(--e1);
+  padding: var(--e1) var(--e0); border-bottom: 1px solid var(--linea); transition: background-color .618s ease; }
+.rs-dia-nombre { font-size: var(--t-m); color: var(--tinta); }
+.rs-dia-hoy { display: block; font-size: var(--t-s); letter-spacing: .236em; text-transform: uppercase; color: var(--castana); }
+.rs-turnos { display: flex; flex-direction: column; gap: var(--e-1); }
+.rs-turno { display: flex; align-items: baseline; justify-content: space-between; gap: 0 var(--e0); font-size: var(--t-m); }
+.rs-turno-nombre { font-size: var(--t-s); letter-spacing: .146em; text-transform: uppercase; color: var(--castana); }
+.rs-turno-hora { color: var(--tinta); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rs-cerrado .rs-dia-nombre, .rs-cerrado .rs-turno { color: var(--suave); }
+.rs-cerrado .rs-turno { font-style: italic; }
+.rs-dia.rs-hoy { background: var(--papel); box-shadow: inset 1px 0 0 var(--erizo), inset -1px 0 0 var(--erizo); }
+.rs-dia.rs-hoy::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--erizo); }
+.rs-dia.rs-hoy::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--erizo); }
+
+@media (min-width: 860px) {
+  .rs-semana { grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 0; border-left: 1px solid var(--linea); }
+  .rs-dia { grid-template-columns: 1fr; align-content: start; gap: var(--e0); padding: var(--e2) var(--e0) var(--e3);
+    border-top: 1px solid var(--linea); border-right: 1px solid var(--linea); text-align: center; }
+  .rs-dia-nombre { font-size: var(--t-l); }
+  .rs-turnos { gap: var(--e1); }
+  .rs-turno { flex-direction: column; align-items: center; }
+  .rs-turno-nombre { letter-spacing: .236em; }
+  .rs-dia.rs-hoy { box-shadow: inset 0 0 0 1px var(--erizo); }
+  .rs-dia.rs-hoy::before, .rs-dia.rs-hoy::after { display: none; }
+  .rs-dia-hoy { position: absolute; left: 0; right: 0; top: var(--e-1); line-height: var(--interlinea); } /* «Hoy» arriba, sin descolocar las horas */
+}
+
+/* ---------- 3 · Cómo llegar: texto 1 : foto 1,618 ---------- */
+.rs-llegar-in { display: grid; grid-template-columns: 1fr; gap: var(--e3); align-items: center; }
+.rs-direccion { margin: var(--e2) 0 var(--e3); font-style: normal; font-size: var(--t-l); line-height: var(--interlinea); color: var(--tinta); }
+.rs-direccion span { display: block; }
+.rs-direccion span + span { font-size: var(--t-m); color: var(--suave); }
+.rs-mapa { margin: 0; }
+.rs-llegar-foto { margin: 0; aspect-ratio: 1.618 / 1; overflow: hidden; background: var(--crema); }
+.rs-llegar-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 860px) {
+  .rs-llegar-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); gap: var(--e4); }
+}
+
+/* ---------- Móvil (390 px): botones a todo el ancho, nada que desborde ---------- */
+@media (max-width: 699px) {
+  .rs-contacto .res-llamar .boton-carta, .rs-mapa .boton-carta { width: 100%; min-width: 0; }
+  .rs-mapa .boton-carta { padding-inline: var(--e1); }
+  .rs-hoy-estado { font-size: var(--t-m); }
+}
+
+/* ---------- Sin movimiento si el usuario lo pide ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .rs-via, .rs-flecha, .rs-dia { transition: none; }
+}
+
+/* ---------- HUECO PARA DETALLES DE ENCANTO (Whimsy Injector) ----------
+   Añadir aquí, con fecha, los pequeños detalles (p. ej. sobre .rs-dia.rs-hoy, .rs-via, .rs-hoy-estado).
+   Mismas reglas: colores y medidas de estilo.css, transiciones suaves y prefers-reduced-motion. */
+
+/* ===== 2026-12-18 · ENCANTO (Whimsy Injector): concha del Camino bajo la dirección ===== */
+.rz-camino { display: flex; align-items: center; gap: var(--e0); margin: var(--e1) 0 var(--e2);
+  font: italic 400 var(--t-s) var(--serif); line-height: var(--interlinea); color: var(--castana); }
+.rz-concha { flex: none; width: var(--t-xl); height: var(--t-xl); fill: none; stroke: var(--erizo); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rz-traza .rz-concha path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.618s cubic-bezier(.22,.8,.25,1); }
+.rz-traza .rz-concha path + path { transition-delay: .382s; }
+.rz-trazada .rz-concha path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .rz-traza .rz-concha path { transition: none; stroke-dashoffset: 0; } }

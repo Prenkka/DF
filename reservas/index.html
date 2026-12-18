@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="../navidad-web.css?v=20261216d">
   <link rel="stylesheet" href="../mix.css?v=20261216sobria">
   <link rel="stylesheet" href="../ui-pulido.css?v=20261217k">
+  <link rel="stylesheet" href="reservas-nueva.css?v=20261218res3"> <!-- 2026-12-18 · rediseño de Reservas -->
 </head>
 <body>
   <header class="cabecera">
@@ -59,6 +60,55 @@
     <!-- 16-dic-2026 · Reservas = página sencilla con los datos de contacto (a petición del cliente).
          Todo sale de datos.js (teléfonos, correos, dirección, horario). El formulario de reserva
          online anterior está guardado en la copia del 16-dic (reservas.js sigue en la carpeta). -->
+
+    <!-- ===== 2026-12-18 · REDISEÑO DE RESERVAS (reservas-nueva.css / reservas-nueva.js) =====
+         Tres apartados: 1) Contacto: «Llamar» como gesto principal y las otras vías en filas finas;
+         2) Horario: la semana L–D con comidas/cenas y el día de hoy marcado (lo pinta reservas-nueva.js;
+         si el JS no carga, se ve el horario de datos.js en [data-horario]); 3) Cómo llegar.
+         Todos los datos salen de datos.js (data-bind / data-link). El correo de eventos va sin nombre
+         de persona, como en el resto de la web. -->
+    <section class="reservas res-sencilla rs rs-contacto" aria-labelledby="rs-tit">
+      <div class="seccion-in res-in rs-in">
+        <p class="sobretitulo oscuro">Contacto</p>
+        <h2 id="rs-tit">Reserva tu mesa</h2>
+        <p class="res-intro">Las reservas se hacen por teléfono, WhatsApp o correo. Te atendemos encantados.</p>
+        <p class="res-llamar"><a class="boton-carta" data-link="tel"><span class="bc-marco" aria-hidden="true"></span><span class="bc-texto">Llamar al <span data-bind="telefono"></span></span></a></p>
+
+        <p class="rs-vias-tit">Otras vías</p>
+        <ul class="res-datos rs-vias">
+          <li><a class="rs-via" data-link="tel2"><i class="ico ico-fijo" aria-hidden="true"></i><span class="rs-via-txt"><span class="rs-via-nombre">Teléfono fijo</span><span class="rs-via-dato" data-bind="telefono2"></span></span><span class="rs-flecha" aria-hidden="true"></span></a></li>
+          <li><a class="rs-via" data-link="whatsapp" target="_blank" rel="noopener"><i class="ico ico-whatsapp" aria-hidden="true"></i><span class="rs-via-txt"><span class="rs-via-nombre">WhatsApp</span><span class="rs-via-dato" data-bind="whatsapp"></span></span><span class="rs-flecha" aria-hidden="true"></span></a></li>
+          <li><a class="rs-via" data-link="mail"><i class="ico ico-email" aria-hidden="true"></i><span class="rs-via-txt"><span class="rs-via-nombre">Correo</span><span class="rs-via-dato" data-bind="email"></span></span><span class="rs-flecha" aria-hidden="true"></span></a></li>
+          <li><a class="rs-via" data-link="mail2"><i class="ico ico-email" aria-hidden="true"></i><span class="rs-via-txt"><span class="rs-via-nombre">Eventos y celebraciones</span><span class="rs-via-dato" data-bind="email2"></span></span><span class="rs-flecha" aria-hidden="true"></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="rs rs-horario-sec" aria-labelledby="rs-tit-horario">
+      <div class="seccion-in rs-in-ancho">
+        <p class="sobretitulo oscuro">Cuándo abrimos</p>
+        <h2 id="rs-tit-horario">Horario</h2>
+        <p class="rs-hoy-estado" data-rs-hoy aria-live="polite"></p>
+        <div class="res-horario rs-horario">
+          <ol class="rs-semana" data-rs-semana hidden></ol>
+          <dl class="horas" data-horario></dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="rs rs-llegar" aria-labelledby="rs-tit-llegar">
+      <div class="seccion-in rs-in-ancho rs-llegar-in">
+        <div class="rs-llegar-txt">
+          <p class="sobretitulo oscuro">Dónde estamos</p>
+          <h2 id="rs-tit-llegar">Cómo llegar</h2>
+          <address class="rs-direccion"><span data-bind="direccion"></span><span data-bind="ciudad"></span></address>
+          <p class="rs-mapa"><a class="boton-carta" data-link="mapa" target="_blank" rel="noopener"><span class="bc-marco" aria-hidden="true"></span><span class="bc-texto">Abrir en el mapa</span></a></p>
+        </div>
+        <figure class="rs-llegar-foto"><img src="../images/espacios/terraza-dia.jpg" alt="La terraza de De Floriana de día" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- 2026-12-18 · Contenido anterior de Reservas, sustituido por el rediseño de arriba (se deja comentado por si hay que volver):
     <section class="reservas res-sencilla">
       <div class="seccion-in res-in">
         <p class="sobretitulo oscuro">Contacto</p>
@@ -103,6 +153,7 @@
         </div>
       </div>
     </section>
+    fin del contenido anterior (2026-12-18) -->
   </main>
 
   <footer class="pie">
@@ -135,7 +186,8 @@
   <script src="../extra.js?v=20261214x"></script>
   <script src="../mix.js?v=20261216marca"></script>
   <script src="../pie-estrellas.js?v=1"></script>
-  <script src="../ingles.js?v=20261216en"></script>
+  <script src="../ingles.js?v=20261218res"></script>
   <script src="../ui-pulido.js?v=20261217l"></script>
+  <script src="reservas-nueva.js?v=20261218res3"></script> <!-- 2026-12-18 · semana de horario + «hoy» -->
 </body>
 </html>

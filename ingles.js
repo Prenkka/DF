@@ -397,5 +397,13 @@ window.INGLES = {
   'Compartimos instalaciones con NO-MAD Green Hotel. Si celebráis vuestra boda o evento con nosotros, vuestros invitados pueden alojarse a un paso de la celebración.': 'We share our premises with NO-MAD Green Hotel. If you hold your wedding or event with us, your guests can stay a step away from the celebration.',
   'Visitar su web': 'Visit their website',
   'Bodega · Vinos de la casa': 'Winery · House wines',
-  'Nuestros vinos de la casa son de Encima Wines, bodega de la D.O. Bierzo: el tinto mencía «Para muestra un botón» y el blanco godello «Cigüeña».': 'Our house wines come from Encima Wines, a D.O. Bierzo winery: the Mencía red «Para muestra un botón» and the Godello white «Cigüeña».'
+  'Nuestros vinos de la casa son de Encima Wines, bodega de la D.O. Bierzo: el tinto mencía «Para muestra un botón» y el blanco godello «Cigüeña».': 'Our house wines come from Encima Wines, a D.O. Bierzo winery: the Mencía red «Para muestra un botón» and the Godello white «Cigüeña».',
+
+  // 2026-12-18 · Reservas rediseñada (reservas/reservas-nueva.*): textos nuevos del HTML
+  'Otras vías': 'Other ways',
+  'Teléfono fijo': 'Landline',
+  'Eventos y celebraciones': 'Events and celebrations',
+  'Cuándo abrimos': 'When we are open',
+  'Cómo llegar': 'How to get here',
+  'La terraza de De Floriana de día': 'The De Floriana terrace by day'
 };
