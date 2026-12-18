@@ -35,7 +35,7 @@
   function dibujar() {
     W = innerWidth; H = innerHeight;
     var movil = W < 700, m = movil ? 10 : 22, m2 = m + (movil ? 5 : 8);
-    var svg = n('svg', { viewBox: '0 0 ' + W + ' ' + H, preserveAspectRatio: 'none' });
+    var svg = n('svg', { viewBox: '0 0 ' + W + ' ' + H, preserveAspectRatio: 'xMidYMid slice' }); // 2026-12-18 · «slice» y no «none»: en el móvil 100vh no coincide con innerHeight y el círculo salía ovalado
     // doble filete
     n('rect', { 'class': 'cc-l cc-marco', x: m, y: m, width: W - 2 * m, height: H - 2 * m }, svg);
     n('rect', { 'class': 'cc-l cc-marco2', x: m2, y: m2, width: W - 2 * m2, height: H - 2 * m2 }, svg);
