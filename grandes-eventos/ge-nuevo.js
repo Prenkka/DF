@@ -5,7 +5,7 @@
    3. Tiras de fotos con flechas.
    4. Presupuesto ORIENTATIVO que se calcula solo con lo que se marca en la página (barra fija abajo).
       Los precios salen de los data-pr del HTML: si cambia un precio, se cambia solo en el HTML.
-   Lo elegido se guarda en el navegador del visitante (localStorage) para que no se pierda al recargar. */
+   (2026-12-21) Lo elegido ya NO se guarda: cada visita empieza sin nada marcado. */
 (function () {
   'use strict';
   var raiz = document.querySelector('main.ge'); if (!raiz) return;
@@ -122,19 +122,13 @@
   var CLAVE = 'gx-presu-v1';
   var E = { adultos: 120, ninos: 0, prof: 0, horas: 0, djhoras: 0, modo: null, menu: null };
   var entradas = $$('main.ge input[type="checkbox"], main.ge input[type="radio"]');
-  try {
-    var g = JSON.parse(localStorage.getItem(CLAVE) || 'null');
-    if (g) {
-      ['adultos', 'ninos', 'prof', 'horas', 'djhoras', 'modo', 'menu'].forEach(function (k) { if (k in g) E[k] = g[k]; });
-      (g.marcas || []).forEach(function (i) { if (entradas[i]) entradas[i].checked = true; });
-    }
-  } catch (e) {}
-  function guardar() {
-    try {
-      var m = []; entradas.forEach(function (x, i) { if (x.checked) m.push(i); });
-      localStorage.setItem(CLAVE, JSON.stringify({ adultos: E.adultos, ninos: E.ninos, prof: E.prof, horas: E.horas, djhoras: E.djhoras, modo: E.modo, menu: E.menu, marcas: m }));
-    } catch (e) {}
-  }
+  /* 2026-12-21 · A petición del cliente, lo marcado YA NO se recuerda al volver a entrar: cada visita
+     empieza en blanco. Se borra lo que guardaron las versiones anteriores y se desmarca todo, también
+     cuando el navegador restaura el formulario o la página al volver atrás. (Antes: localStorage CLAVE.) */
+  try { localStorage.removeItem(CLAVE); } catch (e) {}
+  entradas.forEach(function (x) { x.checked = x.defaultChecked; x.setAttribute('autocomplete', 'off'); });
+  addEventListener('pageshow', function (ev) { if (ev.persisted) location.reload(); });
+  function guardar() {}
   var sel = function (n) { return $$('main.ge input[name="' + n + '"]:checked'); };
   var menuEl = function () { return E.menu && document.getElementById(E.menu); };
 
