@@ -1278,3 +1278,8 @@ html.ff-activo.ff-hecho #menus .mg-cab { opacity: 1; transform: none; transition
 .mg-cons .cl.rama.vivo { opacity: .7; }
 .mg-cons .menor.nodo { fill: #fff6e0; filter: drop-shadow(0 0 3px rgba(255, 233, 187, .9)); }
 @media (prefers-reduced-motion: reduce) { .mg-cons .cl.rama { stroke-dashoffset: 0; } }
+
+/* ===== 2026-12-21 · Sin botón «Ir a la web» al final del menú de Navidad (a petición del cliente):
+   la portada muestra solo el menú. La web principal sigue abriéndose desde los enlaces «Inicio»
+   (../#lugar) de las demás páginas. Para que vuelva el botón, borra este bloque. ===== */
+#menus .nav-cerrar { display: none !important; }
